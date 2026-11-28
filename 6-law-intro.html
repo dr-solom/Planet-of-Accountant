@@ -1,0 +1,2698 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>المدخل للعلوم القانونية — نظرية القانون ونظرية الحق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Charter palette */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Semantic & focus tokens */
+      --positive: #2d5a4a;
+      --positive-bg: #e4efe9;
+      --warning: #8a6a35;
+      --warning-bg: #f4ecdc;
+      --error-bg: #f8e5e5;
+      --focus: #14213d;
+
+      /* Typography */
+      --font-headline: 'Amiri', serif;
+      --font-body: 'IBM Plex Sans Arabic', sans-serif;
+      --font-label: 'IBM Plex Sans Arabic', 'IBM Plex Mono', monospace;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.84rem);
+
+      /* Shape (Charter 2px squared corners) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --navy-border: 1px solid var(--primary);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      scroll-behavior: smooth;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Full-bleed Navy Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      border-bottom: var(--brass-rule-thick);
+    }
+
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .kicker-label {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      border-bottom: 1px solid var(--outline);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-md);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-primary);
+    }
+
+    .title-band h1 .accent-phrase {
+      color: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+    }
+
+    .title-band .lede {
+      color: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      font-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.15rem);
+      line-height: 1.8;
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 64ch;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, var(--primary));
+      font-size: var(--label-size);
+      color: color-mix(in srgb, var(--on-primary) 80%, var(--primary));
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Animated Legal Duo Stage in Header */
+    .counselor-stage {
+      background: color-mix(in srgb, var(--primary) 75%, var(--surface-container-low));
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .svg-duo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: var(--space-md);
+      min-height: 155px;
+    }
+
+    .character-svg {
+      width: 122px;
+      height: 148px;
+      overflow: visible;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .character-svg.counselor-bob {
+      animation: gentleFloat 4.2s ease-in-out infinite;
+    }
+
+    .character-svg.student-bob {
+      animation: gentleFloat 3.6s ease-in-out infinite 0.5s;
+    }
+
+    .character-svg.celebrate {
+      animation: celebrateJump 0.6s var(--ease-out) 2;
+    }
+
+    .character-svg.think {
+      transform: translateY(-3px) rotate(-1.5deg);
+    }
+
+    .gavel-arm {
+      transform-origin: 24px 86px;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .character-svg.celebrate .gavel-arm {
+      animation: gavelTap 0.55s ease-in-out 2;
+    }
+
+    .student-hand {
+      transform-origin: 96px 88px;
+      animation: handWave 3.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes celebrateJump {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      45% { transform: translateY(-9px) scale(1.03); }
+    }
+
+    @keyframes gavelTap {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-18deg); }
+    }
+
+    @keyframes handWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(6deg); }
+    }
+
+    .stage-speech {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-right: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .stage-speech strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-size: 0.88rem;
+    }
+
+    /* Main Grid Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .page-grid * { min-width: 0; }
+
+    /* Navigation & Progress Ledger Bar */
+    .ledger-nav {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .progress-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .progress-stat-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .progress-stat-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    /* Key Figures Row */
+    .figures-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.95rem;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .figure-delta {
+      color: var(--tertiary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-top: var(--space-xs);
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .section-kicker {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .section-subtitle {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 68ch;
+      font-size: 0.98rem;
+    }
+
+    /* Bilingual Term Tag */
+    .term-tag {
+      display: inline-block;
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--tertiary);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-inline-start: var(--space-xs);
+      vertical-align: middle;
+    }
+
+    /* Card Grid & Progressive Disclosure Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .topic-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-left: var(--hairline);
+      border-bottom: var(--hairline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .topic-card.read-done {
+      border-top-color: var(--secondary);
+    }
+
+    .topic-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .topic-index {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    .topic-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .topic-summary {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .btn-primary, .btn-secondary, .btn-reveal {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 82%, var(--on-surface));
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: var(--navy-border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    .btn-reveal {
+      background: var(--surface-container);
+      color: var(--primary);
+      border: 1px solid var(--outline);
+      width: 100%;
+    }
+
+    .btn-reveal:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-reveal[aria-expanded="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:disabled, .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .read-status-badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Progressive Disclosure Drawer */
+    .disclosure-panel {
+      display: none;
+      padding-top: var(--space-md);
+      border-top: var(--brass-rule);
+      margin-top: var(--space-xs);
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+
+    .disclosure-panel.is-open {
+      display: block;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .disclosure-panel h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: var(--primary);
+      margin: var(--space-md) 0 var(--space-xs) 0;
+    }
+
+    .disclosure-panel h4:first-child {
+      margin-top: 0;
+    }
+
+    .disclosure-panel p {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: 0.96rem;
+      line-height: 1.8;
+    }
+
+    .disclosure-panel ul {
+      margin: var(--space-xs) 0 var(--space-md) 0;
+      padding-inline-start: var(--space-lg);
+    }
+
+    .disclosure-panel li {
+      margin-bottom: var(--space-xs);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .legal-note-box {
+      background: var(--surface-container);
+      border-right: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-sm) 0;
+      font-size: 0.92rem;
+    }
+
+    .legal-note-box strong {
+      color: var(--secondary);
+    }
+
+    /* Charter Tables */
+    .charter-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+    }
+
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.94rem;
+    }
+
+    table.charter-table thead th {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+      font-size: 0.88rem;
+    }
+
+    table.charter-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      line-height: 1.65;
+    }
+
+    table.charter-table tbody tr:hover {
+      background: var(--primary-container);
+    }
+
+    /* Interactive Module 1: Legislative Hierarchy Pyramid */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule-thick);
+      border-right: var(--hairline);
+      border-left: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+
+    .pyramid-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .pyramid-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+    }
+
+    .pyramid-tier {
+      border: 2px solid var(--primary);
+      background: var(--background);
+      color: var(--primary);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: center;
+      min-height: 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+      border-radius: var(--rounded);
+    }
+
+    .pyramid-tier-1 { width: 56%; border-top: 4px solid var(--outline); }
+    .pyramid-tier-2 { width: 78%; }
+    .pyramid-tier-3 { width: 100%; }
+
+    .pyramid-tier:hover {
+      background: var(--primary-container);
+      transform: translateY(-2px);
+    }
+
+    .pyramid-tier.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+
+    .pyramid-tier-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .pyramid-tier-sub {
+      font-size: 0.82rem;
+      opacity: 0.88;
+    }
+
+    .pyramid-detail-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    .pyramid-detail-box h4 {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Interactive Module 2: Classifier Trainer */
+    .trainer-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .trainer-mode-btn {
+      background: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .trainer-mode-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .scenario-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-right: 4px solid var(--outline);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .scenario-text {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin: var(--space-sm) 0;
+      line-height: 1.65;
+    }
+
+    .options-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .option-btn {
+      background: var(--surface-container-low);
+      border: var(--navy-border);
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 48px;
+      cursor: pointer;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    .option-btn.correct {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    .option-btn.wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .feedback-banner {
+      display: none;
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-right: 4px solid var(--secondary);
+      background: var(--positive-bg);
+      color: var(--on-surface);
+      line-height: 1.7;
+    }
+
+    .feedback-banner.is-visible {
+      display: block;
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+
+    .feedback-banner.is-error {
+      border-right-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    /* Live Companion Reaction Bar inside Interactive Labs */
+    .companion-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .companion-avatar-mini {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+    }
+
+    .companion-msg {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+
+    .companion-msg strong {
+      color: var(--primary);
+    }
+
+    /* Case Workshop */
+    .case-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .case-step-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-right: 3px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    .case-step-card.solved {
+      border-right-color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+
+    /* Quiz Section */
+    .quiz-container {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule-thick);
+      border-right: var(--hairline);
+      border-left: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: right;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 48px;
+      margin-bottom: var(--space-sm);
+      cursor: pointer;
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .quiz-option.selected-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .quiz-option.selected-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .quiz-sidebar {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-left: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Footer / Sources Attribution */
+    .sources-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .title-band-inner,
+      .card-grid-asymmetric,
+      .pyramid-layout,
+      .quiz-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .title-band {
+        padding: var(--space-xl) var(--space-md);
+      }
+      .pyramid-tier-1 { width: 78%; }
+      .pyramid-tier-2 { width: 90%; }
+      .pyramid-tier-3 { width: 100%; }
+      .ledger-nav {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Navy Title Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <span class="kicker-label">المدخل للعلوم القانونية — د. سمير حامد الجمال</span>
+        <h1>نظرية القانون <span class="accent-phrase">ونظرية الحق</span></h1>
+        <p class="lede">
+          منصة تعليمية تفاعلية متكاملة تستعرض أصول العلوم القانونية؛ بدءاً من ماهية القاعدة القانونية وأقسامها ومصادرها، ومروراً بتدرج التشريع وتطبيقه، ووصولاً إلى نظرية الحق وأركانه والأهلية والذمة المالية والتقادم.
+        </p>
+        <div class="meta-strip">
+          <span class="meta-item"><i data-lucide="scale" width="16" height="16"></i><span>القسم الأول: نظرية القانون</span></span>
+          <span class="meta-item"><i data-lucide="shield-check" width="16" height="16"></i><span>القسم الثاني: نظرية الحق</span></span>
+          <span class="meta-item"><i data-lucide="book-open" width="16" height="16"></i><span>كشف تدريجي + تطبيقات عملية</span></span>
+        </div>
+      </div>
+
+      <!-- Animated SVG Legal Duo Stage -->
+      <aside class="counselor-stage" aria-label="المستشار القانوني وطالب القانون">
+        <div class="svg-duo-wrap">
+          <!-- Wise Legal Counselor SVG -->
+          <svg id="hero-counselor-svg" class="character-svg counselor-bob" viewBox="0 0 130 155" aria-hidden="true">
+            <!-- Robe / Suit -->
+            <path d="M25 148 L35 92 Q65 82 95 92 L105 148 Z" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+            <!-- Collar & Sash -->
+            <path d="M52 92 L65 118 L78 92 Z" fill="var(--on-primary)"/>
+            <path d="M44 92 L58 148 L48 148 L38 95 Z" fill="var(--outline)"/>
+            <!-- Head & Beard -->
+            <circle cx="65" cy="54" r="24" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M43 54 Q43 78 65 82 Q87 78 87 54 Q85 68 65 70 Q45 68 43 54 Z" fill="var(--on-surface-variant)"/>
+            <!-- Hair -->
+            <path d="M41 50 Q42 26 65 26 Q88 26 89 50 Q80 38 65 38 Q50 38 41 50 Z" fill="var(--on-surface-variant)"/>
+            <!-- Glasses -->
+            <rect x="49" y="47" width="12" height="9" rx="1" fill="none" stroke="var(--primary)" stroke-width="1.8"/>
+            <rect x="69" y="47" width="12" height="9" rx="1" fill="none" stroke="var(--primary)" stroke-width="1.8"/>
+            <line x1="61" y1="51" x2="69" y2="51" stroke="var(--primary)" stroke-width="1.8"/>
+            <!-- Eyes & Smile -->
+            <circle cx="55" cy="51.5" r="1.8" fill="var(--on-surface)"/>
+            <circle cx="75" cy="51.5" r="1.8" fill="var(--on-surface)"/>
+            <path d="M59 64 Q65 68 71 64" fill="none" stroke="var(--on-primary)" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Gavel Arm -->
+            <g class="gavel-arm">
+              <path d="M36 96 L20 112 L28 118 L42 104 Z" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="22" y1="114" x2="14" y2="88" stroke="var(--outline)" stroke-width="3" stroke-linecap="round"/>
+              <rect x="7" y="81" width="16" height="8" rx="1" transform="rotate(-15 15 85)" fill="var(--outline)"/>
+            </g>
+          </svg>
+
+          <!-- Passionate Law Student SVG -->
+          <svg id="hero-student-svg" class="character-svg student-bob" viewBox="0 0 130 155" aria-hidden="true">
+            <!-- Jacket -->
+            <path d="M30 148 L38 96 Q65 88 92 96 L100 148 Z" fill="var(--secondary)" stroke="var(--on-primary)" stroke-width="1.5"/>
+            <!-- Shirt & Tie -->
+            <path d="M55 94 L65 114 L75 94 Z" fill="var(--on-primary)"/>
+            <path d="M63 102 L67 102 L68 128 L65 133 L62 128 Z" fill="var(--outline)"/>
+            <!-- Head -->
+            <circle cx="65" cy="58" r="22" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <!-- Modern Hair -->
+            <path d="M43 55 Q44 30 67 29 Q88 31 87 55 Q80 41 64 42 Q50 43 43 55 Z" fill="var(--primary)"/>
+            <!-- Eyes & Enthusiastic Smile -->
+            <circle cx="57" cy="56" r="2.2" fill="var(--on-surface)"/>
+            <circle cx="73" cy="56" r="2.2" fill="var(--on-surface)"/>
+            <path d="M57 67 Q65 73 73 67" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/>
+            <!-- Law Book held in hand -->
+            <g class="student-hand">
+              <rect x="82" y="102" width="26" height="32" rx="1" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.8"/>
+              <line x1="87" y1="108" x2="103" y2="108" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="87" y1="115" x2="100" y2="115" stroke="var(--on-primary)" stroke-width="1.2"/>
+            </g>
+          </svg>
+        </div>
+
+        <div id="hero-speech" class="stage-speech">
+          <strong>المستشار القانوني الحكيم:</strong>
+          «الإنسان كائن اجتماعي بطبعه؛ والقانون والحق وجهان لعملة واحدة. استكشف البطاقات بالأسفل واضغط على عرض الشرح المفصل الكامل، وسنرافقك في كل خطوة!»
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Ledger Navigation & Progress Tracker -->
+    <nav class="ledger-nav" aria-label="فهرس الأقسام والتقدم">
+      <div class="nav-links">
+        <a class="nav-link" href="#law-theory">1. نظرية القانون</a>
+        <a class="nav-link" href="#pyramid-lab">2. هرم التشريع</a>
+        <a class="nav-link" href="#sources-law">3. مصادر القانون</a>
+        <a class="nav-link" href="#classifier-lab">4. ممرّن التصنيف</a>
+        <a class="nav-link" href="#right-theory">5. نظرية الحق والأهلية</a>
+        <a class="nav-link" href="#case-lab">6. القضية العملية</a>
+        <a class="nav-link" href="#quiz-lab">7. الاختبار الشامل</a>
+      </div>
+      <div class="progress-summary">
+        <div class="progress-stat">
+          <span class="progress-stat-label">الموضوعات المقروءة</span>
+          <span class="progress-stat-val" id="stat-topics">0 / 12</span>
+        </div>
+        <div class="progress-stat">
+          <span class="progress-stat-label">نتيجة الاختبار</span>
+          <span class="progress-stat-val" id="stat-quiz">0 / 10</span>
+        </div>
+        <button type="button" class="btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">إعادة ضبط التقدم</button>
+      </div>
+    </nav>
+
+    <!-- Key Figures Row -->
+    <section class="figures-row" aria-label="ملخص البنية العلمية للكتاب">
+      <article class="figure-card">
+        <div class="figure-label">التقسيم المنهجي الأساسي</div>
+        <div class="figure-value">قسمان</div>
+        <div class="figure-delta">نظرية القانون + نظرية الحق</div>
+      </article>
+      <article class="figure-card">
+        <div class="figure-label">المصادر الرسمية (م 1 مدني)</div>
+        <div class="figure-value">4 مصادر</div>
+        <div class="figure-delta">التشريع ← العرف ← الشريعة ← القانون الطبيعي</div>
+      </article>
+      <article class="figure-card">
+        <div class="figure-label">سن الرشد المدني في مصر</div>
+        <div class="figure-value">21 سنة</div>
+        <div class="figure-delta">مع تمييز من سن 7 سنوات</div>
+      </article>
+      <article class="figure-card">
+        <div class="figure-label">التقادم المسقط الأصلي</div>
+        <div class="figure-value">15 سنة</div>
+        <div class="figure-delta">ومدد خاصة 5 و3 سنوات وسنة واحدة</div>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         SECTION 1: نظرية القانون (Theory of Law)
+         ========================================================= -->
+    <section id="law-theory" class="section-block reveal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">القسم الأول — <bdi dir="ltr">Theory of Law / Théorie du Droit</bdi></span>
+          <h2>نظرية القانون: الماهية، الخصائص، والأقسام</h2>
+          <p class="section-subtitle">افتح أي بطاقة عبر زر «عرض الشرح المفصل الكامل» لاستعراض القواعد والنصوص والأحكام المستمدة مباشرة من المرجع.</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <!-- Card 1: مفهوم القانون ووظيفته -->
+        <article class="topic-card" data-topic-id="t1">
+          <div class="topic-card-header">
+            <h3>مفهوم القانون ووظيفته <span class="term-tag"><bdi dir="ltr">Law / Le Droit</bdi></span></h3>
+            <span class="topic-index">01</span>
+          </div>
+          <p class="topic-summary">
+            مجموعة القواعد القانونية الملزمة التي تنظم سلوك الأفراد في المجتمع، والمقترنة بجزاء توقعه السلطة العامة جبراً على من يخالفها لتحقيق الأمن والاستقرار.
+          </p>
+          <button type="button" class="btn-reveal" aria-expanded="false" onclick="toggleDisclosure(this, 't1', 'القانون ضرورة اجتماعية لا غنى عنها؛ فلا مجتمع بلا قانون ولا قانون بلا مجتمع.')">
+            <i data-lucide="chevron-down" width="18" height="18"></i>
+            <span>عرض الشرح المفصل الكامل</span>
+          </button>
+          <div class="disclosure-panel" id="panel-t1">
+            <h4>أولاً: أصل الكلمة وتعريف القانون</h4>
+            <p>لفظ «قانون» معرب عن الأصل اليوناني <bdi dir="ltr">Kanun</bdi>، ويسمى بالإنجليزية <bdi dir="ltr">Law</bdi> وبالفرنسية <bdi dir="ltr">Le Droit</bdi> وبالإيطالية <bdi dir="ltr">Diritto</bdi> وبالإسبانية <bdi dir="ltr">Derecho</bdi> وبالألمانية <bdi dir="ltr">Recht</bdi>. وهو بالمعنى العام مجموعة القواعد القانونية الملزمة التي تنظم سلوك الأفراد في المجتمع والمقترنة بجزاء توقعه السلطة العامة.</p>
+            <h4>ثانياً: وظيفة القانون والعلاقة بالحق</h4>
+            <p>يهدف القانون إلى فرض الأمن والاستقرار في المجتمع، وكفالة تقدمه وارتقائه وتحديد أهدافه الاقتصادية والسياسية، وتحقيق العدالة والمساواة وصون حريات الأفراد والتوفيق بين مصالحهم المتعارضة. ويلزم أن يراعي القانون ظروف المجتمع ومبادئه وتقاليده.</p>
+            <div class="legal-note-box">
+              <strong>تلازم القانون والحق:</strong> القانون والحق وجهان لعملة واحدة؛ فالقانون يقرر الحقوق ويرسم حدودها ويكفل احترامها، والحق لا ينشأ ولا يُحمى إلا استناداً إلى قاعدة قانونية.
+            </div>
+          </div>
+          <div class="card-actions">
+            <span class="read-status-badge" id="badge-t1">غير مقروء بعد</span>
+          </div>
+        </article>
+
+        <!-- Card 2: خصائص القاعدة القانونية -->
+        <article class="topic-card" data-topic-id="t2">
+          <div class="topic-card-header">
+            <h3>خصائص القاعدة القانونية <span class="term-tag"><bdi dir="ltr">Legal Rule / Règle de Droit</bdi></span></h3>
+            <span class="topic-index">02</span>
+          </div>
+          <p class="topic-summary">
+            تتميز القاعدة القانونية بثلاث خصائص جوهرية: أنها قاعدة عامة ومجردة، وتنظم السلوك الخارجي للأفراد في المجتمع، ومصحوبة بجزاء مادي حال توقعه السلطة العامة.
+          </p>
+          <button type="button" class="btn-reveal" aria-expanded="false" onclick="toggleDisclosure(this, 't2', 'العمومية في التطبيق والتجريد في النشأة، مع جزاء مادي حالّ توقعه السلطة العامة، هو ما يميز القانون عن الأخلاق والمجاملات.')">
+            <i data-lucide="chevron-down" width="18" height="18"></i>
+            <span>عرض الشرح المفصل الكامل</span>
+          </button>
+          <div class="disclosure-panel" id="panel-t2">
+            <h4>1. قاعدة عامة ومجردة (<bdi dir="ltr">General &amp; Abstract / Générale et Abstraite</bdi>)</h4>
+            <p>العمومية تعني أنها لا توجه لشخص معين بالذات ولا تحكم واقعة معينة بذاتها، بل تطبق على كل من تتوافر فيه شروطها. والتجريد يعني أن صياغتها لا تتعلق بشخص أو واقعة محددة. فالعمومية والتجريد صفتان متلازمتان: القاعدة عامة من حيث تطبيقها ومجردة من حيث نشأتها. بخلاف القرار الإداري الفردي (مثل تعيين موظف) أو الحكم القضائي اللذين يخصان فرداً أو واقعة بذاتها.</p>
+            <h4>2. قاعدة تنظم سلوك الأفراد في المجتمع</h4>
+            <p>لا يهتم القانون بالنوايا الباطنية ما دامت لم تظهر للعالم الخارجي بأفعال مادية؛ لكنه قد يرتب آثاراً على النوايا إذا اتصلت بسلوك خارجي (مثل القتل مع سبق الإصرار أو حسن وسوء النية في العقود).</p>
+            <h4>3. قاعدة مصحوبة بجزاء توقعه السلطة العامة</h4>
+            <p>الجزاء مادي، حال، غير مؤجل، وتوقعه السلطة العامة، وهو ما يميز القاعدة القانونية عن قواعد الأخلاق والمجاملات والدين:</p>
+            <ul>
+              <li><strong>الجزاء الجنائي:</strong> عند مخالفة القانون الجنائي (الإعدام، السجن، الحبس، الغرامة).</li>
+              <li><strong>الجزاء المدني:</strong> التنفيذ العيني، التعويض (التنفيذ بمقابل)، البطلان (مطلق عند تخلف ركن، ونسبي عند عيب إرادة)، الفسخ، عدم النفاذ (كعدم تسجيل عقد بيع عقار بالنسبة للغير)، والغرامة التهديدية.</li>
+              <li><strong>الجزاء الإداري والتأديبي:</strong> الفصل من الخدمة، النقل، الخصم من المرتب، الإنذار، والتنبيه. وقد تجتمع هذه الجزاءات على فعل واحد كاختلاس الموظف العام.</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <span class="read-status-badge" id="badge-t2">غير مقروء بعد</span>
+          </div>
+        </article>
+
+        <!-- Card 3: أقسام القانون: العام والخاص -->
+        <article class="topic-card" data-topic-id="t3">
+          <div class="topic-card-header">
+            <h3>أقسام القانون: العام والخاص <span class="term-tag"><bdi dir="ltr">Public vs. Private Law</bdi></span></h3>
+            <span class="topic-index">03</span>
+          </div>
+          <p class="topic-summary">
+            معيار التفرقة الأساسي هو دخول الدولة طرفاً بصفتها صاحبة سيادة (القانون العام) أم تعامل الأفراد أو الدولة كشخص عادي (القانون الخاص).
+          </p>
+          <button type="button" class="btn-reveal" aria-expanded="false" onclick="toggleDisclosure(this, 't3', 'كلما ظهرت الدولة بسلطانها وسيادتها دخلنا نطاق القانون العام؛ وإذا تعاملت كالأفراد خضعت للقانون الخاص.')">
+            <i data-lucide="chevron-down" width="18" height="18"></i>
+            <span>عرض الشرح المفصل الكامل</span>
+          </button>
+          <div class="disclosure-panel" id="panel-t3">
+            <h4>أولاً: فروع القانون العام (<bdi dir="ltr">Public Law / Droit Public</bdi>)</h4>
+            <ul>
+              <li><strong>القانون الدولي العام (<bdi dir="ltr">Public International Law</bdi>):</strong> ينظم علاقات الدول وقت السلم والحرب والمنظمات الدولية (كالأمم المتحدة ومحكمة العدل الدولية).</li>
+              <li><strong>القانون الدستوري (<bdi dir="ltr">Constitutional Law</bdi>):</strong> التشريع الأسمى؛ يحدد شكل الدولة ونظام الحكم والسلطات الثلاث والحقوق والحريات الأساسية.</li>
+              <li><strong>القانون الإداري (<bdi dir="ltr">Administrative Law</bdi>):</strong> ينظم نشاط السلطة التنفيذية وتشكيل الجهاز الإداري والمرافق العامة والأموال العامة.</li>
+              <li><strong>القانون المالي (<bdi dir="ltr">Financial Law</bdi>):</strong> ينظم مالية الدولة؛ مواردها (ضرائب، رسوم، قروض) ومصروفاتها والموازنة العامة.</li>
+              <li><strong>القانون الجنائي (<bdi dir="ltr">Criminal Law</bdi>):</strong> يشمل قانون العقوبات (قسم عام وقسم خاص) وقانون الإجراءات الجنائية.</li>
+            </ul>
+            <h4>ثانياً: فروع القانون الخاص (<bdi dir="ltr">Private Law / Droit Privé</bdi>)</h4>
+            <ul>
+              <li><strong>القانون المدني (<bdi dir="ltr">Civil Law</bdi>):</strong> أصل القانون الخاص والشريعة العامة؛ ينظم علاقات الأسرة (الأحوال الشخصية) والمعاملات المالية (الأحوال العينية).</li>
+              <li><strong>القانون التجاري (<bdi dir="ltr">Commercial Law</bdi>):</strong> يقوم على السرعة والائتمان؛ ويتميز بحرية الإثبات، تظهير الأوراق التجارية، عدم منح مهلة للوفاء، والتضامن المفترض بين المدينين.</li>
+              <li><strong>القانون البحري (<bdi dir="ltr">Maritime Law</bdi>):</strong> ينظم العلاقات الناشئة عن الملاحة البحرية والسفينة وعقد العمل البحري.</li>
+              <li><strong>قانون العمل (<bdi dir="ltr">Labour Law</bdi>):</strong> يحكم علاقة العمل التابع وحماية العمال، وقد استقل عنه قانون التأمينات الاجتماعية.</li>
+              <li><strong>القانون الدولي الخاص (<bdi dir="ltr">Private International Law</bdi>):</strong> يحدد المحكمة المختصة والقانون واجب التطبيق في المنازعات ذات العنصر الأجنبي عبر ضوابط الإسناد.</li>
+              <li><strong>قانون المرافعات المدنية والتجارية (<bdi dir="ltr">Code of Civil Procedures</bdi>):</strong> ينظم السلطة القضائية وإجراءات التقاضي وطرق الطعن والتنفيذ.</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <span class="read-status-badge" id="badge-t3">غير مقروء بعد</span>
+          </div>
+        </article>
+
+        <!-- Card 4: القواعد الآمرة والمكملة -->
+        <article class="topic-card" data-topic-id="t4">
+          <div class="topic-card-header">
+            <h3>القواعد الآمرة والمكملة <span class="term-tag"><bdi dir="ltr">Mandatory &amp; Supplementary Rules</bdi></span></h3>
+            <span class="topic-index">04</span>
+          </div>
+          <p class="topic-summary">
+            القواعد الآمرة لا يجوز الاتفاق على مخالفتها لتعلقها بالنظام العام والآداب، بينما القواعد المكملة يجوز للأفراد الاتفاق على خلافها ما لم يسكتوا عن التنظيم.
+          </p>
+          <button type="button" class="btn-reveal" aria-expanded="false" onclick="toggleDisclosure(this, 't4', 'لاحظ أن القاعدة المكملة ملزمة كالقاعدة الآمرة تماماً، لكن شرط تطبيقها عدم وجود اتفاق خاص يخالفها!')">
+            <i data-lucide="chevron-down" width="18" height="18"></i>
+            <span>عرض الشرح المفصل الكامل</span>
+          </button>
+          <div class="disclosure-panel" id="panel-t4">
+            <h4>أولاً: التعريف والطبيعة الإلزامية</h4>
+            <p><strong>القواعد الآمرة (<bdi dir="ltr">Règles Impératives</bdi>):</strong> لا يجوز للأفراد الاتفاق على مخالفة أحكامها، وكل اتفاق مخالف يقع باطلاً بطلاناً مطلقاً (مثل تحريم الاعتداء، الضرائب، الخدمة العسكرية، سن الرشد). وقد تتضمن أمراً أو نهياً.</p>
+            <p><strong>القواعد المكملة (<bdi dir="ltr">Règles Supplétives</bdi>):</strong> تجيز لأصحاب الشأن استبعاد حكمها باتفاق خاص؛ فإن سكتوا، كانت ملزمة لهم كالقاعدة الآمرة (مثل دفع ثمن المبيع وقت تسليمه في المادة 457 مدني، ورد العين المؤجرة بالحالة التي سلمت عليها في المادة 591 مدني).</p>
+            <h4>ثانياً: معايير التمييز</h4>
+            <ul>
+              <li><strong>المعيار المادي (اللفظي):</strong> الرجوع إلى عبارات النص؛ كأن ينص على بطلان كل اتفاق مخالف (مثل م 131 مدني بشأن التعامل في تركة إنسان على قيد الحياة، وم 147 نظرية الظروف الطارئة)، أو ينص صراحة على جواز الاتفاق المخالف (مثل عبارة «ما لم يوجد اتفاق أو عرف يقضي بغير ذلك» في م 348 و358 و456 مدني).</li>
+              <li><strong>المعيار المعنوي:</strong> إذا خلا النص من دلالة لفظية، يُبحث في مدى اتصاله بالنظام العام (<bdi dir="ltr">L'ordre Public</bdi>) أو الآداب العامة (<bdi dir="ltr">Les Bonnes Mœurs</bdi>)؛ وكلاهما فكرة مرنة نسبية تتغير بتغير الزمان والمكان (فكل قواعد القانون العام آمرة، وفي القانون الخاص تتصل الآمرة غالباً بالأحوال الشخصية بينما تغلب المكملة في المعاملات المالية، مع بطلان عقود القمار م 739 مدني لمخالفتها الآداب).</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <span class="read-status-badge" id="badge-t4">غير مقروء بعد</span>
+          </div>
+        </article>
+
+        <!-- Card 5: نفاذ القانون وتطبيقه (المكان، الزمان، الجهل بالقانون) -->
+        <article class="topic-card" data-topic-id="t5">
+          <div class="topic-card-header">
+            <h3>تطبيق القانون: النفاذ، المكان، والجهل به <span class="term-tag"><bdi dir="ltr">Application of Law</bdi></span></h3>
+            <span class="topic-index">05</span>
+          </div>
+          <p class="topic-summary">
+            يسري القانون على كافة الإقليم بمجرد نشره ومضي المدة المقررة، ولا يجوز لأحد الاعتذار بجهل القانون سواء كان مواطناً أم أجنبياً أو أمياً.
+          </p>
+          <button type="button" class="btn-reveal" aria-expanded="false" onclick="toggleDisclosure(this, 't5', 'مبدأ عدم جواز الاعتذار بجهل القانون يسري على القواعد الآمرة والمكملة معاً؛ وإلا لأصبح العلم الشخصي ذريعة للتحلل من القانون.')">
+            <i data-lucide="chevron-down" width="18" height="18"></i>
+            <span>عرض الشرح المفصل الكامل</span>
+          </button>
+          <div class="disclosure-panel" id="panel-t5">
+            <h4>1. النشر والنفاذ من حيث الزمان</h4>
+            <p>بعد التصديق والإصدار، يُنشر القانون في الجريدة الرسمية خلال أسبوعين من إصداره، ويُعمل به — كأصل عام — بعد مضي شهر من اليوم التالي لتاريخ نشره، ما لم يحدد القانون ميعاداً أقصر (في حالات الاستعجال) أو أطول للعمل به. ولا يغني عن النشر في الجريدة الرسمية أي وسيلة إعلام أخرى.</p>
+            <p>وكأصل دستوري وقانوني مستقر في النظام القانوني، يسري التشريع الجديد بأثر فوري ومباشر على الوقائع المستقبلية ولا يسري بأثر رجعي على الماضي إلا بنص صريح أو في القانون الجنائي الأصلح للمتهم.</p>
+            <h4>2. تطبيق القانون من حيث المكان</h4>
+            <p>يتسم التشريع بعمومية سريانه على كافة إقليم الدولة (<bdi dir="ltr">Territoriality</bdi>)، وإذا شاب العلاقة القانونية عنصر أجنبي (كاختلاف جنسية المتعاقدين أو مكان إبرام العقد أو موضع المال)، تولت قواعد <strong>القانون الدولي الخاص</strong> تحديد المحكمة المختصة والقانون واجب التطبيق عبر ضوابط الإسناد.</p>
+            <h4>3. مبدأ عدم جواز الاعتذار بجهل القانون (<bdi dir="ltr">Excuse of Ignorance of Law</bdi>)</h4>
+            <p>بمجرد نشر التشريع، يُفترض علم الكافة به، ويسري ذلك على جميع القواعد الآمرة والمكملة دون استثناء، فلا يُقبل من أمي أو أجنبي أو مسافر الدفع بجهله، بينما يظل «الغلط في القانون» معتبراً كعيب من عيوب الرضا في العقود متى انطبق وصف الغلط الجوهري دون أن يعطل نفاذ القاعدة القانونية.</p>
+          </div>
+          <div class="card-actions">
+            <span class="read-status-badge" id="badge-t5">غير مقروء بعد</span>
+          </div>
+        </article>
+
+        <!-- Card 6: القواعد الموضوعية والشكلية والمكتوبة وغير المكتوبة -->
+        <article class="topic-card" data-topic-id="t6">
+          <div class="topic-card-header">
+            <h3>أنواع أخرى للقواعد القانونية <span class="term-tag"><bdi dir="ltr">Substantive vs. Procedural</bdi></span></h3>
+            <span class="topic-index">06</span>
+          </div>
+          <p class="topic-summary">
+            تنقسم القواعد القانونية أيضاً من حيث مضمونها إلى قواعد موضوعية وأخرى شكلية، ومن حيث تدوينها إلى قواعد مكتوبة (التشريع) وأخرى غير مكتوبة (العرف).
+          </p>
+          <button type="button" class="btn-reveal" aria-expanded="false" onclick="toggleDisclosure(this, 't6', 'القواعد الموضوعية تحدد الحقوق والواجبات، أما الشكلية فترسم طريق اقتضائها وحمايتها أمام القضاء.')">
+            <i data-lucide="chevron-down" width="18" height="18"></i>
+            <span>عرض الشرح المفصل الكامل</span>
+          </button>
+          <div class="disclosure-panel" id="panel-t6">
+            <h4>أولاً: قواعد موضوعية وقواعد شكلية</h4>
+            <p><strong>القواعد الموضوعية:</strong> هي التي تحدد الحقوق والواجبات في ذاتها وتكون معظم فروع القانون كالقانون المدني والتجاري وقانون العقوبات.</p>
+            <p><strong>القواعد الشكلية (الإجرائية):</strong> هي التي توضح كيفية تطبيق القواعد الموضوعية وتنفيذها أمام القضاء؛ ومن أبرزها قانون المرافعات المدنية والتجارية وقانون الإجراءات الجنائية.</p>
+            <h4>ثانياً: قواعد مكتوبة وقواعد غير مكتوبة</h4>
+            <p><strong>القواعد المكتوبة:</strong> ترد في وثيقة رسمية مكتوبة وتتمثل في التشريع بمختلف درجاته، وتتميز بالوضوح وسهولة التعديل ووحدة التطبيق على كامل الإقليم.</p>
+            <p><strong>القواعد غير المكتوبة:</strong> تتمثل أساساً في العرف الذي ينشأ في ضمير الجماعة عبر الاطراد والاعتقاد بالإلزام، وتتجلى أهمية هذا التقسيم في أن بعض نظم التفسير أو الطعن قد تقتصر على القواعد المكتوبة.</p>
+          </div>
+          <div class="card-actions">
+            <span class="read-status-badge" id="badge-t6">غير مقروء بعد</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERACTIVE MODULE 1: هرم تدرج التشريع التفاعلي
+         ========================================================= -->
+    <section id="pyramid-lab" class="section-block reveal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">مختبر تفاعلي — تدرج القوة القانونية</span>
+          <h2>هرم تدرج التشريع (<bdi dir="ltr">Hierarchy of Legislation</bdi>)</h2>
+          <p class="section-subtitle">انقر على أي مرتبة في الهرم التشريعي لاستعراض قوتها الإلزامية، طرق سنها وتعديلها، ومبدأ عدم مخالفة الأدنى للأعلى.</p>
+        </div>
+      </div>
+
+      <div class="interactive-panel">
+        <div class="pyramid-layout">
+          <div class="pyramid-stack" role="tablist" aria-label="مراتب التشريع">
+            <button type="button" class="pyramid-tier pyramid-tier-1 active" data-tier="constitution" onclick="selectPyramidTier('constitution', this)">
+              <span class="pyramid-tier-title">1. التشريع الأساسي (الدستور)</span>
+              <span class="pyramid-tier-sub"><bdi dir="ltr">Constitution</bdi> — قمة الهرم</span>
+            </button>
+            <button type="button" class="pyramid-tier pyramid-tier-2" data-tier="ordinary" onclick="selectPyramidTier('ordinary', this)">
+              <span class="pyramid-tier-title">2. التشريع العادي (القانون)</span>
+              <span class="pyramid-tier-sub"><bdi dir="ltr">La Loi</bdi> — السلطة التشريعية</span>
+            </button>
+            <button type="button" class="pyramid-tier pyramid-tier-3" data-tier="subordinate" onclick="selectPyramidTier('subordinate', this)">
+              <span class="pyramid-tier-title">3. التشريع الفرعي (اللوائح)</span>
+              <span class="pyramid-tier-sub"><bdi dir="ltr">Le Règlement</bdi> — السلطة التنفيذية</span>
+            </button>
+          </div>
+
+          <div class="pyramid-detail-box" id="pyramid-detail-box">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="companion-bar">
+          <svg class="companion-avatar-mini" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="36" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+            <circle cx="40" cy="34" r="14" fill="var(--surface-container)"/>
+            <path d="M26 36 Q26 51 40 53 Q54 51 54 36 Q50 45 40 46 Q30 45 26 36 Z" fill="var(--on-surface-variant)"/>
+            <rect x="30" y="29" width="8" height="6" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
+            <rect x="42" y="29" width="8" height="6" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
+            <path d="M22 72 Q40 56 58 72 Z" fill="var(--outline)"/>
+          </svg>
+          <div class="companion-msg" id="pyramid-companion-msg">
+            <strong>تعليق المستشار القانوني:</strong> الدستور هو القانون الوضعي الأسمى، وقد قضت محكمة النقض عام 1975 بأنه يمتنع على المحاكم إعمال أي تشريع أدنى يخالف نصوص الدستور الصالحة بذاتها للإعمال.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: مصادر القانون (Sources of Law)
+         ========================================================= -->
+    <section id="sources-law" class="section-block reveal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">الباب الثاني من القسم الأول — <bdi dir="ltr">Sources de Droit</bdi></span>
+          <h2>مصادر القانون الرسمية والتفسيرية</h2>
+          <p class="section-subtitle">ترتيب المصادر التي يلتزم القاضي بالرجوع إليها وفقاً للمادة الأولى من القانون المدني المصري، فضلاً عن المصادر التفسيرية.</p>
+        </div>
+      </div>
+
+      <div class="card-grid-asymmetric">
+        <div class="card-grid">
+          <!-- Card 7: العرف -->
+          <article class="topic-card" data-topic-id="t7">
+            <div class="topic-card-header">
+              <h3>العرف <span class="term-tag"><bdi dir="ltr">Custom / La Coutume</bdi></span></h3>
+              <span class="topic-index">07</span>
+            </div>
+            <p class="topic-summary">
+              المصدر الرسمي الاحتياطي الأول بعد التشريع؛ ينشأ من اعتياد الناس سلوكاً معيناً مع اعتقادهم بإلزاميته القانونية.
+            </p>
+            <button type="button" class="btn-reveal" aria-expanded="false" onclick="toggleDisclosure(this, 't7', 'الركن المعنوي (اعتقاد الإلزام) هو الذي يفصل بين العرف الملزم والعادة الاتفاقية.')">
+              <i data-lucide="chevron-down" width="18" height="18"></i>
+              <span>عرض الشرح المفصل الكامل</span>
+            </button>
+            <div class="disclosure-panel" id="panel-t7">
+              <h4>1. أركان العرف</h4>
+              <ul>
+                <li><strong>الركن المادي (الاعتياد):</strong> يُشترط أن تكون العادة عامة (لا يشترط شمول كل الأفراد، تكفي طائفة كالتجار أو أهل إقليم)، قديمة، ثابتة ومطردة، وألا تخالف النظام العام والآداب (فالأخذ بالثأر لا ينشئ عرفاً قانونياً مهما طال أمده).</li>
+                <li><strong>الركن المعنوي (اعتقاد الإلزام):</strong> استقرار الشعور لدى الناس بأن السلوك ملزم ومخالفته تستتبع جزاءً، وهو ما يميز العرف عن العادة الاتفاقية التي لا تُطبق إلا إذا ثبت اتجاه إرادة المتعاقدين إليها.</li>
+              </ul>
+              <h4>2. وظائف العرف</h4>
+              <p><strong>العرف المكمل للتشريع:</strong> يطبق عند خلو التشريع من نص (مثل اعتبار منقولات الزوجية في منزل الزوجية مملوكة للزوجة المسلمة ما لم يقم دليل على العكس).</p>
+              <p><strong>العرف المساعد للتشريع:</strong> يستعان به في تفسير إرادة المتعاقدين أو تحديد ما يحيل إليه التشريع صراحة.</p>
+            </div>
+            <div class="card-actions">
+              <span class="read-status-badge" id="badge-t7">غير مقروء بعد</span>
+            </div>
+          </article>
+
+          <!-- Card 8: الشريعة الإسلامية والقانون الطبيعي والفقه والقضاء -->
+          <article class="topic-card" data-topic-id="t8">
+            <div class="topic-card-header">
+              <h3>الشريعة، القانون الطبيعي، الفقه والقضاء</h3>
+              <span class="topic-index">08</span>
+            </div>
+            <p class="topic-summary">
+              مبادئ الشريعة الإسلامية ومبادئ القانون الطبيعي وقواعد العدالة كمصادر احتياطية، إلى جانب الفقه (<bdi dir="ltr">Jurisprudence</bdi>) والقضاء (<bdi dir="ltr">Judiciary</bdi>) كمصادر تفسيرية.
+            </p>
+            <button type="button" class="btn-reveal" aria-expanded="false" onclick="toggleDisclosure(this, 't8', 'الفقه والقضاء مصادر تفسيرية يسترشد بها القاضي لتوضيح الغامض وسد النقص دون أن تكون ملزمة كالتشريع.')">
+              <i data-lucide="chevron-down" width="18" height="18"></i>
+              <span>عرض الشرح المفصل الكامل</span>
+            </button>
+            <div class="disclosure-panel" id="panel-t8">
+              <h4>1. مبادئ الشريعة الإسلامية (<bdi dir="ltr">Islamic Sharia</bdi>)</h4>
+              <p>مصادرها المتفق عليها أربعة: القرآن الكريم، السنة النبوية، الإجماع (اتفاق المجتهدين على حكم شرعي)، والقياس (إلحاق أمر بآخر لاشتراكهما في العلة، كقياس المخدرات على تحريم الخمر). وتأتي في المرتبة الثالثة في المعاملات المدنية بعد التشريع والعرف، بينما تعد مصدراً أصلياً في مسائل الأحوال الشخصية.</p>
+              <h4>2. مبادئ القانون الطبيعي وقواعد العدالة (<bdi dir="ltr">Natural Law &amp; Equity</bdi>)</h4>
+              <p>القانون الطبيعي هو المثل الأعلى الذي يستخلصه العقل البشري السليم، وقواعد العدالة توحي بها الضمير المستنير لإعطاء كل ذي حق حقه. ويلجأ إليها القاضي عند انعدام النص والعرف ومبادئ الشريعة، مع التزامه بعدم الخروج على المبادئ الأساسية للقانون الوضعي.</p>
+              <h4>3. المصادر التفسيرية: الفقه (<bdi dir="ltr">Jurisprudence / Doctrine</bdi>) والقضاء (<bdi dir="ltr">Judiciary</bdi>)</h4>
+              <p><strong>الفقه:</strong> مجموع آراء فقهاء القانون وشراحه في مؤلفاتهم وأبحاثهم؛ يمهد لتطوير التشريع ويفسر غوامضه.</p>
+              <p><strong>القضاء:</strong> مجموعة الأحكام الصادرة عن المحاكم، وخاصة محكمة النقض التي تكتسب مبادئها المستقرة حجية أدبية وعملية بالغة الأثر دون أن تغلّ يد القضاء عن التطور والعدول عند الحاجة.</p>
+            </div>
+            <div class="card-actions">
+              <span class="read-status-badge" id="badge-t8">غير مقروء بعد</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Summary Order Table (Charter style) -->
+        <aside class="charter-table-wrap">
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>المرتبة</th>
+                <th>المصدر القانوني</th>
+                <th>التصنيف</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>01</strong></td>
+                <td>التشريع (دستور، قانون، لائحة)</td>
+                <td>مصدر رسمي أصلي</td>
+              </tr>
+              <tr>
+                <td><strong>02</strong></td>
+                <td>العرف (<bdi dir="ltr">Custom</bdi>)</td>
+                <td>مصدر رسمي احتياطي 1</td>
+              </tr>
+              <tr>
+                <td><strong>03</strong></td>
+                <td>مبادئ الشريعة الإسلامية</td>
+                <td>مصدر رسمي احتياطي 2</td>
+              </tr>
+              <tr>
+                <td><strong>04</strong></td>
+                <td>القانون الطبيعي والعدالة</td>
+                <td>مصدر رسمي احتياطي 3</td>
+              </tr>
+              <tr>
+                <td><strong>مساند</strong></td>
+                <td>الفقه (<bdi dir="ltr">Doctrine</bdi>) والقضاء (<bdi dir="ltr">Judiciary</bdi>)</td>
+                <td>مصادر تفسيرية</td>
+              </tr>
+            </tbody>
+          </table>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERACTIVE MODULE 2: ممرّن تصنيف القواعد والأهلية
+         ========================================================= -->
+    <section id="classifier-lab" class="section-block reveal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">مختبر تفاعلي — التدريب المنهجي</span>
+          <h2>ممرّن تصنيف القواعد والسيناريوهات القانونية</h2>
+          <p class="section-subtitle">اختر محور التدريب ثم صنّف السيناريو المعروض، ليقوم المستشار القانوني بتقييم إجابتك وتوضيح الأساس القانوني فوراً.</p>
+        </div>
+      </div>
+
+      <div class="interactive-panel">
+        <div class="trainer-tabs" role="tablist" aria-label="محاور التدريب">
+          <button type="button" class="trainer-mode-btn active" onclick="setTrainerMode('branch', this)">1. قانون عام أم خاص؟</button>
+          <button type="button" class="trainer-mode-btn" onclick="setTrainerMode('ruleType', this)">2. قاعدة آمرة أم مكملة؟</button>
+          <button type="button" class="trainer-mode-btn" onclick="setTrainerMode('capacity', this)">3. تحديد الأهلية وحكم التصرف</button>
+        </div>
+
+        <div class="scenario-box">
+          <div class="figure-label" id="trainer-counter">سيناريو 1 من 3</div>
+          <p class="scenario-text" id="trainer-scenario-text"></p>
+          <div class="options-row" id="trainer-options"></div>
+          <div class="feedback-banner" id="trainer-feedback"></div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn-secondary" onclick="prevTrainerItem()">السيناريو السابق</button>
+          <span id="trainer-score-badge" style="font-weight: 600; color: var(--primary);">إجابات صحيحة في هذا التدريب: 0</span>
+          <button type="button" class="btn-primary" onclick="nextTrainerItem()">السيناريو التالي</button>
+        </div>
+
+        <div class="companion-bar">
+          <svg id="trainer-student-svg" class="companion-avatar-mini" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="36" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+            <circle cx="40" cy="36" r="14" fill="var(--surface-container)"/>
+            <path d="M26 33 Q27 18 41 18 Q54 19 54 33 Q49 24 40 25 Q31 25 26 33 Z" fill="var(--primary)"/>
+            <circle cx="35" cy="35" r="1.7" fill="var(--on-surface)"/>
+            <circle cx="45" cy="35" r="1.7" fill="var(--on-surface)"/>
+            <path d="M34 42 Q40 46 46 42" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M22 72 Q40 57 58 72 Z" fill="var(--primary)"/>
+          </svg>
+          <div class="companion-msg" id="trainer-companion-msg">
+            <strong>طالب القانون الشغوف:</strong> هيا نطبق ما درسناه! تأمل طرفي العلاقة أو عبارة النص القانوني قبل اختيار التصنيف الصحيح.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: نظرية الحق (Theory of Right)
+         ========================================================= -->
+    <section id="right-theory" class="section-block reveal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">القسم الثاني — <bdi dir="ltr">Theory of Right / Théorie du Droit Subjectif</bdi></span>
+          <h2>نظرية الحق: أنواعه، أركانه، الأهلية، ومصادره</h2>
+          <p class="section-subtitle">تحليل شامل لماهية الحق، وتقسيماته المالية وغير المالية، والشخصية القانونية الطبيعية والاعتبارية، ونظرية الأهلية والذمة المالية والتقادم.</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <!-- Card 9: ماهية الحق وأنواعه (غير المالية والمالية) -->
+        <article class="topic-card" data-topic-id="t9">
+          <div class="topic-card-header">
+            <h3>ماهية الحق وتقسيماته <span class="term-tag"><bdi dir="ltr">Real vs. Personal Rights</bdi></span></h3>
+            <span class="topic-index">09</span>
+          </div>
+          <p class="topic-summary">
+            استئثار الشخص بقيمة معينة وتسلطه عليها بحماية القانون؛ وينقسم إلى حقوق غير مالية (سياسية، شخصية، أسرة) وحقوق مالية (عينية وشخصية ومختلطة).
+          </p>
+          <button type="button" class="btn-reveal" aria-expanded="false" onclick="toggleDisclosure(this, 't9', 'الحق العيني يرد على شيء مادي ويمنح صاحبه ميزتي التتبع والأولوية، أما الحق الشخصي فهو رابطة بين دائن ومدين.')">
+            <i data-lucide="chevron-down" width="18" height="18"></i>
+            <span>عرض الشرح المفصل الكامل</span>
+          </button>
+          <div class="disclosure-panel" id="panel-t9">
+            <h4>أولاً: تمييز الحق عما يختلط به</h4>
+            <p>يختلف الحق عن <strong>المصلحة</strong> (فهي الغاية العملية لا جوهر الحق)، وعن <strong>الواجب</strong> (كل حق يقابله واجب عام أو خاص)، وعن <strong>الرخصة</strong> (<bdi dir="ltr">Faculté</bdi> التي تمنح مكنة في مرحلة إنشاء المراكز القانونية لا ثباتها)، وعن <strong>الحرية</strong> ذات النطاق الأوسع.</p>
+            <h4>ثانياً: الحقوق غير المالية (<bdi dir="ltr">Droits Extra-Patrimoniaux</bdi>)</h4>
+            <ul>
+              <li><strong>الحقوق السياسية:</strong> كحق الانتخاب والترشح، وتقتصر على المواطنين وتنتمي للقانون العام.</li>
+              <li><strong>حقوق الشخصية:</strong> حماية المقومات المادية (الحياة، سلامة الجسد)، والمعنوية (الشرف، الاسم، الصورة، الأسرار)، والحريات الشخصية؛ وهي لا يُتصرف فيها ولا تُحجز ولا تسقط بالتقادم ولا تنتقل للورثة.</li>
+              <li><strong>حقوق الأسرة:</strong> تثبت للشخص باعتباره فرداً في أسرة (قرابة نسب أو مصاهرة).</li>
+            </ul>
+            <h4>ثالثاً: الحقوق المالية (<bdi dir="ltr">Droits Patrimoniaux</bdi>)</h4>
+            <ul>
+              <li><strong>الحقوق العينية (<bdi dir="ltr">Real Rights / Droits Réels</bdi>):</strong> سلطة مباشرة على شيء معين، تمنح ميزتي <strong>التتبع</strong> و<strong>الأولوية</strong>. تنقسم إلى: <strong>عينية أصلية</strong> (الملكية، والانتفاع، والاستعمال، والسكنى، والحكر، والارتفاق الذي يشترط عقارين مملوكين لشخصين مختلفين)، و<strong>عينية تبعية</strong> كضمان للوفاء (الرهن الرسمي م 1030 مدني، الاختصاص، الرهن الحيازي، الامتياز).</li>
+              <li><strong>الحقوق الشخصية / الالتزامات (<bdi dir="ltr">Personal Rights / Droits Personnels</bdi>):</strong> رابطة بين دائن ومدين محلها عمل أو امتناع عن عمل.</li>
+              <li><strong>الحقوق الذهنية / حق المؤلف (<bdi dir="ltr">Droits Mixtes</bdi>):</strong> تجمع جانباً أدبياً غير مالي وجانباً مالياً مؤقتاً بحياة المؤلف و50 سنة بعد وفاته، ثم يصبح المصنف ملكاً عاماً.</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <span class="read-status-badge" id="badge-t9">غير مقروء بعد</span>
+          </div>
+        </article>
+
+        <!-- Card 10: أشخاص الحق (الطبيعي والاعتباري) والذمة المالية -->
+        <article class="topic-card" data-topic-id="t10">
+          <div class="topic-card-header">
+            <h3>الشخصية القانونية والذمة المالية <span class="term-tag"><bdi dir="ltr">Legal Personality</bdi></span></h3>
+            <span class="topic-index">10</span>
+          </div>
+          <p class="topic-summary">
+            تبدأ شخصية الإنسان بتمام ولادته حياً وتنتهي بالوفاة الحقيقية أو الحكمية (المفقود)، كما يعترف القانون بالشخص الاعتباري بذمة مالية وموطن مستقلين.
+          </p>
+          <button type="button" class="btn-reveal" aria-expanded="false" onclick="toggleDisclosure(this, 't10', 'الذمة المالية توضح مبدأ الضمان العام للدائنين وقاعدة: لا تركة إلا بعد سداد الديون!')">
+            <i data-lucide="chevron-down" width="18" height="18"></i>
+            <span>عرض الشرح المفصل الكامل</span>
+          </button>
+          <div class="disclosure-panel" id="panel-t10">
+            <h4>أولاً: الشخص الطبيعي (<bdi dir="ltr">Natural Person</bdi>)</h4>
+            <ul>
+              <li><strong>البداية والنهاية:</strong> تبدأ بتمام الولادة حياً والانفصال عن الأم (م 29 مدني)، مع ثبوت حقوق محددة للحمل المستكن (النسب، الجنسية، الميراث، الوصية، التأمين). وتنتهي بالموت الحقيقي أو الحكمي للمفقود (بعد 4 سنوات في الظروف التي يغلب فيها الهلاك، وسنة في حوادث السفن والطائرات والعمليات الحربية وفقاً للمرسوم بقانون 25 لسنة 1929).</li>
+              <li><strong>الموطن والاسم والحالة:</strong> أخذ المشرع المصري بالتصوير الواقعي للموطن في م 40 مدني (مكان الإقامة المعتادة)، مع اعتراف بموطن خاص للتجارة وللقاصر المأذون له (من أتم 18 سنة).</li>
+              <li><strong>الذمة المالية (<bdi dir="ltr">Patrimony / Le Patrimoine</bdi>):</strong> مجموع ما للشخص من حقوق وما عليه من التزامات مالية حاضراً ومستقبلاً؛ وتشمل عنصراً إيجابياً وعنصراً سلبياً، وتؤسس قاعدة الضمان العام للدائنين وقاعدة «لا تركة إلا بعد سداد الديون».</li>
+            </ul>
+            <h4>ثانياً: الشخص المعنوي (<bdi dir="ltr">Legal Personality / Personne Morale</bdi>)</h4>
+            <p>مجموعة من الأشخاص أو الأموال تهدف لغرض مشروع معين (كالشركات والجمعيات والمؤسسات). يتميز باسم وموطن (مركز إدارته الرئيسي م 53 مدني) وجنسية (م 11/2 مدني) وذمة مالية مستقلة تماماً عن ذمم أعضائه، وأهلية كاملة في حدود الغرض الذي أنشئ من أجله، ويسأل مدنياً عن أخطاء مديريه.</p>
+          </div>
+          <div class="card-actions">
+            <span class="read-status-badge" id="badge-t10">غير مقروء بعد</span>
+          </div>
+        </article>
+
+        <!-- Card 11: الأهلية وعوارضها وموانعها -->
+        <article class="topic-card" data-topic-id="t11">
+          <div class="topic-card-header">
+            <h3>الأهلية القانونية وعوارضها <span class="term-tag"><bdi dir="ltr">Legal Capacity / Capacité</bdi></span></h3>
+            <span class="topic-index">11</span>
+          </div>
+          <p class="topic-summary">
+            تنقسم إلى أهلية وجوب (تثبت لكل إنسان) وأهلية أداء (تتوقف على التمييز والسن وعوارض الأهلية)، مع تفاوت حكم التصرفات بين النفع المحض والضرر المحض والدائرة بينهما.
+          </p>
+          <button type="button" class="btn-reveal" aria-expanded="false" onclick="toggleDisclosure(this, 't11', 'أحكام الأهلية من النظام العام؛ فلا يجوز النزول عن الأهلية أو تعديل أحكامها باتفاق الأفراد وفق المادة 48 مدني.')">
+            <i data-lucide="chevron-down" width="18" height="18"></i>
+            <span>عرض الشرح المفصل الكامل</span>
+          </button>
+          <div class="disclosure-panel" id="panel-t11">
+            <h4>أولاً: أهلية الوجوب vs أهلية الأداء</h4>
+            <p><strong>أهلية الوجوب:</strong> صلاحية الشخص لاكتساب الحقوق والتحمل بالالتزامات (كاملة منذ الولادة وناقصة للجنين).</p>
+            <p><strong>أهلية الأداء (<bdi dir="ltr">Capacité d'exercice</bdi>):</strong> صلاحية الشخص لمباشرة التصرفات القانونية بنفسه، ومناطها التمييز وتخضع لثلاث درجات: عديم أهلية (دون 7 سنوات أو المجنون والمعتوه)، ناقص أهلية (من 7 إلى قبل 21 سنة، والسفيه وذو الغفلة)، وكامل أهلية (21 سنة فما فوق دون عارض).</p>
+            <h4>ثانياً: تقسيم التصرفات القانونية</h4>
+            <ul>
+              <li><strong>نافعة نفعاً محضاً (كقبول الهبة):</strong> صحيحة من ناقص الأهلية، وباطلة من عديم الأهلية.</li>
+              <li><strong>ضارة ضرراً محضاً (كالهبة والإبراء):</strong> باطلة بطلاناً مطلقاً من عديم الأهلية وناقصها معاً.</li>
+              <li><strong>دائرة بين النفع والضرر (كالبيع والإيجار):</strong> باطلة من عديم الأهلية، وقابلة للإبطال لمصلحة ناقص الأهلية (تزول بالإجازة من الولي أو القاصر بعد رشده).</li>
+            </ul>
+            <h4>ثالثاً: عوارض الأهلية وموانعها</h4>
+            <p>تشمل العوارض العقلية (الجنون والعته والسفه والغفلة)، و<strong>العاهات الجسمانية</strong> (اجتماع اثنتين من الصم والبكم والعمى يستوجب تعيين مساعد قضائي للتصرفات الهامة في م 117/2 مدني و39 ولاية على المال)، و<strong>الغيبة</strong>، و<strong>المانع القانوني</strong> (المحكوم عليه بعقوبة جناية يُمنع من إدارة أمواله مدة اعتقاله وفق م 25 عقوبات ويعيّن له قيم).</p>
+          </div>
+          <div class="card-actions">
+            <span class="read-status-badge" id="badge-t11">غير مقروء بعد</span>
+          </div>
+        </article>
+
+        <!-- Card 12: محل الحق، مصادره، وانقضاؤه بالتقادم -->
+        <article class="topic-card" data-topic-id="t12">
+          <div class="topic-card-header">
+            <h3>محل الحق، مصادره، والتقادم <span class="term-tag"><bdi dir="ltr">Prescription &amp; Sources</bdi></span></h3>
+            <span class="topic-index">12</span>
+          </div>
+          <p class="topic-summary">
+            تقسيم الأشياء (مثلية وقيمية)، التصرف القانوني والواقعة القانونية كمصادر للحق، ونظرية التعسف في استعمال الحق وانقضاء الالتزام بالوفاء أو التقادم المسقط.
+          </p>
+          <button type="button" class="btn-reveal" aria-expanded="false" onclick="toggleDisclosure(this, 't12', 'التقادم المسقط لا تحكم به المحكمة من تلقاء نفسها بل يجب أن يتمسك به المدين؛ كما أن الأشياء المثلية لا تهلك!')">
+            <i data-lucide="chevron-down" width="18" height="18"></i>
+            <span>عرض الشرح المفصل الكامل</span>
+          </button>
+          <div class="disclosure-panel" id="panel-t12">
+            <h4>أولاً: محل الحق وتقسيمات الأشياء</h4>
+            <p>الأشياء الخارجة عن التعامل إما بطبيعتها وإما بحكم القانون (الأموال العامة والمخدرات). وتنقسم الأشياء إلى <strong>قيمية</strong> (تنتقل ملكيتها بالعقد وتنبرئ ذمة المدين إذا هلكت بسبب أجنبي) و<strong>مثلية</strong> (لا تنتقل ملكيتها إلا بالإفراز، ولا ينقضي الالتزام بها بالهلاك لأن المثليات لا تهلك).</p>
+            <h4>ثانياً: مصادر الحق الإرادية وغير الإرادية</h4>
+            <ul>
+              <li><strong>المصادر الإرادية (<bdi dir="ltr">L'Acte Juridique</bdi>):</strong> التصرف القانوني (عقد أو إرادة منفردة كالوصية)، يقوم على مبدأ سلطان الإرادة وأركانه الثلاثة: التراضي، المحل (ممكناً، معيناً، مشروعاً)، والسبب. ويخضع لقاعدتي «العقد شريعة المتعاقدين» (م 147 مدني) و«نسبية آثار العقد».</li>
+              <li><strong>المصادر غير الإرادية (<bdi dir="ltr">Faits Juridiques</bdi>):</strong> الوقائع الطبيعية ووقائع الإنسان كالفعل النافع (الإثراء بلا سبب)، والفعل الضار (المسؤولية التقصيرية بأركانها: الخطأ والضرر وعلاقة السببية)، وواقعة الجوار والقانون.</li>
+            </ul>
+            <h4>ثالثاً: التقادم المسقط (<bdi dir="ltr">Extinctive Prescription</bdi>)</h4>
+            <p>تنقضي الحقوق الشخصية بمضي المدة دون مطالبة: <strong>15 سنة</strong> كأصل عام، و<strong>5 سنوات</strong> للحقوق الدورية المتجددة (الأجرة والفوائد) وحقوق المهن الحرة، و<strong>3 سنوات</strong> للضرائب والرسوم المستحقة للدولة، و<strong>سنة واحدة</strong> لحقوق التجار والعمال والخدم. ولا يجوز للقاضي الحكم به من تلقاء نفسه بل يجب تمسك المدين به.</p>
+          </div>
+          <div class="card-actions">
+            <span class="read-status-badge" id="badge-t12">غير مقروء بعد</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERACTIVE MODULE 3: قضية قانونية عملية بخطوات حل
+         ========================================================= -->
+    <section id="case-lab" class="section-block reveal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">التدريب التطبيقي — محاكاة القضاء المدني</span>
+          <h2>قضية قانونية عملية: عقد القاصر، البند المخالف، والتقادم</h2>
+          <p class="section-subtitle">اقرأ وقائع القضية بعناية، ثم تدرج في خطوات الحل الأربع لتصل إلى التكييف والحكم القانوني السليم.</p>
+        </div>
+      </div>
+
+      <div class="interactive-panel">
+        <div class="scenario-box">
+          <span class="section-kicker">وقائع الدعوى</span>
+          <p style="margin: 0; font-size: 1.05rem; line-height: 1.85; color: var(--on-surface);">
+            «أبرم <strong>كريم</strong> (طالب جامعي يبلغ من العمر <strong>19 عاماً</strong>، ولم يُؤذن له بإدارة أمواله) عقد بيع مع تاجر سيارات لشراء سيارة مستعملة بمبلغ مائتي ألف جنيه. تضمّن العقد بنداً ينص على: <em>"يتنازل المشتري مقدماً عن حقه في التمسك بنقص أهليته، ولا تخضع علاقتهما لأحكام الأهلية القانونية"</em>. وبعد أسبوعين تبين أن العقد غبنه، فرفع كريم دعوى إبطال العقد. وأمام المحكمة دفع التاجر بالبند المتفق عليه، كما طالب والد كريم بسداد قسط تجاري قديم مضت عليه <strong>16 سنة</strong> دون مطالبة ودون عذر قاطع.»
+          </p>
+        </div>
+
+        <div class="case-steps-list" id="case-steps-list">
+          <!-- Step 1 -->
+          <div class="case-step-card" id="case-step-1">
+            <h4 style="margin: 0 0 var(--space-xs) 0; color: var(--primary);">الخطوة الأولى: تكييف أهلية كريم وحكم عقد البيع</h4>
+            <p style="margin: 0 0 var(--space-sm) 0; font-size: 0.94rem;">باعتبار كريم في سن 19 عاماً، ما نوع أهليته وما التكييف القانوني لعقد البيع؟</p>
+            <div class="options-row">
+              <button type="button" class="option-btn" onclick="solveCaseStep(1, false, this)">كامل الأهلية لأن سن الرشد 18 عاماً</button>
+              <button type="button" class="option-btn" onclick="solveCaseStep(1, true, this)">ناقص الأهلية والعقد قابل للإبطال لمصلحته</button>
+              <button type="button" class="option-btn" onclick="solveCaseStep(1, false, this)">عديم الأهلية والعقد باطل بطلاناً مطلقاً</button>
+            </div>
+            <div class="feedback-banner" id="case-fb-1"></div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="case-step-card" id="case-step-2">
+            <h4 style="margin: 0 0 var(--space-xs) 0; color: var(--primary);">الخطوة الثانية: حكم البند المتفق عليه بالتنازل عن أحكام الأهلية</h4>
+            <p style="margin: 0 0 var(--space-sm) 0; font-size: 0.94rem;">هل يصح اتفاق الطرفين على استبعاد أحكام الأهلية بناءً على مبدأ «العقد شريعة المتعاقدين»؟</p>
+            <div class="options-row">
+              <button type="button" class="option-btn" onclick="solveCaseStep(2, true, this)">باطل بطلاناً مطلقاً لتعلق الأهلية بالنظام العام (م 48 مدني)</button>
+              <button type="button" class="option-btn" onclick="solveCaseStep(2, false, this)">صحيح لأن القواعد المدنية كلها مكملة</button>
+            </div>
+            <div class="feedback-banner" id="case-fb-2"></div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="case-step-card" id="case-step-3">
+            <h4 style="margin: 0 0 var(--space-xs) 0; color: var(--primary);">الخطوة الثالثة: مصير مطالبة التاجر لوالد كريم بالقسط بعد 16 سنة</h4>
+            <p style="margin: 0 0 var(--space-sm) 0; font-size: 0.94rem;">إذا تمسك والد كريم أمام المحكمة بالتقادم المسقط، فهل يحق له رفض السداد؟</p>
+            <div class="options-row">
+              <button type="button" class="option-btn" onclick="solveCaseStep(3, false, this)">تحكم المحكمة بالتقادم تلقائياً ولو لم يتمسك به الأب</button>
+              <button type="button" class="option-btn" onclick="solveCaseStep(3, true, this)">يسقط الحق بالتقادم متى تمسك به الأب، لتجاوز المدة الأصلية (15 سنة)</button>
+            </div>
+            <div class="feedback-banner" id="case-fb-3"></div>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-md);">
+          <button type="button" class="btn-secondary" id="toggle-full-case-btn" aria-expanded="false" onclick="toggleFullCaseSolution(this)">
+            <i data-lucide="file-check-2" width="18" height="18"></i>
+            <span>عرض مذكرة الحل النموذجي الكاملة</span>
+          </button>
+          <div class="disclosure-panel" id="full-case-solution">
+            <h4>خلاصة الحكم القانوني المقترح في القضية:</h4>
+            <ol style="line-height: 1.85; padding-inline-start: var(--space-lg);">
+              <li><strong>الأهلية وحكم العقد:</strong> سن الرشد المدني في مصر هي 21 سنة ميلادية كاملة؛ وبالتالي فإن كريماً (19 سنة) يُعد <strong>ناقص الأهلية</strong>. ولما كان عقد البيع من التصرفات الدائرة بين النفع والضرر، فإنه يقع <strong>قابلاً للإبطال</strong> لمصلحته أو لوليه (ما لم يُجز).</li>
+              <li><strong>بطلان الشرط التنازلي:</strong> تنص المادة (48) من القانون المدني على أن «ليس لأحد التنازل عن أهليته ولا التعديل في أحكامها»؛ لأن قواعد الأهلية من <strong>النظام العام (قاعدة آمرة)</strong>، فيقع الشرط باطلاً بطلاناً مطلقاً ولا يعتد به.</li>
+              <li><strong>انقضاء الدين القديم بالتقادم:</strong> تنقضي الحقوق الشخصية بالتقادم المسقط بانقضاء 15 سنة كأصل عام (أو مدة أقصر)، وبمضي 16 سنة دون مطالبة يسقط حق التاجر، بشرط <strong>تمسك المدين (الأب) بالدفع بالتقادم</strong> لأن القاضي لا يحكم به من تلقاء نفسه.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERACTIVE MODULE 4: الاختبار القانوني التفاعلي الشامل
+         ========================================================= -->
+    <section id="quiz-lab" class="section-block reveal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">التقييم النهائي — 10 أسئلة شاملة</span>
+          <h2>الاختبار القانوني التفاعلي الشامل</h2>
+          <p class="section-subtitle">اختبر استيعابك لنظريتي القانون والحق واحصل على تعليق قانوني فوري وتفاعل احتفالي من المستشار وطالب القانون.</p>
+        </div>
+      </div>
+
+      <div class="quiz-container">
+        <div class="quiz-card" id="quiz-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); flex-wrap: wrap; gap: var(--space-xs);">
+            <span class="topic-index" id="quiz-q-badge">السؤال 1 من 10</span>
+            <span style="font-size: 0.85rem; color: var(--tertiary); font-weight: 600;" id="quiz-chapter-tag">نظرية القانون</span>
+          </div>
+
+          <h3 id="quiz-question-text" style="font-family: var(--font-headline); font-size: 1.32rem; color: var(--primary); margin: var(--space-sm) 0 var(--space-md) 0; line-height: 1.55;"></h3>
+
+          <div id="quiz-options-list"></div>
+
+          <div class="feedback-banner" id="quiz-feedback"></div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-lg); gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn-secondary" id="quiz-prev-btn" onclick="prevQuizQ()">السابق</button>
+            <button type="button" class="btn-primary" id="quiz-next-btn" onclick="nextQuizQ()">السؤال التالي</button>
+          </div>
+        </div>
+
+        <aside class="quiz-sidebar">
+          <div>
+            <div class="figure-label">تقدم الاختبار</div>
+            <div class="figure-value" id="quiz-score-display">0 / 10</div>
+            <div class="quiz-progress-bar" style="margin-top: var(--space-xs);">
+              <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Animated Companion Reaction Box -->
+          <div style="background: var(--background); border: var(--hairline); padding: var(--space-md); border-radius: var(--rounded); text-align: center;">
+            <svg id="quiz-counselor-svg" class="character-svg counselor-bob" style="width: 104px; height: 124px; margin: 0 auto;" viewBox="0 0 130 155" aria-hidden="true">
+              <path d="M25 148 L35 92 Q65 82 95 92 L105 148 Z" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+              <path d="M52 92 L65 118 L78 92 Z" fill="var(--on-primary)"/>
+              <path d="M44 92 L58 148 L48 148 L38 95 Z" fill="var(--outline)"/>
+              <circle cx="65" cy="54" r="24" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <path d="M43 54 Q43 78 65 82 Q87 78 87 54 Q85 68 65 70 Q45 68 43 54 Z" fill="var(--on-surface-variant)"/>
+              <path d="M41 50 Q42 26 65 26 Q88 26 89 50 Q80 38 65 38 Q50 38 41 50 Z" fill="var(--on-surface-variant)"/>
+              <rect x="49" y="47" width="12" height="9" rx="1" fill="none" stroke="var(--primary)" stroke-width="1.8"/>
+              <rect x="69" y="47" width="12" height="9" rx="1" fill="none" stroke="var(--primary)" stroke-width="1.8"/>
+              <line x1="61" y1="51" x2="69" y2="51" stroke="var(--primary)" stroke-width="1.8"/>
+              <circle cx="55" cy="51.5" r="1.8" fill="var(--on-surface)"/>
+              <circle cx="75" cy="51.5" r="1.8" fill="var(--on-surface)"/>
+              <path id="quiz-mouth-path" d="M59 64 Q65 68 71 64" fill="none" stroke="var(--on-primary)" stroke-width="1.8" stroke-linecap="round"/>
+              <g class="gavel-arm">
+                <path d="M36 96 L20 112 L28 118 L42 104 Z" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="22" y1="114" x2="14" y2="88" stroke="var(--outline)" stroke-width="3" stroke-linecap="round"/>
+                <rect x="7" y="81" width="16" height="8" rx="1" transform="rotate(-15 15 85)" fill="var(--outline)"/>
+              </g>
+            </svg>
+            <p id="quiz-companion-comment" style="margin: var(--space-sm) 0 0 0; font-size: 0.92rem; line-height: 1.65; color: var(--on-surface);">
+              <strong>المستشار وطالب القانون:</strong> نحن في انتظار إجابتك الأولى! ركز في كل تفصيلة قانونية.
+            </p>
+          </div>
+
+          <button type="button" class="btn-secondary" onclick="restartQuiz(this)">إعادة الاختبار من جديد</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Sources Footer -->
+    <footer class="sources-footer">
+      <div>
+        <strong>المرجع العلمي المعتمد:</strong> كتاب «المدخل للعلوم القانونية — نظرية القانون ونظرية الحق»، الأستاذ الدكتور سمير حامد الجمال (أستاذ القانون المدني والقائم بعمل عميد كلية الحقوق – جامعة دمياط، 2026)، مع الإحالة إلى نصوص القانون المدني المصري وقانون العقوبات وقانون الولاية على المال والدستور المصري لسنة 2014.
+      </div>
+      <div>
+        <span>منصة تعليمية تفاعلية — نظام كشف تدريجي ومحاكاة قانونية</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       STATE & DATA DEFINITIONS (Backtick-safe literals)
+       ===================================================================== */
+    var TOTAL_TOPICS = 12;
+
+    var PYRAMID_DATA = {
+      constitution: {
+        title: `التشريع الأساسي: الدستور (Constitution)`,
+        body: `يمثل الدستور قمة الهرم التشريعي في الدولة؛ فهو مجموعة القواعد القانونية الأساسية التي تحدد شكل الدولة ونظام الحكم فيها (جمهوري أو ملكي)، والسلطات العامة الثلاث (التشريعية والتنفيذية والقضائية) واختصاص كل منها، وتقرر الحقوق والحريات الأساسية للأفراد وضماناتها.`,
+        bullets: [
+          `طرق وضع الدستور: المنحة (كدستور مصر 1923)، العقد بين الحاكم والشعب (كدستور الكويت 1962)، الجمعية التأسيسية المنتخبة، أو الاستفتاء الشعبي المباشر.`,
+          `تعديل الدستور: ينقسم إلى دستور مرن يُعدل بإجراءات القانون العادي (كالدستور الإنجليزي)، ودستور جامد يشترط إجراءات خاصة وأغلبية مشددة (كالدستور المصري).`,
+          `سمو الدستور: يمتنع على أي تشريع أدنى مخالفته؛ وتخضع القوانين المخالفة لرقابة المحكمة الدستورية العليا، كما يمتنع القاضي عن إعمال التشريع الأدنى المخالف له.`
+        ],
+        comment: `تعليق المستشار القانوني: الدستور هو القانون الوضعي الأسمى، وقد قضت محكمة النقض عام 1975 بأنه يمتنع على المحاكم إعمال أي تشريع أدنى يخالف نصوص الدستور الصالحة بذاتها للإعمال.`
+      },
+      ordinary: {
+        title: `التشريع العادي: القانون (La Loi)`,
+        body: `هو مجموعة القواعد القانونية التي تصدرها السلطة التشريعية (مجلس النواب وفق المادة 101 من الدستور) لتنظيم العلاقات العامة والخاصة كالقانون المدني والتجاري والجنائي، ويحتل المرتبة الثانية تحت الدستور.`,
+        bullets: [
+          `1. مرحلة الاقتراح: «مشروع قانون» يقدمه رئيس الجمهورية بعد مراجعة قسم التشريع بمجلس الدولة، أو «اقتراح بقانون» يقدمه عضو مجلس النواب ويفحص بلجنة الاقتراحات أولاً.`,
+          `2. مرحلة المناقشة والتصويت: يناقش المجلس المشروع مادة مادة؛ وتصدر القوانين العادية بالأغلبية المطلقة للحاضرين (ما لا يقل عن ثلث الأعضاء)، والمكملة للدستور بموافقة ثلثي الأعضاء.`,
+          `3. مرحلة الإصدار: حق رئيس الجمهورية (م 123 دستور) بالإصدار الفعلي أو المفترض بعد 30 يوماً؛ وله حق الاعتراض التوقيفي الذي يسقط إذا أقره المجلس ثانية بأغلبية ثلثي أعضائه.`,
+          `4. مرحلة النشر: يُنشر في الجريدة الرسمية خلال أسبوعين من الإصدار، ويُعمل به بعد مضي شهر من اليوم التالي للنشر ما لم يحدد القانون ميعاداً آخر.`
+        ],
+        comment: `تعليق المستشار القانوني: تذكر الفارق الدقيق؛ اعتراض رئيس الجمهورية على القانون هو «اعتراض توقيفي» وليس مطلقاً، فإذا أقره مجلس النواب ثانية بثلثي الأعضاء أصبح قانوناً نافذاً!`
+      },
+      subordinate: {
+        title: `التشريع الفرعي: اللوائح (Le Règlement)`,
+        body: `تشريع ثانوي تصدره السلطة التنفيذية استناداً إلى اختصاص أصيل منحه لها الدستور، ويجب ألا يخالف التشريع العادي أو الدستور. وينقسم إلى ثلاثة أنواع رئيسية:`,
+        bullets: [
+          `1. اللوائح التنفيذية (Executive Regulations): تفصل أحكام القوانين لتيسير تنفيذها دون إضافة أو تعديل أو تعطيل أو إعفاء، ويصدرها رئيس الجمهورية أو من يفوضه (أو من يحدده القانون).`,
+          `2. اللوائح التنظيمية (Organizing Regulations): مستقلة عن تنفيذ قانون معين؛ يختص بها رئيس الجمهورية وحده لتنظيم وترتيب المرافق والمصالح العامة.`,
+          `3. لوائح الضبط أو البوليس (Réglements de Police): للمحافظة على الأمن والسكينة والصحة العامة (كلوائح المرور ومراقبة الأغذية)؛ وتقيدها عقوبة لا تتجاوز 25 جنيهاً إذا سكتت اللائحة.`
+        ],
+        comment: `تعليق المستشار القانوني: اللوائح التنفيذية تقبل التفويض للوزير المختص، بينما اللوائح التنظيمية ولوائح الضبط يختص بإصدارها رئيس الجمهورية وحده!`
+      }
+    };
+
+    var TRAINER_DATA = {
+      branch: [
+        {
+          text: `نزاع حول تحصيل ضريبة الدخل السنوية من إحدى الشركات الاستثمارية ومقدارها القانوني.`,
+          options: [`قانون عام (القانون المالي)`, `قانون خاص (القانون التجاري)`],
+          correct: 0,
+          explain: `يندرج ضمن القانون المالي — أحد فروع القانون العام — لأن الدولة تتدخل بصفتها صاحبة سيادة لتنظيم إيراداتها العامة من الضرائب.`
+        },
+        {
+          text: `شراء مواطن مصري سيارة من مواطن فرنسي مقيم بإنجلترا، ونشوء نزاع حول القانون واجب التطبيق.`,
+          options: [`قانون عام (الدولي العام)`, `قانون خاص (الدولي الخاص)`],
+          correct: 1,
+          explain: `هذا نزاع بين أفراد يتضمن عنصراً أجنبياً؛ لذا يحكمه القانون الدولي الخاص (أحد فروع القانون الخاص) لتحديد المحكمة المختصة والقانون واجب التطبيق.`
+        },
+        {
+          text: `عقد استئجار وزارة حكومية لمبنى مملوك لأحد المواطنين لاستخدامه كأرشيف دون استخدام شروط استثنائية للسلطة العامة.`,
+          options: [`قانون عام (إداري)`, `قانون خاص (مدني)`],
+          correct: 1,
+          explain: `الدولة هنا طرف بصفتها شخصاً قانونياً عادياً لا بصفتها صاحبة سيادة وسلطان، فتخضع المعاملة لقواعد القانون المدني (القانون الخاص).`
+        }
+      ],
+      ruleType: [
+        {
+          text: `المادة (131) مدني: «التعامل في تركة إنسان على قيد الحياة باطل ولو كان برضاه».`,
+          options: [`قاعدة آمرة (Mandatory)`, `قاعدة مكملة (Supplementary)`],
+          correct: 0,
+          explain: `قاعدة آمرة وفق المعيار المادي والمعنوي معاً؛ فقد نصت صراحة على البطلان لتعلقها بالنظام العام والآداب.`
+        },
+        {
+          text: `المادة (457) مدني: «يكون الثمن مستحق الوفاء في الوقت الذي يسلم فيه المبيع، ما لم يوجد اتفاق أو عرف يقضي بغير ذلك».`,
+          options: [`قاعدة آمرة (Mandatory)`, `قاعدة مكملة (Supplementary)`],
+          correct: 1,
+          explain: `قاعدة مكملة؛ لأن عبارة «ما لم يوجد اتفاق أو عرف يقضي بغير ذلك» تمنح المتعاقدين حرية الاتفاق على تأجيل الثمن أو تعجيله.`
+        },
+        {
+          text: `المادة (739) مدني: «يكون باطلاً كل اتفاق خاص بمقامرة أو رهان».`,
+          options: [`قاعدة آمرة (Mandatory)`, `قاعدة مكملة (Supplementary)`],
+          correct: 0,
+          explain: `قاعدة آمرة متعلقة بالآداب العامة؛ فلا يجوز للأفراد الاتفاق على مخالفتها تحت طائلة البطلان المطلق.`
+        }
+      ],
+      capacity: [
+        {
+          text: `طفل عمره 6 سنوات قبلَ هبةً مالية من جده دون أن يمثله وليه.`,
+          options: [`صحيح لأنها نافعة نفعاً محضاً`, `باطل بطلاناً مطلقاً لانعدام التمييز`],
+          correct: 1,
+          explain: `من هم دون سن السابعة (غير المميز) عديمو الأهلية؛ فتقع جميع تصرفاتهم باطلة بطلاناً مطلقاً حتى لو كانت نافعة نفعاً محضاً.`
+        },
+        {
+          text: `صبي عمره 15 عاماً تبرع بجزء من ماله لصديقه (تصرف ضار ضرراً محضاً).`,
+          options: [`قابل للإبطال لمصلحته`, `باطل بطلاناً مطلقاً`],
+          correct: 1,
+          explain: `التصرفات الضارة ضرراً محضاً كالهبة تقع باطلة بطلاناً مطلقاً من ناقص الأهلية ولا تلحقها الإجازة.`
+        },
+        {
+          text: `شخص مصاب بالصم والبكم معاً ولا يستطيع التعبير عن إرادته، أبرم بيع عقار بمفرده دون مساعد قضائي.`,
+          options: [`صحيح ونافذ`, `قابل للإبطال لوجوب تعيين مساعد قضائي (م 117/2 مدني)`],
+          correct: 1,
+          explain: `اجتماع عاهتين من الثلاث (الصم، البكم، العمى) يستوجب تعيين مساعد قضائي؛ وإذا تصرف بمفرده في تصرفات م 39 ولاية على المال كان تصرفه قابلاً للإبطال.`
+        }
+      ]
+    };
+
+    var QUIZ_QUESTIONS = [
+      {
+        chapter: `خصائص القاعدة القانونية`,
+        q: `أي من التالية لا يُعد قاعدة قانونية لأنها تخص شخصاً معيناً أو واقعة بذاتها؟`,
+        options: [
+          `القواعد المنظمة لسن الترشح للبرلمان`,
+          `القرار الإداري الصادر بتعيين موظف معين بالذات`,
+          `نصوص قانون العقوبات الخاصة بالسرقة`,
+          `قواعد التضامن المفترض في المعاملات التجارية`
+        ],
+        correct: 1,
+        rationale: `القرار الفردي أو الحكم القضائي يفتقدان صفتي العمومية والتجريد؛ فهما يخاطبان فرداً أو واقعة بذاتها بخلاف القاعدة القانونية.`
+      },
+      {
+        chapter: `القانون العام والخاص`,
+        q: `بم يتميز القانون التجاري عن القانون المدني؟`,
+        options: [
+          `تقييد الإثبات بالكتابة فيما يزيد على نصاب محدد`,
+          `عدم افتراض التضامن بين المدينين`,
+          `حرية الإثبات، تظهير الأوراق التجارية، وافتراض التضامن بين المدينين`,
+          `منح القاضي سلطة واسعة لإمهال المدين في الوفاء`
+        ],
+        correct: 2,
+        rationale: `يقوم القانون التجاري على السرعة والائتمان؛ لذا أقر حرية الإثبات، وتداول الأوراق التجارية بالتظهير، وافترض التضامن بين المدينين، ومنع إمهال المدين.`
+      },
+      {
+        chapter: `القواعد الآمرة والمكملة`,
+        q: `أي العبارات التالية تعبر بدقة عن القاعدة القانونية المكملة؟`,
+        options: [
+          `هي قاعدة غير ملزمة يترك تنفيذها لاختيار الأفراد دائماً`,
+          `هي قاعدة ملزمة، لكن يجوز للأفراد الاتفاق على مخالفة حكمها؛ فإذا سكتوا طُبقت عليهم`,
+          `هي قاعدة تقتصر على فروع القانون العام فقط`,
+          `هي قاعدة تحمي النظام العام والآداب العامة حصراً`
+        ],
+        correct: 1,
+        rationale: `القاعدة المكملة ملزمة متى سكت المتعاقدون عن الاتفاق على خلافها؛ وإلزاميتها كالقاعدة الآمرة لا تقل عنها متى توافر شرط تطبيقها.`
+      },
+      {
+        chapter: `مصادر القانون`,
+        q: `وفقاً للمادة الأولى من القانون المدني المصري، ما الترتيب الصحيح للمصادر الرسمية الاحتياطية بعد التشريع؟`,
+        options: [
+          `مبادئ الشريعة الإسلامية ← العرف ← القانون الطبيعي والعدالة`,
+          `الفقه ← القضاء ← العرف`,
+          `العرف ← مبادئ الشريعة الإسلامية ← مبادئ القانون الطبيعي وقواعد العدالة`,
+          `القانون الطبيعي ← العرف ← الفقه`
+        ],
+        correct: 2,
+        rationale: `تنص المادة الأولى مدني على الترتيب التالي: التشريع أولاً، فإن لم يوجد فالعرف، فإن لم يوجد فمبادئ الشريعة الإسلامية، فإن لم توجد فمبادئ القانون الطبيعي وقواعد العدالة.`
+      },
+      {
+        chapter: `العرف`,
+        q: `ما العنصر الذي يميز «العرف» الملزم عن «العادة الاتفاقية»؟`,
+        options: [
+          `موافقة مجلس النواب عليه`,
+          `تدوينه في الجريدة الرسمية`,
+          `الركن المعنوي المتمثل في اعتقاد الناس بإلزاميته القانونية`,
+          `قدمه الزمني فقط`
+        ],
+        correct: 2,
+        rationale: `قد تشترك العادة الاتفاقية مع العرف في الركن المادي، لكنها تفتقر إلى الركن المعنوي (الشعور بالإلزام القانوني) فلا تطبق إلا إذا اتجهت إرادة الأطراف إليها.`
+      },
+      {
+        chapter: `السلطة التشريعية واللوائح`,
+        q: `إذا سكتت لائحة الضبط (البوليس) عن تحديد عقوبة لمخالفة أحكامها، فما العقوبة المقررة؟`,
+        options: [
+          `الحبس مدة لا تزيد على سنة`,
+          `غرامة لا تزيد على خمسة وعشرين جنيهاً`,
+          `السجن المشدد`,
+          `لا توجد أي عقوبة ما دامت اللائحة سكتت`
+        ],
+        correct: 1,
+        rationale: `وفقاً لقانون العقوبات المصري، إذا لم تنص لائحة الضبط على عقوبة معينة يُعاقب من يخالفها بغرامة لا تزيد على 25 جنيهاً.`
+      },
+      {
+        chapter: `نظرية الحق`,
+        q: `أي من الخصائص التالية تنطبق على «حقوق الشخصية» كالحق في الحياة والشرف والاسم؟`,
+        options: [
+          `تدخل في الذمة المالية ويمكن الحجز عليها`,
+          `تنتقل إلى الورثة بعد وفاة صاحبها`,
+          `لا يجوز التصرف فيها ولا تسقط بالتقادم ولا تنتقل للورثة`,
+          `يقتصر التمتع بها على المواطنين دون الأجانب`
+        ],
+        correct: 2,
+        rationale: `حقوق الشخصية حقوق غير مالية لصيقة بشخص الإنسان؛ فهي عامة ولا تقبل التصرف فيها أو الحجز عليها ولا تسقط بالتقادم وتنقضي بالوفاة.`
+      },
+      {
+        chapter: `الحقوق العينية`,
+        q: `أي الحقوق التالية يُعد من «الحقوق العينية التبعية» (التأمينات العينية)؟`,
+        options: [
+          `حق الانتفاع وحق الارتفاق`,
+          `حق الملكية وحق الحكر`,
+          `الرهن الرسمي، حق الاختصاص، الرهن الحيازي، وحق الامتياز`,
+          `حق المؤلف الأدبي والمالي`
+        ],
+        correct: 2,
+        rationale: `الحقوق العينية التبعية لا تنشأ مستقلة بل تتبع حقاً شخصياً لضمان الوفاء به؛ وهي الرهن الرسمي (م 1030)، وحق الاختصاص، والرهن الحيازي، وحق الامتياز.`
+      },
+      {
+        chapter: `الشخص الطبيعي والمفقود`,
+        q: `متى يجوز الحكم بموت المفقود الذي كان على ظهر سفينة غرقت أو طائرة تحطمت أو فُقد أثناء العمليات الحربية؟`,
+        options: [
+          `بعد مضي 4 سنوات من تاريخ الفقد`,
+          `بعد مضي سنة واحدة من تاريخ الفقد وفقاً للمرسوم بقانون 25 لسنة 1929 وتعديلاته`,
+          `فور الإعلان عن الفقد دون انتظار أي مدة`,
+          `بعد مضي 15 سنة من تاريخ الفقد`
+        ],
+        correct: 1,
+        rationale: `الأصل في الظروف التي يغلب فيها الهلاك هو 4 سنوات، واستثناءً يُعتبر المفقود ميتاً بعد مضي سنة واحدة في حالات السفن الغارقة والطائرات المحطمة وأفراد القوات المسلحة المفقودين في الحرب.`
+      },
+      {
+        chapter: `الأهلية والتقادم`,
+        q: `ما الحكم الصحيح بشأن الدفع بالتقادم المسقط أمام القضاء؟`,
+        options: [
+          `تحكم به المحكمة من تلقاء نفسها لتعلقه بالنظام العام`,
+          `لا يسقط الحق الشخصي بالتقادم مطلقاً`,
+          `لا تحكم به المحكمة من تلقاء نفسها، بل يجب أن يتمسك به المدين`,
+          `يسقط حق الملكية بمجرد عدم الاستعمال`
+        ],
+        correct: 2,
+        rationale: `سقوط الحق بالتقادم مقرر لمصلحة المدين؛ فلا يجوز للقاضي أن يحكم به من تلقاء نفسه، وإنما يجب أن يتمسك به المدين، كما أن حق الملكية لا يسقط بمجرد عدم الاستعمال.`
+      }
+    ];
+
+    /* Runtime state persisted via notebookAppApi */
+    var appState = {
+      readTopics: [],
+      pyramidTier: 'constitution',
+      trainerMode: 'branch',
+      trainerIdx: 0,
+      trainerCorrectCount: 0,
+      caseSolved: { 1: false, 2: false, 3: false },
+      quizIdx: 0,
+      quizAnswers: {} /* index -> chosenIndex */
+    };
+
+    /* =====================================================================
+       PERSISTENCE HELPERS
+       ===================================================================== */
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Fail gracefully in non-host environments */
+      }
+    }
+
+    function updateProgressUI() {
+      var topicsEl = document.getElementById('stat-topics');
+      var quizEl = document.getElementById('stat-quiz');
+      if (topicsEl) {
+        topicsEl.textContent = String(appState.readTopics.length) + ' / ' + String(TOTAL_TOPICS);
+      }
+
+      var correctTotal = 0;
+      for (var key in appState.quizAnswers) {
+        if (Object.prototype.hasOwnProperty.call(appState.quizAnswers, key)) {
+          var qIndex = Number(key);
+          if (QUIZ_QUESTIONS[qIndex] && appState.quizAnswers[key] === QUIZ_QUESTIONS[qIndex].correct) {
+            correctTotal++;
+          }
+        }
+      }
+
+      if (quizEl) {
+        quizEl.textContent = String(correctTotal) + ' / ' + String(QUIZ_QUESTIONS.length);
+      }
+
+      /* Mark read cards */
+      for (var i = 1; i <= TOTAL_TOPICS; i++) {
+        var tid = 't' + String(i);
+        var card = document.querySelector('.topic-card[data-topic-id="' + tid + '"]');
+        var badge = document.getElementById('badge-' + tid);
+        var isRead = appState.readTopics.indexOf(tid) !== -1;
+        if (card) {
+          if (isRead) card.classList.add('read-done');
+          else card.classList.remove('read-done');
+        }
+        if (badge) {
+          badge.textContent = isRead ? 'تمت القراءة والمراجعة' : 'غير مقروء بعد';
+        }
+      }
+    }
+
+    /* =====================================================================
+       HERO DUO REACTION
+       ===================================================================== */
+    function updateHeroSpeech(speaker, message, celebrate) {
+      var speechEl = document.getElementById('hero-speech');
+      var counselorSvg = document.getElementById('hero-counselor-svg');
+      var studentSvg = document.getElementById('hero-student-svg');
+
+      if (speechEl) {
+        speechEl.innerHTML = '<strong>' + speaker + ':</strong> ' + message;
+      }
+
+      if (celebrate && counselorSvg && studentSvg) {
+        counselorSvg.classList.remove('celebrate');
+        studentSvg.classList.remove('celebrate');
+        void counselorSvg.offsetWidth;
+        counselorSvg.classList.add('celebrate');
+        studentSvg.classList.add('celebrate');
+      }
+    }
+
+    /* =====================================================================
+       PROGRESSIVE DISCLOSURE CARDS
+       ===================================================================== */
+    function toggleDisclosure(btn, topicId, counselorNote) {
+      var panel = document.getElementById('panel-' + topicId);
+      if (!panel || !btn) return;
+
+      var isOpen = panel.classList.contains('is-open');
+      if (isOpen) {
+        panel.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        var labelSpan = btn.querySelector('span');
+        if (labelSpan) labelSpan.textContent = 'عرض الشرح المفصل الكامل';
+      } else {
+        panel.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        var labelSpanOpen = btn.querySelector('span');
+        if (labelSpanOpen) labelSpanOpen.textContent = 'إخفاء الشرح المفصل';
+
+        if (appState.readTopics.indexOf(topicId) === -1) {
+          appState.readTopics.push(topicId);
+          updateProgressUI();
+          saveAppState();
+        }
+        updateHeroSpeech('المستشار القانوني الحكيم', counselorNote, false);
+      }
+    }
+
+    /* =====================================================================
+       PYRAMID INTERACTIVE MODULE
+       ===================================================================== */
+    function selectPyramidTier(tierKey, btnEl) {
+      var data = PYRAMID_DATA[tierKey];
+      if (!data) return;
+
+      appState.pyramidTier = tierKey;
+
+      var allTiers = document.querySelectorAll('.pyramid-tier');
+      for (var i = 0; i < allTiers.length; i++) {
+        allTiers[i].classList.remove('active');
+      }
+      if (btnEl) {
+        btnEl.classList.add('active');
+      } else {
+        var targetBtn = document.querySelector('.pyramid-tier[data-tier="' + tierKey + '"]');
+        if (targetBtn) targetBtn.classList.add('active');
+      }
+
+      var detailBox = document.getElementById('pyramid-detail-box');
+      if (detailBox) {
+        var html = '<h4>' + data.title + '</h4><p>' + data.body + '</p><ul>';
+        for (var b = 0; b < data.bullets.length; b++) {
+          html += '<li>' + data.bullets[b] + '</li>';
+        }
+        html += '</ul>';
+        detailBox.innerHTML = html;
+      }
+
+      var compMsg = document.getElementById('pyramid-companion-msg');
+      if (compMsg) {
+        compMsg.innerHTML = '<strong>' + data.comment.split(':')[0] + ':</strong>' + data.comment.split(':').slice(1).join(':');
+      }
+
+      saveAppState();
+    }
+
+    /* =====================================================================
+       CLASSIFIER TRAINER MODULE
+       ===================================================================== */
+    function setTrainerMode(modeKey, btnEl) {
+      if (!TRAINER_DATA[modeKey]) return;
+      appState.trainerMode = modeKey;
+      appState.trainerIdx = 0;
+
+      var btns = document.querySelectorAll('.trainer-mode-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('active');
+      }
+      if (btnEl) btnEl.classList.add('active');
+
+      renderTrainerItem();
+      saveAppState();
+    }
+
+    function renderTrainerItem() {
+      var list = TRAINER_DATA[appState.trainerMode] || [];
+      if (list.length === 0) return;
+      if (appState.trainerIdx >= list.length) appState.trainerIdx = 0;
+
+      var item = list[appState.trainerIdx];
+      var counterEl = document.getElementById('trainer-counter');
+      var textEl = document.getElementById('trainer-scenario-text');
+      var optsEl = document.getElementById('trainer-options');
+      var fbEl = document.getElementById('trainer-feedback');
+      var scoreEl = document.getElementById('trainer-score-badge');
+
+      if (counterEl) {
+        counterEl.textContent = 'سيناريو ' + String(appState.trainerIdx + 1) + ' من ' + String(list.length);
+      }
+      if (textEl) {
+        textEl.textContent = item.text;
+      }
+      if (fbEl) {
+        fbEl.className = 'feedback-banner';
+        fbEl.textContent = '';
+      }
+      if (scoreEl) {
+        scoreEl.textContent = 'إجابات صحيحة في هذا التدريب: ' + String(appState.trainerCorrectCount);
+      }
+
+      if (optsEl) {
+        optsEl.innerHTML = '';
+        for (var i = 0; i < item.options.length; i++) {
+          (function(idx) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'option-btn';
+            b.textContent = item.options[idx];
+            b.onclick = function() {
+              evaluateTrainerAnswer(idx);
+            };
+            optsEl.appendChild(b);
+          })(i);
+        }
+      }
+    }
+
+    function evaluateTrainerAnswer(chosenIdx) {
+      var list = TRAINER_DATA[appState.trainerMode] || [];
+      var item = list[appState.trainerIdx];
+      if (!item) return;
+
+      var optsEl = document.getElementById('trainer-options');
+      var fbEl = document.getElementById('trainer-feedback');
+      var compEl = document.getElementById('trainer-companion-msg');
+      var scoreEl = document.getElementById('trainer-score-badge');
+      var isCorrect = chosenIdx === item.correct;
+
+      if (optsEl) {
+        var btns = optsEl.querySelectorAll('.option-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].disabled = true;
+          if (i === item.correct) btns[i].classList.add('correct');
+          else if (i === chosenIdx && !isCorrect) btns[i].classList.add('wrong');
+        }
+      }
+
+      if (fbEl) {
+        fbEl.className = isCorrect ? 'feedback-banner is-visible' : 'feedback-banner is-visible is-error';
+        fbEl.innerHTML = '<strong>' + (isCorrect ? 'تكييف قانوني صحيح: ' : 'مراجعة مطلوبة: ') + '</strong>' + item.explain;
+      }
+
+      if (isCorrect) {
+        appState.trainerCorrectCount++;
+        if (scoreEl) scoreEl.textContent = 'إجابات صحيحة في هذا التدريب: ' + String(appState.trainerCorrectCount);
+        if (compEl) compEl.innerHTML = '<strong>طالب القانون الشغوف:</strong> أحسنت! تطبيق ممتاز للمعيار القانوني. لنجرب السيناريو التالي!';
+        updateHeroSpeech('طالب القانون الشغوف', 'رائع! إجابة موفقة في ممرّن التصنيف القانوني.', true);
+      } else {
+        if (compEl) compEl.innerHTML = '<strong>المستشار القانوني الحكيم:</strong> لا بأس؛ راجع التعليل القانوني المذكور أعلاه فبه يتضح الفارق الدقيق.';
+      }
+
+      saveAppState();
+    }
+
+    function nextTrainerItem() {
+      var list = TRAINER_DATA[appState.trainerMode] || [];
+      if (list.length === 0) return;
+      appState.trainerIdx = (appState.trainerIdx + 1) % list.length;
+      renderTrainerItem();
+      saveAppState();
+    }
+
+    function prevTrainerItem() {
+      var list = TRAINER_DATA[appState.trainerMode] || [];
+      if (list.length === 0) return;
+      appState.trainerIdx = (appState.trainerIdx - 1 + list.length) % list.length;
+      renderTrainerItem();
+      saveAppState();
+    }
+
+    /* =====================================================================
+       PRACTICAL CASE WORKSHOP
+       ===================================================================== */
+    function solveCaseStep(stepNum, isCorrect, btnEl) {
+      var fb = document.getElementById('case-fb-' + String(stepNum));
+      var card = document.getElementById('case-step-' + String(stepNum));
+      if (!fb || !card) return;
+
+      var msgs = {
+        1: isCorrect
+          ? 'صحيح! سن الرشد المدني 21 سنة؛ لذا فكريم (19 سنة) ناقص الأهلية، والبيع دائر بين النفع والضرر فيكون قابلاً للإبطال لمصلحته.'
+          : 'تذكر أن سن الرشد المدني الكامل في مصر هي 21 سنة ميلادية (وليس 18 سنة إلا في بعض المأذونيات التجارية المحدودة).',
+        2: isCorrect
+          ? 'دقيق جداً! المادة (48) مدني تقضي بأن قواعد الأهلية من النظام العام ولا يجوز التنازل عنها أو تعديل أحكامها، فيبطل البند بطلاناً مطلقاً.'
+          : 'انتبه: القاعدة التي تحدد الأهلية قاعدة آمرة متعلقة بالنظام العام، ولا سلطان للإرادة في تعديلها.',
+        3: isCorrect
+          ? 'ممتاز! المدة الأصلية للتقادم المسقط هي 15 سنة (وقد مضت 16 سنة)، غير أن المحكمة لا تقضي بالتقادم تلقائياً بل يشترط أن يتمسك به المدين.'
+          : 'تذكر قاعدة هامة: التقادم المسقط لا يتعلق بالنظام العام بل بمصلحة المدين، فلا تحكم به المحكمة من تلقاء نفسها.'
+      };
+
+      fb.className = isCorrect ? 'feedback-banner is-visible' : 'feedback-banner is-visible is-error';
+      fb.textContent = msgs[stepNum];
+
+      if (isCorrect) {
+        card.classList.add('solved');
+        appState.caseSolved[stepNum] = true;
+        if (btnEl) btnEl.classList.add('correct');
+        updateHeroSpeech('المستشار القانوني الحكيم', 'تدرج منهجي سليم في تكييف وقائع القضية المدنية!', true);
+        saveAppState();
+      } else if (btnEl) {
+        btnEl.classList.add('wrong');
+      }
+    }
+
+    function toggleFullCaseSolution(btn) {
+      var panel = document.getElementById('full-case-solution');
+      if (!panel || !btn) return;
+      var open = panel.classList.contains('is-open');
+      if (open) {
+        panel.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      } else {
+        panel.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    /* =====================================================================
+       COMPREHENSIVE QUIZ MODULE
+       ===================================================================== */
+    function renderQuiz() {
+      var idx = appState.quizIdx;
+      if (idx < 0) idx = 0;
+      if (idx >= QUIZ_QUESTIONS.length) idx = QUIZ_QUESTIONS.length - 1;
+      appState.quizIdx = idx;
+
+      var qObj = QUIZ_QUESTIONS[idx];
+      var badge = document.getElementById('quiz-q-badge');
+      var chapterTag = document.getElementById('quiz-chapter-tag');
+      var qText = document.getElementById('quiz-question-text');
+      var optsList = document.getElementById('quiz-options-list');
+      var fb = document.getElementById('quiz-feedback');
+      var prevBtn = document.getElementById('quiz-prev-btn');
+      var nextBtn = document.getElementById('quiz-next-btn');
+
+      if (badge) badge.textContent = 'السؤال ' + String(idx + 1) + ' من ' + String(QUIZ_QUESTIONS.length);
+      if (chapterTag) chapterTag.textContent = qObj.chapter;
+      if (qText) qText.textContent = qObj.q;
+
+      var savedChoice = appState.quizAnswers[idx];
+      var hasAnswered = typeof savedChoice === 'number';
+
+      if (optsList) {
+        optsList.innerHTML = '';
+        var letters = ['أ', 'ب', 'ج', 'د'];
+        for (var i = 0; i < qObj.options.length; i++) {
+          (function(optIdx) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quiz-option';
+            btn.innerHTML = '<span style="font-weight:700; color:var(--primary);">' + letters[optIdx] + '.</span> <span>' + qObj.options[optIdx] + '</span>';
+
+            if (hasAnswered) {
+              btn.disabled = true;
+              if (optIdx === qObj.correct) {
+                btn.classList.add('selected-correct');
+              } else if (optIdx === savedChoice && savedChoice !== qObj.correct) {
+                btn.classList.add('selected-wrong');
+              }
+            } else {
+              btn.onclick = function() {
+                submitQuizAnswer(optIdx);
+              };
+            }
+            optsList.appendChild(btn);
+          })(i);
+        }
+      }
+
+      if (fb) {
+        if (hasAnswered) {
+          var isRight = savedChoice === qObj.correct;
+          fb.className = isRight ? 'feedback-banner is-visible' : 'feedback-banner is-visible is-error';
+          fb.innerHTML = '<strong>' + (isRight ? 'إجابة صحيحة وموفقة: ' : 'إجابة غير دقيقة: ') + '</strong>' + qObj.rationale;
+        } else {
+          fb.className = 'feedback-banner';
+          fb.textContent = '';
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === QUIZ_QUESTIONS.length - 1;
+
+      updateQuizSidebar();
+    }
+
+    function submitQuizAnswer(optIdx) {
+      var idx = appState.quizIdx;
+      var qObj = QUIZ_QUESTIONS[idx];
+      if (!qObj) return;
+
+      appState.quizAnswers[idx] = optIdx;
+      var isRight = optIdx === qObj.correct;
+
+      renderQuiz();
+      updateProgressUI();
+
+      var counselorSvg = document.getElementById('quiz-counselor-svg');
+      var commentEl = document.getElementById('quiz-companion-comment');
+      var mouthEl = document.getElementById('quiz-mouth-path');
+
+      if (isRight) {
+        if (counselorSvg) {
+          counselorSvg.classList.remove('celebrate');
+          void counselorSvg.offsetWidth;
+          counselorSvg.classList.add('celebrate');
+        }
+        if (mouthEl) mouthEl.setAttribute('d', 'M58 63 Q65 70 72 63');
+        if (commentEl) {
+          commentEl.innerHTML = '<strong>المستشار القانوني الحكيم:</strong> أحسنت صنعاً! دقة قانونية رائعة واستيعاب متميز للمبدأ.';
+        }
+        updateHeroSpeech('المستشار وطالب القانون', 'مبارك! إجابة صحيحة في الاختبار الشامل.', true);
+      } else {
+        if (mouthEl) mouthEl.setAttribute('d', 'M59 66 Q65 63 71 66');
+        if (commentEl) {
+          commentEl.innerHTML = '<strong>طالب القانون الشغوف:</strong> لا تقلق، الخطأ هنا فرصة لتثبيت القاعدة! اقرأ التعليل القانوني بجانب السؤال.';
+        }
+      }
+
+      saveAppState();
+    }
+
+    function updateQuizSidebar() {
+      var answeredCount = 0;
+      var score = 0;
+      for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (typeof appState.quizAnswers[i] === 'number') {
+          answeredCount++;
+          if (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].correct) {
+            score++;
+          }
+        }
+      }
+
+      var scoreDisplay = document.getElementById('quiz-score-display');
+      var fill = document.getElementById('quiz-progress-fill');
+      if (scoreDisplay) {
+        scoreDisplay.textContent = String(score) + ' / ' + String(QUIZ_QUESTIONS.length);
+      }
+      if (fill) {
+        var pct = Math.round((answeredCount / QUIZ_QUESTIONS.length) * 100);
+        fill.style.width = String(pct) + '%';
+      }
+    }
+
+    function nextQuizQ() {
+      if (appState.quizIdx < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIdx++;
+        renderQuiz();
+        saveAppState();
+      }
+    }
+
+    function prevQuizQ() {
+      if (appState.quizIdx > 0) {
+        appState.quizIdx--;
+        renderQuiz();
+        saveAppState();
+      }
+    }
+
+    function restartQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'اضغط مرة أخرى لتأكيد الإعادة';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'إعادة الاختبار من جديد';
+      }
+      appState.quizIdx = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateProgressUI();
+      saveAppState();
+    }
+
+    function handleResetProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'تأكيد مسح التقدم؟';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'إعادة ضبط التقدم';
+      }
+      appState = {
+        readTopics: [],
+        pyramidTier: 'constitution',
+        trainerMode: 'branch',
+        trainerIdx: 0,
+        trainerCorrectCount: 0,
+        caseSolved: { 1: false, 2: false, 3: false },
+        quizIdx: 0,
+        quizAnswers: {}
+      };
+      for (var s = 1; s <= 3; s++) {
+        var stepCard = document.getElementById('case-step-' + String(s));
+        var stepFb = document.getElementById('case-fb-' + String(s));
+        if (stepCard) {
+          stepCard.classList.remove('solved');
+          var optBtns = stepCard.querySelectorAll('.option-btn');
+          for (var ob = 0; ob < optBtns.length; ob++) {
+            optBtns[ob].classList.remove('correct', 'wrong');
+          }
+        }
+        if (stepFb) {
+          stepFb.className = 'feedback-banner';
+          stepFb.textContent = '';
+        }
+      }
+      var fullCasePanel = document.getElementById('full-case-solution');
+      var fullCaseBtn = document.getElementById('toggle-full-case-btn');
+      if (fullCasePanel) fullCasePanel.classList.remove('is-open');
+      if (fullCaseBtn) fullCaseBtn.setAttribute('aria-expanded', 'false');
+
+      selectPyramidTier('constitution', null);
+      renderTrainerItem();
+      renderQuiz();
+      updateProgressUI();
+      saveAppState();
+      updateHeroSpeech('المستشار القانوني الحكيم', 'تمت إعادة ضبط التقدم بنجاح. يمكنك البدء من جديد في استكشاف المنهج.', false);
+    }
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.readTopics)) appState.readTopics = saved.readTopics;
+            if (saved.pyramidTier && PYRAMID_DATA[saved.pyramidTier]) appState.pyramidTier = saved.pyramidTier;
+            if (saved.trainerMode && TRAINER_DATA[saved.trainerMode]) appState.trainerMode = saved.trainerMode;
+            if (typeof saved.trainerIdx === 'number') appState.trainerIdx = saved.trainerIdx;
+            if (typeof saved.trainerCorrectCount === 'number') appState.trainerCorrectCount = saved.trainerCorrectCount;
+            if (saved.caseSolved && typeof saved.caseSolved === 'object') appState.caseSolved = saved.caseSolved;
+            if (typeof saved.quizIdx === 'number') appState.quizIdx = saved.quizIdx;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        /* Fallback cleanly to defaults */
+      }
+
+      selectPyramidTier(appState.pyramidTier, null);
+
+      /* Restore active trainer mode button */
+      var trainerBtns = document.querySelectorAll('.trainer-mode-btn');
+      var modeKeys = ['branch', 'ruleType', 'capacity'];
+      for (var t = 0; t < trainerBtns.length; t++) {
+        if (modeKeys[t] === appState.trainerMode) trainerBtns[t].classList.add('active');
+        else trainerBtns[t].classList.remove('active');
+      }
+
+      /* Restore solved case steps */
+      var caseSavedMsgs = {
+        1: 'صحيح! سن الرشد المدني 21 سنة؛ لذا فكريم (19 سنة) ناقص الأهلية، والبيع دائر بين النفع والضرر فيكون قابلاً للإبطال لمصلحته.',
+        2: 'دقيق جداً! المادة (48) مدني تقضي بأن قواعد الأهلية من النظام العام ولا يجوز التنازل عنها أو تعديل أحكامها، فيبطل البند بطلاناً مطلقاً.',
+        3: 'ممتاز! المدة الأصلية للتقادم المسقط هي 15 سنة (وقد مضت 16 سنة)، غير أن المحكمة لا تقضي بالتقادم تلقائياً بل يشترط أن يتمسك به المدين.'
+      };
+      for (var cs = 1; cs <= 3; cs++) {
+        if (appState.caseSolved && appState.caseSolved[cs]) {
+          var csCard = document.getElementById('case-step-' + String(cs));
+          var csFb = document.getElementById('case-fb-' + String(cs));
+          if (csCard) csCard.classList.add('solved');
+          if (csFb) {
+            csFb.className = 'feedback-banner is-visible';
+            csFb.textContent = caseSavedMsgs[cs];
+          }
+        }
+      }
+
+      renderTrainerItem();
+      renderQuiz();
+      updateProgressUI();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

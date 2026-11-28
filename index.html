@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عالم المحاسبين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F0E6;--ink:#1B2025;--calc:#23292F;--calc2:#3A444E;--lcd:#B9E86E;--gold:#E3A62B;--muted:#5d6268}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--bg:#0E1114;--ink:#ECEFF2;--calc:#2A3239;--calc2:#414C57;--muted:#9aa3ab}}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;transition:background .9s ease,color .9s ease;overflow-x:hidden}
+body.deep{background:var(--calc);color:#F4F0E6}
+h1,h2{font-family:"Reem Kufi",Tajawal,sans-serif;line-height:1.3}
+a:focus-visible,#intro:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+[hidden]{display:none!important}
+
+/* ---------- intro ---------- */
+#intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;cursor:pointer;position:relative;overflow:hidden;transition:background .9s ease}
+#intro.open{background:var(--calc)}
+.coin{position:absolute;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFE38A,#E3A62B 60%,#9A6B00);color:#5a3d00;font:700 14px "Reem Kufi",sans-serif;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.2);opacity:.85;animation:float 5s ease-in-out infinite}
+.coin:nth-child(1){top:12%;inset-inline-start:8%;animation-delay:0s}
+.coin:nth-child(2){top:20%;inset-inline-end:10%;animation-delay:1.2s}
+.coin:nth-child(3){bottom:18%;inset-inline-start:14%;animation-delay:2.4s}
+.coin:nth-child(4){bottom:12%;inset-inline-end:16%;animation-delay:.6s}
+.stage{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:4px;animation:enter 1s cubic-bezier(.2,.8,.2,1) both}
+.boy{width:170px;height:auto;animation:bob 1.6s ease-in-out infinite}
+.boy .eyes{animation:blink 4s infinite;transform-origin:80px 76px}
+.wave{transform-origin:112px 126px;animation:tap 1.1s ease-in-out infinite}
+.calc{width:170px;height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25));transition:transform 1.3s cubic-bezier(.7,0,.2,1)}
+.calc .lcd{font-family:monospace;font-size:26px;fill:var(--lcd);filter:drop-shadow(0 0 4px var(--lcd))}
+.calc .key{transform-box:fill-box;transform-origin:center;animation:lit 2.2s ease-in-out infinite;animation-delay:var(--d)}
+.calc .solar{fill:url(#solar)}
+#intro.open .calc{transform:scale(3.6) translateY(-10%)}
+#intro.open .boy,#intro.open .bubble,#intro.open .coin{opacity:0;transition:opacity .35s}
+.bubble{background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:20px;font-weight:700;font-size:1.15rem;position:relative;animation:enter .8s .4s both,pulse 3s 1.5s infinite}
+.bubble::after{content:"";position:absolute;bottom:-8px;right:34px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+h1.welcome{font-size:clamp(1.9rem,6vw,2.7rem);text-align:center;animation:enter .9s .2s both}
+@keyframes enter{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes tap{0%,100%{transform:rotate(0)}50%{transform:rotate(-30deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes lit{0%,100%{opacity:1}8%{opacity:.35}16%{opacity:1}}
+@keyframes float{50%{transform:translateY(-14px) rotate(12deg)}}
+@keyframes pulse{50%{transform:scale(1.04)}}
+
+/* ---------- menu ---------- */
+#menu{padding:40px 20px 60px;max-width:980px;margin:auto;color:#F4F0E6;animation:enter .6s both}
+#menu h1{text-align:center;font-size:clamp(1.6rem,5vw,2.2rem);margin-bottom:8px}
+#menu p.sub{text-align:center;opacity:.8;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{display:block;text-decoration:none;background:#F4F0E6;color:#1B2025;padding:22px;border-radius:14px;border-inline-start:10px solid var(--c);transition:transform .2s ease,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(0,0,0,.25)}
+.card b{font-family:"Reem Kufi",sans-serif;font-size:1.15rem}
+.card small{display:block;margin-top:6px;color:var(--muted);font-size:.95rem}
+
+/* ---------- sections (one per site) ---------- */
+.sec{min-height:100vh;padding:32px 20px 60px;background:var(--cbg);color:#1B2025;animation:enter .5s both}
+.sec .wrap{max-width:760px;margin:auto}
+.sec .tag{display:inline-block;background:var(--c);color:#fff;padding:6px 14px;font-weight:700;margin-bottom:18px;border-radius:var(--r,12px)}
+.sec h2{font-size:clamp(1.9rem,6vw,2.8rem);color:var(--c);margin-bottom:16px}
+.sec .lead{font-size:1.2rem;font-weight:500;margin-bottom:14px}
+.sec p{line-height:1.9;margin-bottom:12px;max-width:62ch}
+.sec .panel{margin-top:22px;padding:18px;background:#fff;border:2px dashed var(--c);border-radius:var(--r,12px)}
+.go{display:inline-block;margin-top:24px;padding:14px 24px;background:var(--c);color:#fff;text-decoration:none;font-weight:700;border-radius:var(--r,12px);font-size:1.1rem}
+.back{display:inline-block;margin-inline-start:12px;margin-top:24px;padding:14px 22px;background:#1B2025;color:#F4F0E6;text-decoration:none;font-weight:700;border-radius:var(--r,12px)}
+#s1{--c:#C2185B;--cbg:#FCE4EC;--r:24px}
+#s2{--c:#9A6B00;--cbg:#FFF4D6;--r:4px}
+#s3{--c:#0F6E6A;--cbg:#DDF5F0;--r:30px}
+#s4{--c:#1565C0;--cbg:#E3EFFB;--r:12px}
+#s5{--c:#2E7D32;--cbg:#E2F4E3;--r:40px 8px}
+#s6{--c:#5D4037;--cbg:#EFE6E1;--r:6px}
+#s7{--c:#B3261E;--cbg:#FDE3E0;--r:0px}
+#s2 h2{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:10px}
+#s4 .panel{font-family:monospace;direction:ltr;text-align:left}
+#s7 .panel{border-style:solid}
+
+
+/* ---------- working calculator (HTML) ---------- */
+#cal{position:relative;width:min(270px,74vw);padding:14px;border-radius:26px;background:linear-gradient(160deg,var(--calc2),var(--calc));box-shadow:0 20px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);transition:transform 1.3s cubic-bezier(.7,0,.2,1);animation:enter .9s .3s both}
+#cal .brand{font-family:"Reem Kufi",sans-serif;color:#F4F0E6;opacity:.75;font-size:.85rem;text-align:center;margin-bottom:8px}
+#cal .solar{height:8px;border-radius:4px;background:linear-gradient(90deg,#1d2830,#0b1116);margin-bottom:10px}
+#cal .screen{background:#0c1a0e;border-radius:14px;padding:10px 14px;direction:ltr;text-align:right;font-family:monospace;color:var(--lcd);box-shadow:inset 0 0 12px #000;min-height:92px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+#cal .expr{font-size:.85rem;opacity:.55;min-height:1.2em;white-space:nowrap;overflow:hidden}
+#cal .disp{font-size:2.1rem;line-height:1.2;text-shadow:0 0 6px var(--lcd);white-space:nowrap;overflow:hidden}
+#cal .pad{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px;direction:ltr}
+#cal button{aspect-ratio:1.12;border:0;border-radius:14px;font:700 1.25rem Tajawal,sans-serif;background:#3A444E;color:#F4F0E6;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35);transition:transform .08s,filter .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#cal button:hover{filter:brightness(1.12)}
+#cal button:active{transform:translateY(2px) scale(.96);box-shadow:inset 0 -1px 0 rgba(0,0,0,.35)}
+#cal button.o{background:#E3A62B;color:#1B2025}
+#cal button.f{background:#5b6672}
+#cal button.eq{background:#2E7D32}
+#cal button:focus-visible{outline:3px solid var(--gold)}
+#intro.open #cal{transform:scale(3.2);pointer-events:none}
+#intro.open .boy,#intro.open .bubble,#intro.open .coin{opacity:0;transition:opacity .35s}
+#intro .stage{flex-wrap:wrap}
+#intro .boy{width:min(130px,34vw)}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Intro -->
+<section id="intro" class="view" tabindex="-1" aria-label="ابدأ">
+  <span class="coin" aria-hidden="true">ج.م</span><span class="coin" aria-hidden="true">٪</span><span class="coin" aria-hidden="true">ج.م</span><span class="coin" aria-hidden="true">+</span>
+  <div class="bubble">أهلاً يا محاسب!</div>
+  <div class="stage">
+    <svg class="boy" viewBox="0 0 160 220" aria-hidden="true">
+      <ellipse cx="80" cy="210" rx="50" ry="8" fill="currentColor" opacity=".15"/>
+      <rect x="50" y="110" width="60" height="85" rx="22" fill="#3C7DD9"/>
+      <rect x="56" y="186" width="18" height="28" rx="6" fill="#2B2B3A"/>
+      <rect x="86" y="186" width="18" height="28" rx="6" fill="#2B2B3A"/>
+      <rect x="44" y="134" width="14" height="40" rx="7" fill="#3C7DD9"/>
+      <circle cx="51" cy="176" r="8" fill="#F2C49B"/>
+      <g class="wave"><rect x="102" y="122" width="14" height="50" rx="7" fill="#3C7DD9"/><circle cx="109" cy="176" r="8" fill="#F2C49B"/></g>
+      <circle cx="80" cy="72" r="46" fill="#F2C49B"/>
+      <path d="M34 66Q40 22 80 24Q122 22 126 66Q112 44 80 46Q52 46 34 66Z" fill="#2B1D14"/>
+      <g class="eyes"><circle cx="64" cy="76" r="5" fill="#1B2025"/><circle cx="96" cy="76" r="5" fill="#1B2025"/></g>
+      <circle cx="56" cy="92" r="6" fill="#F08A8A" opacity=".5"/><circle cx="104" cy="92" r="6" fill="#F08A8A" opacity=".5"/>
+      <path d="M66 94Q80 108 94 94" stroke="#1B2025" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="40" y="100" width="18" height="10" rx="5" fill="#E3A62B"/>
+    </svg>
+    <div id="cal" role="group" aria-label="آلة حاسبة">
+      <div class="brand">عالم المحاسبين</div>
+      <div class="solar"></div>
+      <div class="screen"><div class="expr" id="expr"></div><div class="disp" id="disp">0</div></div>
+      <div class="pad" id="pad">
+        <button class="f" data-v="C">C</button><button class="f" data-v="⌫">⌫</button><button class="f" data-v="%">%</button><button class="o" data-v="÷">÷</button>
+        <button data-v="7">7</button><button data-v="8">8</button><button data-v="9">9</button><button class="o" data-v="×">×</button>
+        <button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button class="o" data-v="−">−</button>
+        <button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button class="o" data-v="+">+</button>
+        <button class="f" data-v="±">±</button><button data-v="0">0</button><button data-v=".">.</button><button class="eq" data-v="=">=</button>
+      </div>
+    </div>
+  </div>
+  <h1 class="welcome">عالم المحاسبين</h1>
+</section>
+
+<!-- Main menu: each card opens its section -->
+<section id="menu" class="view">
+  <h1>اختار الموقع اللي تحب تبدأ بيه</h1>
+  <p class="sub">سبعة مواقع تفاعلية، كل واحد له شرح وشكل خاص بيه</p>
+  <nav class="grid">
+    <a class="card" href="#s1" style="--c:#C2185B"><b>السلوك التنظيمي</b><small>الأفراد والجماعات داخل المنظمات</small></a>
+    <a class="card" href="#s2" style="--c:#E3A62B"><b>المحاسبة المالية</b><small>الدليل التفاعلي الشامل</small></a>
+    <a class="card" href="#s3" style="--c:#0F6E6A"><b>رياضيات الأعمال</b><small>الرياضيات في الاقتصاد والتجارة</small></a>
+    <a class="card" href="#s4" style="--c:#1565C0"><b>أساسيات الاقتصاد الرقمي</b><small>تطبيقات الحاسب في الاقتصاد</small></a>
+    <a class="card" href="#s5" style="--c:#2E7D32"><b>الاقتصاد الجزئي</b><small>المنهج الكامل مع محاكاة</small></a>
+    <a class="card" href="#s6" style="--c:#5D4037"><b>المدخل للعلوم القانونية</b><small>نظرية القانون ونظرية الحق</small></a>
+    <a class="card" href="#s7" style="--c:#B3261E"><b>أصول ومبادئ الإدارة</b><small>الدليل التفاعلي الشامل للإدارة</small></a>
+  </nav>
+</section>
+
+<section id="s1" class="view sec"><div class="wrap">
+  <span class="tag">الموقع الأول</span>
+  <h2>السلوك التنظيمي</h2>
+  <p class="lead">دليل تفاعلي يشرح سلوك الأفراد والجماعات داخل المنظمات في ضوء الاتجاهات الحديثة.</p>
+  <p>يمكنك من خلاله فهم الدافعية والقيادة والعمل الجماعي وتطبيق كل مفهوم على أمثلة واقعية.</p>
+  <a class="go" href="1-organizational-behavior.html" target="_blank" rel="noopener">افتح الموقع</a>
+  <a class="back" href="#menu">رجوع للقائمة</a>
+</div></section>
+
+<section id="s2" class="view sec"><div class="wrap">
+  <span class="tag">الموقع الثاني</span>
+  <h2>المحاسبة المالية</h2>
+  <p class="lead">الدليل التفاعلي الشامل للمحاسبة المالية.</p>
+  <p>القيد المزدوج، واليومية، والأستاذ، والقوائم المالية، مع تطبيقات تفاعلية خطوة بخطوة.</p>
+  <a class="go" href="2-financial-accounting.html" target="_blank" rel="noopener">افتح الموقع</a>
+  <a class="back" href="#menu">رجوع للقائمة</a>
+</div></section>
+
+<section id="s3" class="view sec"><div class="wrap">
+  <span class="tag">الموقع الثالث</span>
+  <h2>رياضيات الأعمال</h2>
+  <p class="lead">تطبيقات الرياضيات في الاقتصاد والتجارة، مع دليل تفاعلي.</p>
+  <p>من الدوال والتفاضل إلى التطبيقات المالية والقرارات التجارية، كل فكرة مع مثال محلول.</p>
+  <a class="go" href="3-business-math.html" target="_blank" rel="noopener">افتح الموقع</a>
+  <a class="back" href="#menu">رجوع للقائمة</a>
+</div></section>
+
+<section id="s4" class="view sec"><div class="wrap">
+  <span class="tag">الموقع الرابع</span>
+  <h2>أساسيات الاقتصاد الرقمي</h2>
+  <p class="lead">تطبيقات الحاسب وأساسيات الاقتصاد الرقمي، من كلية التجارة جامعة دمياط.</p>
+  <p>تعرّف على التجارة الإلكترونية والبيانات والأنظمة الرقمية وأثرها على الأعمال.</p>
+  <a class="go" href="4-digital-economy.html" target="_blank" rel="noopener">افتح الموقع</a>
+  <a class="back" href="#menu">رجوع للقائمة</a>
+</div></section>
+
+<section id="s5" class="view sec"><div class="wrap">
+  <span class="tag">الموقع الخامس</span>
+  <h2>الاقتصاد الجزئي</h2>
+  <p class="lead">موسوعة تفاعلية للاقتصاد الجزئي مع محاكاة تطبيقية.</p>
+  <p>العرض والطلب، وسلوك المستهلك، ونظرية الإنتاج، وأشكال المنافسة بالرسوم والمحاكاة.</p>
+  <a class="go" href="5-microeconomics.html" target="_blank" rel="noopener">افتح الموقع</a>
+  <a class="back" href="#menu">رجوع للقائمة</a>
+</div></section>
+
+<section id="s6" class="view sec"><div class="wrap">
+  <span class="tag">الموقع السادس</span>
+  <h2>المدخل للعلوم القانونية</h2>
+  <p class="lead">موقع تعليمي تفاعلي عن نظرية القانون ونظرية الحق.</p>
+  <p>مفهوم القاعدة القانونية، وفروع القانون، وأركان الحق، بأسلوب مبسط ومنظم.</p>
+  <a class="go" href="6-law-intro.html" target="_blank" rel="noopener">افتح الموقع</a>
+  <a class="back" href="#menu">رجوع للقائمة</a>
+</div></section>
+
+<section id="s7" class="view sec"><div class="wrap">
+  <span class="tag">الموقع السابع</span>
+  <h2>أصول ومبادئ الإدارة</h2>
+  <p class="lead">الدليل التفاعلي الشامل لأصول ومبادئ الإدارة.</p>
+  <p>التخطيط والتنظيم والتوجيه والرقابة، مع أمثلة وتمارين تفاعلية لكل مبدأ.</p>
+  <a class="go" href="7-management.html" target="_blank" rel="noopener">افتح الموقع</a>
+  <a class="back" href="#menu">رجوع للقائمة</a>
+</div></section>
+
+<script>
+// ----- Working calculator -----
+const intro = document.getElementById('intro');
+const dispEl = document.getElementById('disp');
+const exprEl = document.getElementById('expr');
+const ERR = 'خطأ';
+let cur = '0', prev = null, op = null, fresh = true, expr = '';
+
+function show(){ dispEl.textContent = cur; exprEl.textContent = expr; }
+function fmt(n){ return isFinite(n) ? String(parseFloat(n.toPrecision(12))) : ERR; }
+
+function digit(d){
+  if (cur === ERR) { cur = '0'; fresh = true; }
+  if (fresh) { cur = d === '.' ? '0.' : d; fresh = false; return; }
+  if (d === '.') { if (!cur.includes('.')) cur += '.'; return; }
+  if (cur === '0') cur = d;
+  else if (cur.replace(/[-.]/g, '').length < 12) cur += d;
+}
+function compute(){
+  if (op === null) return;
+  const a = prev, b = parseFloat(cur);
+  let r;
+  if (op === '+') r = a + b;
+  else if (op === '−') r = a - b;
+  else if (op === '×') r = a * b;
+  else r = b === 0 ? NaN : a / b;
+  cur = isNaN(r) ? ERR : fmt(r);
+  op = null; prev = null; fresh = true;
+}
+function setOp(o){
+  if (cur === ERR) return;
+  if (op !== null) {
+    if (fresh) { op = o; expr = prev + ' ' + o; return; }
+    compute();
+    if (cur === ERR) { expr = ''; return; }
+  }
+  prev = parseFloat(cur); op = o; expr = cur + ' ' + o; fresh = true;
+}
+function equals(){
+  if (cur === ERR || op === null) return;
+  expr = prev + ' ' + op + ' ' + cur + ' =';
+  compute();
+}
+function percent(){ if (cur !== ERR) cur = fmt(parseFloat(cur) / 100); }
+function negate(){ if (cur !== ERR && cur !== '0') cur = cur.startsWith('-') ? cur.slice(1) : '-' + cur; }
+function back(){
+  if (cur === ERR) { cur = '0'; fresh = true; return; }
+  if (fresh) return;
+  cur = cur.length > 1 ? cur.slice(0, -1) : '0';
+  if (cur === '-') cur = '0';
+}
+function clearAll(){ cur = '0'; prev = null; op = null; fresh = true; expr = ''; }
+
+function press(v){
+  if (/^[0-9.]$/.test(v)) digit(v);
+  else if (['+', '−', '×', '÷'].includes(v)) setOp(v);
+  else if (v === '=') equals();
+  else if (v === 'C') clearAll();
+  else if (v === '⌫') back();
+  else if (v === '%') percent();
+  else if (v === '±') negate();
+  show();
+}
+
+document.getElementById('pad').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  e.stopPropagation();
+  press(b.dataset.v);
+});
+
+document.addEventListener('keydown', e => {
+  if (intro.hidden || intro.classList.contains('open')) return;
+  const k = e.key;
+  let v = null;
+  if (/^[0-9.]$/.test(k)) v = k;
+  else if (k === '+') v = '+';
+  else if (k === '-') v = '−';
+  else if (k === '*' || k === 'x') v = '×';
+  else if (k === '/') v = '÷';
+  else if (k === 'Enter' || k === '=') v = '=';
+  else if (k === 'Backspace') v = '⌫';
+  else if (k === 'Escape') v = 'C';
+  else if (k === '%') v = '%';
+  if (v) { e.preventDefault(); press(v); }
+});
+
+// Intro: pressing the screen outside the calculator expands it, then shows the menu
+function openIntro(){
+  if (intro.classList.contains('open')) return;
+  intro.classList.add('open');
+  setTimeout(() => { location.hash = 'menu'; }, 1400);
+}
+intro.addEventListener('click', e => {
+  if (e.target.closest('#cal')) return;
+  openIntro();
+});
+
+// Hash-based views
+const views = [...document.querySelectorAll('.view')];
+function route(){
+  const h = location.hash.slice(1) || 'intro';
+  views.forEach(v => { v.hidden = v.id !== h; });
+  if (h === 'intro') intro.classList.remove('open');
+  document.body.classList.toggle('deep', h === 'menu');
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+show();
+</script>
+</body>
+</html>

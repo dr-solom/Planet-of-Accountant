@@ -1,0 +1,3019 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="vitals">
+<title>المحاسبة المالية: الدليل التفاعلي الشامل | Financial Accounting</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Vitals style :root tokens */
+  --background: #ffffff;
+  --surface-container-low: #f1f7f8;
+  --surface-container: #e3f1f3;
+  --surface-container-high: #d5e9ec;
+
+  --on-surface: #1b2b33;
+  --on-surface-variant: #46585f;
+
+  --outline: #7b9198;
+  --outline-variant: #d5e3e5;
+
+  --primary: #0f7c8a;
+  --on-primary: #ffffff;
+  --primary-container: #e3f1f3;
+  --on-primary-container: #0a5560;
+  --secondary: #1d5e3a;
+  --tertiary: #2e7d4f;
+  --error: #b3261e;
+  --on-error: #ffffff;
+
+  --data-1: #0f7c8a;
+  --data-2: #2e7d4f;
+  --data-3: #b86e00;
+  --data-4: #5c5fb0;
+  --data-context: #b8c7ca;
+
+  /* 2. RTL Arabic + Vitals typography pairing */
+  --font-headline: 'Noto Sans Arabic', 'Figtree', sans-serif;
+  --font-body: 'Noto Sans Arabic', 'Atkinson Hyperlegible', sans-serif;
+  --font-label: 'Noto Sans Arabic', 'IBM Plex Mono', 'Figtree', monospace;
+  --font-mono: 'IBM Plex Mono', 'Noto Sans Arabic', monospace;
+
+  --rounded: 0.625rem;
+  --rounded-lg: 0.875rem;
+  --rounded-full: 9999px;
+
+  --top-bar: 6px solid var(--primary);
+  --status-bar-width: 4px;
+  --card-border: 1px solid var(--outline-variant);
+  --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+  /* 3. Shared tokens & semantic accounting roles */
+  --positive: #2e7d4f;
+  --warning: #b86e00;
+  --focus: #0f7c8a;
+
+  /* Accounting semantic color tokens (derived from Vitals palette) */
+  --debit-accent: var(--tertiary);
+  --debit-text: var(--secondary);
+  --debit-surface: #eaf4ee;
+  --debit-border: #b6d9c3;
+
+  --credit-accent: var(--primary);
+  --credit-text: var(--on-primary-container);
+  --credit-surface: var(--primary-container);
+  --credit-border: #afd5da;
+
+  --equity-accent: var(--data-3);
+  --equity-text: #7c4700;
+  --equity-surface: #fdf4e4;
+  --equity-border: #ead0a0;
+
+  --error-surface: #fbeae9;
+  --error-border: #e5b3b0;
+
+  /* Narrative Type Scale */
+  --display-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem);
+  --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  scroll-behavior: smooth;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+.page-shell {
+  border-top: var(--top-bar);
+  min-height: 100vh;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Accessibility & Focus */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Typography helpers */
+.title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--display-size);
+  line-height: 1.18;
+  color: var(--on-surface);
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--headline-size);
+  line-height: 1.24;
+  color: var(--on-surface);
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.sub-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  line-height: 1.35;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.lede {
+  font-size: 1.08em;
+  line-height: 1.7;
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  margin: var(--space-sm) 0 0 0;
+}
+
+.en-term {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-weight: 600;
+  color: var(--on-primary-container);
+  background: var(--primary-container);
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--space-xs);
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.num-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-weight: 700;
+}
+
+/* Vitals Treatments */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: var(--debit-surface);
+  color: var(--secondary);
+  letter-spacing: 0;
+}
+.chip[data-status="info"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.chip[data-status="warn"] {
+  background: var(--equity-surface);
+  color: var(--equity-text);
+}
+.chip[data-status="alert"] {
+  background: var(--error-surface);
+  color: var(--error);
+}
+
+.status-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-inline-start: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.status-card[data-status="ok"] { border-inline-start-color: var(--tertiary); }
+.status-card[data-status="warn"] { border-inline-start-color: var(--data-3); }
+.status-card[data-status="alert"] { border-inline-start-color: var(--error); }
+
+.callout-box {
+  background: var(--primary-container);
+  border-inline-start: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  color: var(--on-primary-container);
+}
+
+.wash-band {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+/* Hero & Navigation */
+.hero-header {
+  display: grid;
+  gap: var(--space-lg);
+  padding-block: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.progress-strip {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.progress-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--tertiary);
+  border-radius: var(--rounded-full);
+  width: 0%;
+  transition: width var(--dur-long) var(--ease-out);
+}
+
+.chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.chapter-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--label-size);
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.chapter-link:hover {
+  background: var(--surface-container);
+  box-shadow: var(--card-lift);
+}
+.chapter-link.completed {
+  border-color: var(--debit-border);
+  background: var(--debit-surface);
+  color: var(--debit-text);
+}
+
+/* Section Layout */
+.chapter-section {
+  display: grid;
+  gap: var(--space-lg);
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--outline-variant);
+  opacity: 1;
+}
+
+.chapter-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.chapter-kicker {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--primary);
+  margin-bottom: var(--space-xs);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* Card Grids */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+.micro-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+
+.micro-card h3 {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.micro-card p, .micro-card ul {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: 0.96rem;
+}
+.micro-card ul {
+  padding-inline-start: var(--space-lg);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+/* Interactive Workbenches */
+.workbench {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-lg);
+  container-type: inline-size;
+}
+
+.workbench-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: var(--space-md);
+}
+
+.workbench-panel {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--on-primary-container);
+}
+
+.btn-secondary {
+  background: var(--background);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--primary-container);
+}
+
+.btn-ghost {
+  background: var(--background);
+  color: var(--on-surface);
+  border-color: var(--outline-variant);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-container);
+}
+
+.btn-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.85rem;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Form Controls */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.field-group {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.field-group label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-surface);
+}
+
+.field-control {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  color: var(--on-surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  font-size: 0.96rem;
+  transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+select.field-control {
+  padding-inline-end: var(--space-xl);
+}
+
+.field-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-container);
+}
+
+/* AIS Pipeline Interactive */
+.ais-pipeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+
+.ais-node {
+  min-height: 44px;
+  padding: var(--space-md);
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-top: 4px solid var(--outline);
+  border-radius: var(--rounded-lg);
+  text-align: start;
+  cursor: pointer;
+  display: grid;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.ais-node:hover {
+  background: var(--surface-container);
+}
+.ais-node.active {
+  background: var(--primary-container);
+  border-top-color: var(--primary);
+  box-shadow: var(--card-lift);
+}
+
+/* Debit / Credit Visual Coding */
+.debit-box {
+  background: var(--debit-surface);
+  border: 1px solid var(--debit-border);
+  border-inline-start: 4px solid var(--debit-accent);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+.debit-title { color: var(--debit-text); font-weight: 800; }
+
+.credit-box {
+  background: var(--credit-surface);
+  border: 1px solid var(--credit-border);
+  border-inline-start: 4px solid var(--credit-accent);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+.credit-title { color: var(--credit-text); font-weight: 800; }
+
+.equity-box {
+  background: var(--equity-surface);
+  border: 1px solid var(--equity-border);
+  border-inline-start: 4px solid var(--equity-accent);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+.equity-title { color: var(--equity-text); font-weight: 800; }
+
+/* Accounting Equation Bar */
+.eq-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.eq-metric {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+.eq-metric.assets { border-inline-start: 4px solid var(--debit-accent); }
+.eq-metric.liabilities { border-inline-start: 4px solid var(--credit-accent); }
+.eq-metric.equity { border-inline-start: 4px solid var(--equity-accent); }
+
+.eq-metric-value {
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  text-align: start;
+}
+
+.eq-visual-scale {
+  display: grid;
+  gap: var(--space-sm);
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+
+.scale-bar-row {
+  display: flex;
+  height: 28px;
+  border-radius: var(--rounded);
+  overflow: hidden;
+  background: var(--surface-container);
+  gap: 2px;
+}
+
+.bar-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--on-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: width var(--dur-short) var(--ease-out);
+}
+.bar-assets { background: var(--debit-accent); }
+.bar-liabilities { background: var(--credit-accent); }
+.bar-equity { background: var(--equity-accent); }
+
+/* Journal Entry Table & Cards */
+.journal-table-wrap {
+  overflow-x: auto;
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.data-table th {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-align: start;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 2px solid var(--outline-variant);
+}
+
+.data-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: middle;
+}
+
+.data-table tr:last-child td { border-bottom: none; }
+
+.tag-debit {
+  display: inline-block;
+  background: var(--debit-surface);
+  color: var(--debit-text);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--rounded-full);
+}
+
+.tag-credit {
+  display: inline-block;
+  background: var(--credit-surface);
+  color: var(--credit-text);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--rounded-full);
+}
+
+/* T-Account Cards */
+.t-accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.t-account {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+}
+
+.t-account-head {
+  background: var(--surface-container-low);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 2px solid var(--on-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 800;
+}
+
+.t-account-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.t-side {
+  padding: var(--space-sm);
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+  min-height: 92px;
+}
+
+.t-side.debit {
+  border-inline-end: 2px solid var(--on-surface);
+  background: var(--debit-surface);
+}
+
+.t-side.credit {
+  background: var(--credit-surface);
+}
+
+.t-side-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px dashed var(--outline);
+}
+
+.t-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  gap: var(--space-xs);
+}
+
+.t-account-foot {
+  padding: var(--space-xs) var(--space-md);
+  border-top: 1px solid var(--outline-variant);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--background);
+}
+
+/* Chart SVG container */
+.svg-chart-wrap {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  min-height: 270px;
+}
+.svg-chart-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Accounting Cycle Stepper */
+.cycle-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+
+.cycle-step-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-inline-start: 4px solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+/* Financial Statements Grid */
+.statements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+.statement-box {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.statement-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: var(--space-xs);
+  border-bottom: 1px dashed var(--outline-variant);
+  gap: var(--space-sm);
+}
+
+.statement-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-weight: 800;
+  margin-top: var(--space-xs);
+}
+
+/* Quiz Section */
+.quiz-option {
+  width: 100%;
+  min-height: 48px;
+  text-align: start;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.quiz-option:hover:not(:disabled) {
+  background: var(--surface-container-low);
+  box-shadow: var(--card-lift);
+}
+.quiz-option.correct {
+  background: var(--debit-surface);
+  border-color: var(--debit-accent);
+  color: var(--debit-text);
+}
+.quiz-option.wrong {
+  background: var(--error-surface);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.feedback-banner {
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+.feedback-banner.ok {
+  background: var(--debit-surface);
+  border-inline-start: 4px solid var(--debit-accent);
+  color: var(--debit-text);
+}
+.feedback-banner.err {
+  background: var(--error-surface);
+  border-inline-start: 4px solid var(--error);
+  color: var(--error);
+}
+
+.inline-msg {
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 1.4em;
+}
+.inline-msg.ok { color: var(--debit-text); }
+.inline-msg.err { color: var(--error); }
+
+/* Footer */
+.page-footer {
+  padding-block: var(--space-xl);
+  color: var(--on-surface-variant);
+  font-size: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* Container queries */
+@container (max-width: 560px) {
+  .workbench { padding: var(--space-md); }
+  .t-account-body { grid-template-columns: 1fr; }
+  .t-side.debit { border-inline-end: none; border-bottom: 2px solid var(--on-surface); }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 640px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .workbench, .workbench-panel, .micro-card { padding: var(--space-md); }
+  .chapter-nav { gap: var(--space-xs); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+<div class="page-grid">
+
+  <!-- HERO HEADER -->
+  <header class="hero-header">
+    <div class="hero-meta-row">
+      <span class="chip" data-status="info">
+        <i data-lucide="book-open" style="width:16px;height:16px;" aria-hidden="true"></i>
+        منهج المحاسبة المالية — الفرقة الأولى
+      </span>
+      <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+        <span class="chip" id="xp-chip">النقاط: <span class="num-val" id="xp-display">0</span> XP</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">إعادة ضبط التقدم</button>
+      </div>
+    </div>
+
+    <div>
+      <h1 class="title">المحاسبة المالية: من المفهوم إلى القوائم المالية</h1>
+      <p class="lede">
+        مرجع تفاعلي متكامل يشرح مبادئ المحاسبة المالية بلغة عربية واضحة مع الحفاظ على المصطلحات الإنجليزية الأساسية (<bdi dir="ltr">Assets, Liabilities, Equity, Debit, Credit</bdi>)، ويربط المفاهيم النظرية بمحاكيات حية للقيود اليومية وحسابات الأستاذ والأوراق التجارية والإهلاك.
+      </p>
+    </div>
+
+    <!-- Color Legend & Progress -->
+    <div class="progress-strip">
+      <div class="progress-top">
+        <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+          <strong>تقدم الإتقان:</strong>
+          <span id="mastery-text" class="num-val">0 / 7 فصول</span>
+          <span class="chip" id="debit-legend">المدين والأصول <bdi dir="ltr">Debit / Assets</bdi></span>
+          <span class="chip" data-status="info" id="credit-legend">الدائن والالتزامات <bdi dir="ltr">Credit / Liabilities</bdi></span>
+          <span class="chip" data-status="warn" id="equity-legend">حقوق الملكية <bdi dir="ltr">Equity</bdi></span>
+        </div>
+        <span id="save-status" style="font-size:var(--label-size);color:var(--on-surface-variant);">جاهز للتعلم</span>
+      </div>
+      <div class="progress-track" aria-label="نسبة إتمام الفصول">
+        <div class="progress-fill" id="mastery-bar"></div>
+      </div>
+      <nav class="chapter-nav" aria-label="فهرس الفصول">
+        <a class="chapter-link" id="nav-ch1" href="#ch1">1. النظام المحاسبي</a>
+        <a class="chapter-link" id="nav-ch2" href="#ch2">2. معادلة الميزانية</a>
+        <a class="chapter-link" id="nav-ch3" href="#ch3">3. اليومية وحساب T</a>
+        <a class="chapter-link" id="nav-ch4" href="#ch4">4. رأس المال والمسحوبات</a>
+        <a class="chapter-link" id="nav-ch5" href="#ch5">5. الأصول والإهلاك</a>
+        <a class="chapter-link" id="nav-ch6" href="#ch6">6. الأوراق التجارية</a>
+        <a class="chapter-link" id="nav-ch7" href="#ch7">7. الدورة والقوائم المالية</a>
+        <a class="chapter-link" id="nav-quiz" href="#quiz-section">8. الاختبار التفاعلي</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="display:grid;gap:var(--space-xl);">
+
+    <!-- CHAPTER 1: CONCEPTUAL FRAMEWORK & AIS -->
+    <section class="chapter-section" id="ch1">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-kicker">الفصل الأول · الإطار المفاهيمي <span class="en-term">Conceptual Framework &amp; AIS</span></span>
+          <h2 class="section-title">المحاسبة لغة الأعمال ونظام متكامل للمعلومات</h2>
+          <p class="lede">
+            تُعرَّف المحاسبة المالية بأنها <strong>لغة الأعمال (<bdi dir="ltr">Language of Business</bdi>)</strong> لأنها تصف كافة أنشطة المنشأة وتقيسها وتوصل تقاريرها للأطراف المستفيدة لاتخاذ القرارات الرشيدة.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="complete-ch1" onclick="toggleChapterComplete('ch1')">تحديد الفصل كمكتمل</button>
+      </div>
+
+      <div class="card-grid">
+        <article class="micro-card status-card">
+          <h3>الجذور التاريخية <span class="en-term">Luca Pacioli</span></h3>
+          <p>وضع لوكا باشيولي الأساس الحقيقي لعلم المحاسبة بتسجيل الممتلكات والالتزامات وتجميع الأطراف المتشابهة في <strong>دفتر الأستاذ (<bdi dir="ltr">Ledger</bdi>)</strong>، ثم ظهر لاحقاً مفهوم <strong>الفترة المحاسبية (<bdi dir="ltr">Accounting Period</bdi>)</strong> لتقسيم عمر المنشأة إلى فترات دورية وإعداد القوائم المالية.</p>
+        </article>
+        <article class="micro-card status-card" data-status="ok">
+          <h3>البيانات مقابل المعلومات <span class="en-term">Data vs. Info</span></h3>
+          <ul>
+            <li><strong>البيانات المالية (<bdi dir="ltr">Financial Data</bdi>):</strong> المادة الخام من واقع المستندات مثل فواتير البيع والشراء وسندات القبض والشيكات قبل تشغيلها.</li>
+            <li><strong>المعلومات المالية (<bdi dir="ltr">Financial Information</bdi>):</strong> الناتج النهائي بعد القياس والتبويب في صورة قوائم مالية توضح الربح أو الخسارة والمركز المالي.</li>
+          </ul>
+        </article>
+        <article class="micro-card status-card" data-status="warn">
+          <h3>المستخدمون الأساسيون <span class="en-term">Primary Users</span></h3>
+          <ul>
+            <li><strong>مستخدمون داخليون:</strong> الإدارة وأصحاب المنشأة لتقييم الأداء والتخطيط.</li>
+            <li><strong>مستخدمون خارجيون:</strong> المستثمرون، الدائنون والبنوك، مصلحة الضرائب، والأجهزة الرقابية كالجهاز المركزي للمحاسبات.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Interactive AIS Pipeline -->
+      <div class="workbench">
+        <div class="workbench-header">
+          <div>
+            <h3 class="sub-title">مستكشف نظام المعلومات المحاسبية (<bdi dir="ltr">Accounting Information System</bdi>)</h3>
+            <p style="margin:0;color:var(--on-surface-variant);font-size:0.92rem;">اضغط على أي مرحلة من مراحل النظام لاستعراض وظائفها وشروطها وفق المنهج.</p>
+          </div>
+          <span class="chip" data-status="info">تفاعلي · 4 مراحل</span>
+        </div>
+
+        <div class="ais-pipeline" role="tablist" aria-label="مراحل النظام المحاسبي">
+          <button type="button" class="ais-node active" id="ais-btn-inputs" onclick="selectAisStage('inputs')">
+            <span class="chip" data-status="info">01 · المدخلات</span>
+            <strong><bdi dir="ltr">Inputs</bdi></strong>
+            <span style="font-size:0.86rem;color:var(--on-surface-variant);">الصفقات والمستندات المؤيدة</span>
+          </button>
+          <button type="button" class="ais-node" id="ais-btn-processing" onclick="selectAisStage('processing')">
+            <span class="chip" data-status="warn">02 · التشغيل</span>
+            <strong><bdi dir="ltr">Processing</bdi></strong>
+            <span style="font-size:0.86rem;color:var(--on-surface-variant);">القياس، التسجيل، التبويب، التلخيص</span>
+          </button>
+          <button type="button" class="ais-node" id="ais-btn-outputs" onclick="selectAisStage('outputs')">
+            <span class="chip">03 · المخرجات</span>
+            <strong><bdi dir="ltr">Outputs</bdi></strong>
+            <span style="font-size:0.86rem;color:var(--on-surface-variant);">القوائم والتقارير المالية</span>
+          </button>
+          <button type="button" class="ais-node" id="ais-btn-feedback" onclick="selectAisStage('feedback')">
+            <span class="chip" data-status="info">04 · التغذية العكسية</span>
+            <strong><bdi dir="ltr">Feedback</bdi></strong>
+            <span style="font-size:0.86rem;color:var(--on-surface-variant);">مراقبة الجودة وتصحيح المسار</span>
+          </button>
+        </div>
+
+        <div class="workbench-panel" id="ais-detail-panel">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Mini classification drill -->
+        <div class="workbench-panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+            <strong>اختبار سريع: ميّز بين المدخلات (البيانات) والتشغيل والمخرجات (المعلومات)</strong>
+            <span id="ais-drill-score" class="chip" data-status="info">السؤال 1 من 3</span>
+          </div>
+          <p id="ais-drill-prompt" style="margin:0;font-weight:700;"></p>
+          <div class="btn-group">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="answerAisDrill('inputs')">مدخلات (بيانات مالية)</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="answerAisDrill('processing')">تشغيل محاسبي</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="answerAisDrill('outputs')">مخرجات (معلومات مالية)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="nextAisDrill()">العنصر التالي</button>
+          </div>
+          <div id="ais-drill-feedback" class="inline-msg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: ACCOUNTING EQUATION SIMULATOR -->
+    <section class="chapter-section" id="ch2">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-kicker">الفصل الثاني · المعادلة المحاسبية <span class="en-term">Accounting Equation</span></span>
+          <h2 class="section-title">معادلة الميزانية: الأصول تساوي دائماً مصادر تمويلها</h2>
+          <p class="lede">
+            تمثل <strong>الأصول (<bdi dir="ltr">Assets</bdi>)</strong> الموارد الاقتصادية المملوكة للمنشأة، بينما تمثل <strong>الالتزامات (<bdi dir="ltr">Liabilities</bdi>)</strong> حقوق الغير، وتمثل <strong>حقوق الملكية (<bdi dir="ltr">Equity</bdi>)</strong> حقوق أصحاب المنشأة. ويجب أن تظل المعادلة متوازنة على الدوام.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="complete-ch2" onclick="toggleChapterComplete('ch2')">تحديد الفصل كمكتمل</button>
+      </div>
+
+      <div class="callout-box">
+        <strong>الصيغة الأساسية للمعادلة:</strong>
+        <span class="num-val" style="margin-inline:var(--space-sm);">الأصول (Assets) = الالتزامات (Liabilities) + حقوق الملكية (Equity)</span>
+        <span style="margin-inline:var(--space-sm);">|</span>
+        <strong>صيغة صافي الأصول:</strong>
+        <span class="num-val">حقوق الملكية = إجمالي الأصول - إجمالي الالتزامات</span>
+      </div>
+
+      <div class="workbench">
+        <div class="workbench-header">
+          <div>
+            <h3 class="sub-title">محاكي معادلة الميزانية الديناميكي (<bdi dir="ltr">Live Equation Simulator</bdi>)</h3>
+            <p style="margin:0;color:var(--on-surface-variant);font-size:0.92rem;">نفّذ عمليات المنهج أو أنشئ عملية مخصصة وشاهد تأثيرها الفوري على جانبي المعادلة.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+            <span class="chip" id="eq-balance-chip">المعادلة متوازنة</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="resetEquationSim()">إعادة ضبط المحاكي</button>
+          </div>
+        </div>
+
+        <!-- Summary Metric Tiles -->
+        <div class="eq-summary-grid">
+          <div class="eq-metric assets">
+            <span style="font-size:var(--label-size);font-weight:700;color:var(--debit-text);">إجمالي الأصول (<bdi dir="ltr">Assets</bdi>)</span>
+            <div class="eq-metric-value" style="color:var(--debit-text);" id="eq-assets-total">0 ج.م</div>
+            <span style="font-size:0.84rem;color:var(--on-surface-variant);" id="eq-assets-breakdown">نقدية: 0 | بضاعة: 0 | آلات: 0</span>
+          </div>
+          <div class="eq-metric liabilities">
+            <span style="font-size:var(--label-size);font-weight:700;color:var(--credit-text);">إجمالي الالتزامات (<bdi dir="ltr">Liabilities</bdi>)</span>
+            <div class="eq-metric-value" style="color:var(--credit-text);" id="eq-liab-total">0 ج.م</div>
+            <span style="font-size:0.84rem;color:var(--on-surface-variant);">دائنون وأوراق دفع (حقوق الغير)</span>
+          </div>
+          <div class="eq-metric equity">
+            <span style="font-size:var(--label-size);font-weight:700;color:var(--equity-text);">حقوق الملكية (<bdi dir="ltr">Equity</bdi>)</span>
+            <div class="eq-metric-value" style="color:var(--equity-text);" id="eq-equity-total">0 ج.م</div>
+            <span style="font-size:0.84rem;color:var(--on-surface-variant);" id="eq-equity-breakdown">رأس المال: 0 | صافي أرباح/مصروفات: 0</span>
+          </div>
+        </div>
+
+        <!-- Visual Proportional Scale -->
+        <div class="eq-visual-scale">
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:700;">
+            <span>الجانب الأيمن: الاستخدامات (الأصول)</span>
+            <span class="num-val" id="eq-left-num">0 ج.م</span>
+          </div>
+          <div class="scale-bar-row" aria-label="شريط الأصول">
+            <div class="bar-segment bar-assets" id="bar-assets" style="width:100%;">الأصول 100%</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:700;margin-top:var(--space-xs);">
+            <span>الجانب الأيسر: المصادر (الالتزامات + حقوق الملكية)</span>
+            <span class="num-val" id="eq-right-num">0 ج.م</span>
+          </div>
+          <div class="scale-bar-row" aria-label="شريط الالتزامات وحقوق الملكية">
+            <div class="bar-segment bar-liabilities" id="bar-liabilities" style="width:0%;">الالتزامات</div>
+            <div class="bar-segment bar-equity" id="bar-equity" style="width:100%;">حقوق الملكية</div>
+          </div>
+        </div>
+
+        <!-- Textbook Presets -->
+        <div class="workbench-panel">
+          <strong>عمليات جاهزة من المنهج (اضغط للتنفيذ المتتالي):</strong>
+          <div class="btn-group">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyEqPreset('capital')">1. إيداع رأس مال نقدي (+40,000 ج.م)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyEqPreset('machine')">2. شراء آلات نقداً (20,000 ج.م)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyEqPreset('inventory_credit')">3. شراء بضاعة على الحساب (23,000 ج.م)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyEqPreset('electricity')">4. دفع فاتورة الكهرباء (6,000 ج.م)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyEqPreset('sale_profit')">5. بيع بضاعة بـ 12,000 نقداً (تكلفتها 8,000)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyEqPreset('drawings')">6. مسحوبات شخصية نقداً (3,000 ج.م)</button>
+          </div>
+
+          <div class="form-row" style="padding-top:var(--space-sm);border-top:1px solid var(--outline-variant);">
+            <div class="field-group">
+              <label for="eq-custom-type">عملية مخصصة: نوع المعاملة</label>
+              <select id="eq-custom-type" class="field-control">
+                <option value="invest_cash">زيادة رأس المال نقداً</option>
+                <option value="buy_asset_cash">شراء آلات نقداً</option>
+                <option value="buy_goods_credit">شراء بضاعة على الحساب (دائنين)</option>
+                <option value="pay_creditor">سداد جزء من الدائنين نقداً</option>
+                <option value="pay_expense">سداد مصروف تشغيل نقداً</option>
+                <option value="earn_revenue">تحصيل إيراد خدمات نقداً</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="eq-custom-amount">المبلغ (جنيه مصري)</label>
+              <input type="number" id="eq-custom-amount" class="field-control" value="5000" min="100" step="100">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="applyCustomEqOp()">تطبيق العملية</button>
+          </div>
+          <div id="eq-msg" class="inline-msg"></div>
+        </div>
+
+        <!-- Transaction History -->
+        <div class="journal-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>العملية المالية</th>
+                <th>الأثر على الأصول</th>
+                <th>الأثر على الالتزامات</th>
+                <th>الأثر على حقوق الملكية</th>
+              </tr>
+            </thead>
+            <tbody id="eq-history-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: JOURNAL ENTRY & T-ACCOUNT BUILDER -->
+    <section class="chapter-section" id="ch3">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-kicker">الفصل الثالث · القيود والأستاذ <span class="en-term">Journal Entry &amp; T-Account</span></span>
+          <h2 class="section-title">التسجيل في دفتر اليومية والترحيل لحساب الأستاذ</h2>
+          <p class="lede">
+            تُحلل كل عملية مالية إلى طرفين: <strong>مدين (<bdi dir="ltr">Debit</bdi>)</strong> و<strong>دائن (<bdi dir="ltr">Credit</bdi>)</strong> في دفتر اليومية، ثم تُرحّل كل العمليات المتشابهة إلى صفحتها في <strong>دفتر الأستاذ (<bdi dir="ltr">Ledger / T-Account</bdi>)</strong> لاستخراج رصيدها.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="complete-ch3" onclick="toggleChapterComplete('ch3')">تحديد الفصل كمكتمل</button>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="debit-box">
+          <div class="debit-title">الحسابات ذات الطبيعة المدينة (<bdi dir="ltr">Debit Nature</bdi>)</div>
+          <p style="margin:var(--space-xs) 0 0 0;font-size:0.94rem;">
+            <strong>الأصول + المصروفات + المسحوبات + المشتريات:</strong> تزيد عند تسجيلها في الجانب <strong>المدين (من حـ/)</strong> وتنقص في الجانب <strong>الدائن (إلى حـ/)</strong>.
+          </p>
+        </div>
+        <div class="credit-box">
+          <div class="credit-title">الحسابات ذات الطبيعة الدائنة (<bdi dir="ltr">Credit Nature</bdi>)</div>
+          <p style="margin:var(--space-xs) 0 0 0;font-size:0.94rem;">
+            <strong>الالتزامات + حقوق الملكية + الإيرادات + المبيعات:</strong> تزيد عند تسجيلها في الجانب <strong>الدائن (إلى حـ/)</strong> وتنقص في الجانب <strong>المدين (من حـ/)</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Discounts & Error Correction micro-learning -->
+      <div class="card-grid">
+        <article class="micro-card">
+          <h3>خصومات المشتريات والمبيعات <span class="en-term">Discounts</span></h3>
+          <ul>
+            <li><strong>الخصم التجاري:</strong> لا يُثبت بالدفاتر، وتُسجل العملية بالقيمة الصافية (مثال: شراء بـ 7,000 بخصم تجاري 20% = صافي 5,600 ج.م).</li>
+            <li><strong>الخصم النقدي:</strong> يُسجل فقط عند السداد خلال مهلة الخصم في <bdi dir="ltr">حـ/ خصم مكتسب</bdi> (دائن للمشتري) أو <bdi dir="ltr">حـ/ خصم مسموح به</bdi> (مدين للبائع).</li>
+            <li><strong>خصم الكمية:</strong> يُسجل عند تحقق الكمية المتفق عليها (<bdi dir="ltr">خصم كمية دائن</bdi>).</li>
+          </ul>
+        </article>
+        <article class="micro-card">
+          <h3>تصحيح الأخطاء المحاسبية <span class="en-term">Error Correction</span></h3>
+          <ul>
+            <li><strong>الطريقة المطولة:</strong> إلغاء القيد الخطأ بقيد عكسي تماماً، ثم إثبات القيد الصحيح.</li>
+            <li><strong>الطريقة المختصرة:</strong> إجراء قيد واحد بالفرق لتصحيح الأثر مباشرة (مثلاً قيد بيع بـ 2,000 بدلاً من 10,000 يُستكمل بـ 8,000).</li>
+            <li><strong>حـ/ معلق (<bdi dir="ltr">Suspense Account</bdi>):</strong> يُفتح مؤقتاً عند عدم توازن ميزان المراجعة ويُقفل في رأس المال إذا اكتُشف الخطأ في السنة التالية.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Interactive Journal & T-Account Builder -->
+      <div class="workbench">
+        <div class="workbench-header">
+          <div>
+            <h3 class="sub-title">منشئ القيود اليومية والترحيل الفوري لحسابات الأستاذ (<bdi dir="ltr">T-Accounts</bdi>)</h3>
+            <p style="margin:0;color:var(--on-surface-variant);font-size:0.92rem;">اختر مثالاً من الكتاب أو أنشئ قيدك المزدوج، وتحقق من توازن المدين والدائن قبل الترحيل.</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="resetJournalBuilder()">تفريغ الدفتر</button>
+        </div>
+
+        <div class="workbench-panel">
+          <strong>أمثلة جاهزة من الكتاب (اضغط لتحميل القيد في المنشئ):</strong>
+          <div class="btn-group">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadJournalPreset('cash_sale')">بيع بضاعة نقداً (25,000 ج.م)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadJournalPreset('trade_discount')">شراء بضاعة بخصم تجاري 20% (الصافي 5,600)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadJournalPreset('wages')">دفع أجور يناير نقداً (5,000 ج.م)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadJournalPreset('compound_note')">بيع نصفه نقداً ونصفه بكمبيالة (17,200 ج.م)</button>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="j-debit-acc">الحساب المدين (من حـ/)</label>
+              <select id="j-debit-acc" class="field-control">
+                <option value="النقدية">حـ/ النقدية (أصل متداول)</option>
+                <option value="البنك">حـ/ البنك (أصل متداول)</option>
+                <option value="المشتريات">حـ/ المشتريات (تكلفة بضاعة)</option>
+                <option value="الآلات">حـ/ الآلات (أصل ثابت)</option>
+                <option value="الأجور والمرتبات">حـ/ الأجور والمرتبات (مصروف)</option>
+                <option value="المدينون - سنترال كمل كلامك">حـ/ المدينون - سنترال كمل كلامك</option>
+                <option value="أوراق القبض (أ.ق)">حـ/ أوراق القبض (أ.ق)</option>
+                <option value="الدائنون">حـ/ الدائنون (سداد التزام)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="j-debit-amt">المبلغ المدين (ج.م)</label>
+              <input type="number" id="j-debit-amt" class="field-control" value="10000" min="1">
+            </div>
+            <div class="field-group">
+              <label for="j-credit-acc">الحساب الدائن (إلى حـ/)</label>
+              <select id="j-credit-acc" class="field-control">
+                <option value="المبيعات">حـ/ المبيعات (إيراد رئيسي)</option>
+                <option value="النقدية">حـ/ النقدية (أصل متداول)</option>
+                <option value="رأس المال">حـ/ رأس المال (حقوق ملكية)</option>
+                <option value="الدائنون">حـ/ الدائنون (التزام)</option>
+                <option value="أوراق الدفع (أ.د)">حـ/ أوراق الدفع (أ.د)</option>
+                <option value="خصم مكتسب">حـ/ خصم مكتسب (مكسب)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="j-credit-amt">المبلغ الدائن (ج.م)</label>
+              <input type="number" id="j-credit-amt" class="field-control" value="10000" min="1">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group" style="grid-column:span 2;">
+              <label for="j-desc">شرح القيد (البيان)</label>
+              <input type="text" id="j-desc" class="field-control" value="إثبات عملية بيع بضاعة نقداً">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="postJournalEntry()">تحقق من التوازن وترحيل القيد</button>
+          </div>
+          <div id="j-validation-msg" class="inline-msg"></div>
+        </div>
+
+        <!-- Journal Book Display -->
+        <div class="journal-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>مدين (<bdi dir="ltr">Debit</bdi>)</th>
+                <th>دائن (<bdi dir="ltr">Credit</bdi>)</th>
+                <th>البيان (من حـ/ ... إلى حـ/ ...)</th>
+              </tr>
+            </thead>
+            <tbody id="journal-book-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Live T-Accounts -->
+        <div>
+          <h4 class="sub-title" style="margin-bottom:var(--space-sm);">دفتر الأستاذ العام — حسابات حرف <bdi dir="ltr">T-Accounts</bdi> المرحّلة آلياً</h4>
+          <div class="t-accounts-grid" id="t-accounts-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: CAPITAL & DRAWINGS -->
+    <section class="chapter-section" id="ch4">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-kicker">الفصل الرابع · رأس المال <span class="en-term">Capital &amp; Personal Drawings</span></span>
+          <h2 class="section-title">المعالجة المحاسبية لرأس المال وتعديلاته والمسحوبات</h2>
+          <p class="lede">
+            يمثل <strong>رأس المال (<bdi dir="ltr">Capital</bdi>)</strong> الاستثمار الأولي لصاحب المنشأة، ويظل ثابتاً في الدفاتر إلا في حالات الزيادة أو التخفيض المقررة، بينما تُعالج <strong>المسحوبات الشخصية (<bdi dir="ltr">Drawings</bdi>)</strong> في حساب مستقل يُطرح من حقوق الملكية في نهاية السنة.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="complete-ch4" onclick="toggleChapterComplete('ch4')">تحديد الفصل كمكتمل</button>
+      </div>
+
+      <div class="card-grid">
+        <article class="micro-card status-card">
+          <h3>تكوين رأس المال <span class="en-term">Formation</span></h3>
+          <p>يمكن تقديم رأس المال نقداً، أو بشيك، أو في صورة أصول عينية، أو بتقديم أصول والتزامات منشأة قائمة بحيث يساوي رأس المال <strong>صافي الأصول (<bdi dir="ltr">Net Assets = Assets - Liabilities</bdi>)</strong>.</p>
+        </article>
+        <article class="micro-card status-card" data-status="warn">
+          <h3>زيادة وتخفيض رأس المال <span class="en-term">Adjustments</span></h3>
+          <ul>
+            <li><strong>الزيادة:</strong> بإيداع نقدي أو أصول جديدة (<bdi dir="ltr">إلى حـ/ رأس المال</bdi>).</li>
+            <li><strong>التخفيض:</strong> بسبب انكماش حجم السوق وانخفاض الطلب، أو زيادة الأموال المتاحة عن حاجة المشروع (<bdi dir="ltr">من حـ/ رأس المال</bdi>).</li>
+          </ul>
+        </article>
+        <article class="micro-card status-card" data-status="ok">
+          <h3>المسحوبات الشخصية <span class="en-term">Drawings</span></h3>
+          <p>تشمل كل ما يسحبه المالك لاستخدامه الشخصي (نقدية أو بضاعة بالتكلفة). تُقفل في نهاية الفترة بتخفيض حقوق الملكية: <span class="num-val">حقوق الملكية = رأس المال - المسحوبات ± صافي الربح أو الخسارة</span>.</p>
+        </article>
+      </div>
+
+      <!-- Worked Numerical Example + Interactive Builder -->
+      <div class="workbench">
+        <div class="workbench-header">
+          <div>
+            <h3 class="sub-title">مثال رقمي محلول + محاكي قيود رأس المال والمسحوبات</h3>
+            <p style="margin:0;color:var(--on-surface-variant);font-size:0.92rem;">مثال المنهج: أثاث 40,000 + بضاعة 30,000 + مدينون 20,000 + نقدية 23,000، مقابل أوراق دفع 26,000.</p>
+          </div>
+          <span class="chip" data-status="ok">صافي الأصول = 87,000 ج.م</span>
+        </div>
+
+        <div class="workbench-panel">
+          <div class="form-row">
+            <div class="field-group">
+              <label for="cap-op">اختر العملية المحاسبية</label>
+              <select id="cap-op" class="field-control" onchange="updateCapitalWorkbench()">
+                <option value="formation">1. تكوين رأس مال بأصول والتزامات (مثال الكتاب)</option>
+                <option value="increase">2. زيادة رأس المال نقداً بالبنك</option>
+                <option value="decrease">3. تخفيض رأس المال لزيادة السيولة عن الحاجة</option>
+                <option value="draw_cash">4. مسحوبات شخصية نقدية</option>
+                <option value="draw_goods">5. مسحوبات بضاعة بسعر التكلفة</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="cap-amount">قيمة العملية / الزيادة / السحب (ج.م)</label>
+              <input type="number" id="cap-amount" class="field-control" value="87000" min="500" step="500" oninput="updateCapitalWorkbench()">
+            </div>
+            <div class="field-group">
+              <label for="cap-profit">صافي ربح الفترة المقدر (ج.م)</label>
+              <input type="number" id="cap-profit" class="field-control" value="14000" step="500" oninput="updateCapitalWorkbench()">
+            </div>
+          </div>
+        </div>
+
+        <div class="card-grid-2" id="cap-output-area">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: ASSETS & DEPRECIATION -->
+    <section class="chapter-section" id="ch5">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-kicker">الفصل الخامس · الأصول والإهلاك <span class="en-term">Assets &amp; Depreciation</span></span>
+          <h2 class="section-title">الأصول الثابتة والمتداولة، الصيانة، الإهلاك، والتصرف</h2>
+          <p class="lede">
+            تُقتنى <strong>الأصول الثابتة (<bdi dir="ltr">Fixed Assets</bdi>)</strong> لمساعدة المنشأة على مزاولة نشاطها وليس للاتجار فيها، وتمثل مخزوناً من الخدمات المستقبلية ذات تكلفة كبيرة نسبياً، مما يستلزم توزيع تكلفتها على عمرها الإنتاجي عبر <strong>الإهلاك (<bdi dir="ltr">Depreciation</bdi>)</strong>.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="complete-ch5" onclick="toggleChapterComplete('ch5')">تحديد الفصل كمكتمل</button>
+      </div>
+
+      <div class="card-grid">
+        <article class="micro-card">
+          <h3>اقتناء الأصل وصيانته <span class="en-term">Capital vs. Revenue</span></h3>
+          <ul>
+            <li><strong>التكلفة التاريخية:</strong> ثمن الشراء + مصاريف النقل والتركيب والجمارك.</li>
+            <li><strong>صيانة إيرادية:</strong> دورية تُقيد كمصروف.</li>
+            <li><strong>صيانة رأسمالية:</strong> عمرة طويلة الأجل (مثل عمرة سيارة تزيد عمرها الإنتاجي) فتُضاف إلى <strong>حـ/ الأصل الثابت</strong> نفسه.</li>
+          </ul>
+        </article>
+        <article class="micro-card">
+          <h3>الأصول المتداولة والمخزون <span class="en-term">Periodic vs. Perpetual</span></h3>
+          <ul>
+            <li><strong>الجرد الدوري:</strong> يستخدم <bdi dir="ltr">حـ/ المشتريات</bdi> ومردوداتها وتُحدد تكلفة البضاعة المباعة آخر الفترة.</li>
+            <li><strong>الجرد المستمر:</strong> إمساك بطاقة صنف لكل نوع مخزون لتحديث الرصيد بالكمية والسعر بعد كل عملية بيع أو شراء.</li>
+          </ul>
+        </article>
+        <article class="micro-card">
+          <h3>التصرف والمبادلة <span class="en-term">Asset Disposal</span></h3>
+          <p>مثال المنهج: إذا بلغت القيمة العادلة لآلات قديمة <span class="num-val">58,000</span> ج.م، وكانت قيمتها الدفترية <span class="num-val">50,000</span> ج.م، يتحقق <strong>مكسب التخلص من الآلات</strong> بمقدار <span class="num-val">8,000</span> ج.م.</p>
+        </article>
+      </div>
+
+      <!-- Interactive Depreciation & Disposal Simulator -->
+      <div class="workbench">
+        <div class="workbench-header">
+          <div>
+            <h3 class="sub-title">حاسبة الإهلاك التفاعلية ومحاكي التصرف في الأصل (<bdi dir="ltr">Depreciation Simulator</bdi>)</h3>
+            <p style="margin:0;color:var(--on-surface-variant);font-size:0.92rem;">قارن بين طريقة القسط الثابت والقسط المتناقص المضاعف مع رسم بياني وجدول سنوات وقيد الإهلاك السنوي.</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-sm btn-active" id="dep-btn-sl" onclick="setDepMethod('straight')">القسط الثابت (<bdi dir="ltr">Straight-Line</bdi>)</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="dep-btn-ddb" onclick="setDepMethod('declining')">القسط المتناقص (<bdi dir="ltr">Double-Declining</bdi>)</button>
+          </div>
+        </div>
+
+        <div class="workbench-panel">
+          <div class="form-row">
+            <div class="field-group">
+              <label for="dep-cost">تكلفة الأصل الثابت (ج.م)</label>
+              <input type="number" id="dep-cost" class="field-control" value="100000" min="5000" step="1000" oninput="updateDepreciation()">
+            </div>
+            <div class="field-group">
+              <label for="dep-salvage">القيمة التخريدية / الخردة (ج.م)</label>
+              <input type="number" id="dep-salvage" class="field-control" value="10000" min="0" step="1000" oninput="updateDepreciation()">
+            </div>
+            <div class="field-group">
+              <label for="dep-life">العمر الإنتاجي (سنوات: 2–10)</label>
+              <input type="number" id="dep-life" class="field-control" value="5" min="2" max="10" step="1" oninput="updateDepreciation()">
+            </div>
+            <div class="field-group">
+              <label for="dep-sell-price">سعر البيع / القيمة العادلة عند التصرف (ج.م)</label>
+              <input type="number" id="dep-sell-price" class="field-control" value="58000" min="0" step="1000" oninput="updateDepreciation()">
+            </div>
+          </div>
+          <div id="dep-msg" class="inline-msg"></div>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="svg-chart-wrap" id="dep-chart-box">
+            <!-- SVG Chart populated by JS -->
+          </div>
+          <div style="display:grid;gap:var(--space-md);align-content:start;">
+            <div class="workbench-panel" id="dep-entry-box"></div>
+            <div class="workbench-panel" id="dep-disposal-box"></div>
+          </div>
+        </div>
+
+        <div class="journal-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>السنة</th>
+                <th>القيمة الدفترية أول المدة</th>
+                <th>مصروف الإهلاك السنوي</th>
+                <th>مجمع الإهلاك</th>
+                <th>القيمة الدفترية آخر المدة</th>
+              </tr>
+            </thead>
+            <tbody id="dep-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: COMMERCIAL PAPERS & NOTES -->
+    <section class="chapter-section" id="ch6">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-kicker">الفصل السادس · الأوراق التجارية <span class="en-term">Commercial Papers &amp; Notes</span></span>
+          <h2 class="section-title">الكمبيالات والسندات الإذنية: التحصيل، الخصم، التظهير، والرفض</h2>
+          <p class="lede">
+            رغم الاختلافات النظرية بين <strong>الكمبيالة (<bdi dir="ltr">Bill of Exchange</bdi>)</strong> و<strong>السند الإذني (<bdi dir="ltr">Promissory Note</bdi>)</strong>، فإن المعالجة المحاسبية موحدة: تُسجل <strong>أوراق قبض (<bdi dir="ltr">أ.ق</bdi>)</strong> كأصل متداول في دفاتر المستفيد، و<strong>أوراق دفع (<bdi dir="ltr">أ.د</bdi>)</strong> كالتزام في دفاتر المدين.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="complete-ch6" onclick="toggleChapterComplete('ch6')">تحديد الفصل كمكتمل</button>
+      </div>
+
+      <div class="card-grid">
+        <article class="micro-card status-card">
+          <h3>1. الاحتفاظ حتى الاستحقاق</h3>
+          <p>ينتظر المستفيد موعد الاستحقاق لتحصيل الورقة نقداً أو بشيك، أو رفضها من المدين.</p>
+        </article>
+        <article class="micro-card status-card">
+          <h3>2. الإرسال للتحصيل بالبنك</h3>
+          <p>تُودع الورقة في <bdi dir="ltr">حـ/ أ.ق برسم التحصيل</bdi> ليقوم البنك بتحصيلها مقابل عمولة تحصيل.</p>
+        </article>
+        <article class="micro-card status-card" data-status="warn">
+          <h3>3. خصم الورقة بالبنك <span class="en-term">Discounting</span></h3>
+          <p>الحصول على السيولة فوراً قبل موعد الاستحقاق، مع خصم البنك لمصاريف خصم (<bdi dir="ltr">أجيو</bdi>) عن الفترة المتبقية.</p>
+        </article>
+        <article class="micro-card status-card" data-status="ok">
+          <h3>4. تظهير الورقة لدائن <span class="en-term">Endorsement</span></h3>
+          <p>نقل ملكية الورقة لأحد الدائنين سداداً لدين مستحق عليه: <bdi dir="ltr">من حـ/ الدائنين إلى حـ/ أ.ق</bdi>.</p>
+        </article>
+      </div>
+
+      <div class="workbench">
+        <div class="workbench-header">
+          <div>
+            <h3 class="sub-title">محاكي الأوراق التجارية (مثال منشأة الاتحاد والطرق الأربع)</h3>
+            <p style="margin:0;color:var(--on-surface-variant);font-size:0.92rem;">اختر مسار التصرف في الورقة ونتيجتها (التحصيل أو الرفض مع مصاريف البروتستو وفوائد التأخير) وقارن دفاتر الطرفين.</p>
+          </div>
+          <span class="chip" data-status="info">دفاتر البائع (أ.ق) مقابل المشتري (أ.د)</span>
+        </div>
+
+        <div class="workbench-panel">
+          <div class="form-row">
+            <div class="field-group">
+              <label for="cp-type">نوع الورقة التجارية</label>
+              <select id="cp-type" class="field-control" onchange="updateCommercialPaper()">
+                <option value="كمبيالة">كمبيالة (Bill of Exchange)</option>
+                <option value="سند إذني">سند إذني (Promissory Note)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="cp-method">طريقة التصرف في الورقة</label>
+              <select id="cp-method" class="field-control" onchange="updateCommercialPaper()">
+                <option value="hold">1. الاحتفاظ بالورقة حتى الاستحقاق</option>
+                <option value="collection">2. إرسال الورقة للتحصيل بواسطة البنك</option>
+                <option value="discount">3. خصم (قطع) الورقة لدى البنك</option>
+                <option value="endorse">4. تظهير الورقة لأحد الدائنين</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="cp-outcome">احتمال الاستحقاق</label>
+              <select id="cp-outcome" class="field-control" onchange="updateCommercialPaper()">
+                <option value="paid">تحصيل الورقة في ميعادها</option>
+                <option value="dishonor">رفض الورقة + بروتستو + كمبيالة جديدة بفوائد تأخير</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="cp-amount">القيمة الاسمية للورقة (ج.م)</label>
+              <input type="number" id="cp-amount" class="field-control" value="92000" min="1000" step="1000" oninput="updateCommercialPaper()">
+            </div>
+            <div class="field-group">
+              <label for="cp-months">المدة بالشهور</label>
+              <input type="number" id="cp-months" class="field-control" value="3" min="1" max="12" step="1" oninput="updateCommercialPaper()">
+            </div>
+            <div class="field-group">
+              <label for="cp-rate">معدل الخصم السنوي / عمولة التحصيل (%)</label>
+              <input type="number" id="cp-rate" class="field-control" value="12" min="1" max="30" step="1" oninput="updateCommercialPaper()">
+            </div>
+            <div class="field-group">
+              <label for="cp-protest">مصاريف البروتستو / فوائد التأخير (ج.م)</label>
+              <input type="number" id="cp-protest" class="field-control" value="200" min="50" step="50" oninput="updateCommercialPaper()">
+            </div>
+          </div>
+        </div>
+
+        <div class="card-grid-2" id="cp-ledgers-output">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7: ACCOUNTING CYCLE & FINANCIAL STATEMENTS -->
+    <section class="chapter-section" id="ch7">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-kicker">الفصل السابع · القوائم المالية <span class="en-term">Accounting Cycle &amp; Statements</span></span>
+          <h2 class="section-title">الدورة المحاسبية الكاملة وإعداد القوائم المالية</h2>
+          <p class="lede">
+            تكتمل الدورة المحاسبية بتلخيص أرصدة ميزان المراجعة في <strong>قائمة الدخل (<bdi dir="ltr">Income Statement</bdi>)</strong> لقياس صافي الربح أو الخسارة، ثم ترحيل النتيجة إلى <strong>قائمة المركز المالي / الميزانية (<bdi dir="ltr">Balance Sheet</bdi>)</strong> في نهاية السنة المالية.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="complete-ch7" onclick="toggleChapterComplete('ch7')">تحديد الفصل كمكتمل</button>
+      </div>
+
+      <div class="cycle-steps">
+        <div class="cycle-step-card">
+          <span class="chip" data-status="info">1</span>
+          <strong>جمع المستندات</strong>
+          <span style="font-size:0.86rem;color:var(--on-surface-variant);">فواتير، شيكات، سندات قبض وصرف.</span>
+        </div>
+        <div class="cycle-step-card">
+          <span class="chip" data-status="info">2</span>
+          <strong>دفتر اليومية</strong>
+          <span style="font-size:0.86rem;color:var(--on-surface-variant);">تحليل القيد إلى مدين ودائن.</span>
+        </div>
+        <div class="cycle-step-card">
+          <span class="chip" data-status="info">3</span>
+          <strong>دفتر الأستاذ</strong>
+          <span style="font-size:0.86rem;color:var(--on-surface-variant);">ترحيل وترصيد كل حساب (<bdi dir="ltr">T</bdi>).</span>
+        </div>
+        <div class="cycle-step-card">
+          <span class="chip" data-status="warn">4</span>
+          <strong>ميزان المراجعة</strong>
+          <span style="font-size:0.86rem;color:var(--on-surface-variant);">التحقق من تساوي الأرصدة المدينة والدائنة.</span>
+        </div>
+        <div class="cycle-step-card">
+          <span class="chip" data-status="warn">5</span>
+          <strong>التسويات الجردية</strong>
+          <span style="font-size:0.86rem;color:var(--on-surface-variant);">الإهلاك وتصحيح الأخطاء والمستحقات.</span>
+        </div>
+        <div class="cycle-step-card">
+          <span class="chip">6</span>
+          <strong>القوائم المالية</strong>
+          <span style="font-size:0.86rem;color:var(--on-surface-variant);">قائمة الدخل وقائمة المركز المالي.</span>
+        </div>
+      </div>
+
+      <!-- Interactive Financial Statements Builder -->
+      <div class="workbench">
+        <div class="workbench-header">
+          <div>
+            <h3 class="sub-title">منشئ قائمة الدخل وقائمة المركز المالي المترابطين</h3>
+            <p style="margin:0;color:var(--on-surface-variant);font-size:0.92rem;">عدّل أرقام المبيعات والتكاليف والأصول، وشاهد كيف ينساب صافي الربح تلقائياً إلى حقوق الملكية في الميزانية.</p>
+          </div>
+          <span class="chip" id="fs-balance-badge">الميزانية متوازنة</span>
+        </div>
+
+        <div class="workbench-panel">
+          <div class="form-row">
+            <div class="field-group">
+              <label for="fs-sales">صافي المبيعات (ج.م)</label>
+              <input type="number" id="fs-sales" class="field-control" value="120000" min="0" step="2000" oninput="updateFinancialStatements()">
+            </div>
+            <div class="field-group">
+              <label for="fs-cogs">تكلفة البضاعة المباعة (ج.م)</label>
+              <input type="number" id="fs-cogs" class="field-control" value="75000" min="0" step="2000" oninput="updateFinancialStatements()">
+            </div>
+            <div class="field-group">
+              <label for="fs-opex">المصروفات التشغيلية والإهلاك (ج.م)</label>
+              <input type="number" id="fs-opex" class="field-control" value="25000" min="0" step="1000" oninput="updateFinancialStatements()">
+            </div>
+            <div class="field-group">
+              <label for="fs-drawings">المسحوبات الشخصية (ج.م)</label>
+              <input type="number" id="fs-drawings" class="field-control" value="5000" min="0" step="1000" oninput="updateFinancialStatements()">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="fs-fixed">صافي الأصول الثابتة (ج.م)</label>
+              <input type="number" id="fs-fixed" class="field-control" value="80000" min="0" step="5000" oninput="updateFinancialStatements()">
+            </div>
+            <div class="field-group">
+              <label for="fs-inventory">مخزون البضاعة والمدينون (ج.م)</label>
+              <input type="number" id="fs-inventory" class="field-control" value="35000" min="0" step="2000" oninput="updateFinancialStatements()">
+            </div>
+            <div class="field-group">
+              <label for="fs-liabilities">الالتزامات: دائنون وأوراق دفع (ج.م)</label>
+              <input type="number" id="fs-liabilities" class="field-control" value="30000" min="0" step="2000" oninput="updateFinancialStatements()">
+            </div>
+            <div class="field-group">
+              <label for="fs-capital">رأس المال الأولي (ج.م)</label>
+              <input type="number" id="fs-capital" class="field-control" value="95000" min="0" step="5000" oninput="updateFinancialStatements()">
+            </div>
+          </div>
+          <p style="margin:0;font-size:0.86rem;color:var(--on-surface-variant);">
+            ملاحظة: يتم موازنة النقدية بالصندوق والبنك تلقائياً لتعكس التدفق الفعلي المتبقي بعد الالتزامات وحقوق الملكية وصافي الربح.
+          </p>
+        </div>
+
+        <div class="statements-grid" id="fs-output-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 8: GAMIFIED QUIZ -->
+    <section class="chapter-section" id="quiz-section" style="border-bottom:none;">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-kicker">التقييم التفاعلي · بنك الأسئلة <span class="en-term">Gamified Mastery Quiz</span></span>
+          <h2 class="section-title">اختبر إتقانك للمحاسبة المالية</h2>
+          <p class="lede">
+            14 سؤالاً تغطي جميع فصول المنهج مع تصحيح فوري وشرح محاسبي مفصل لكل إجابة، وكسب نقاط خبرة (<bdi dir="ltr">XP</bdi>) محفوظة تلقائياً.
+          </p>
+        </div>
+        <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+          <span class="chip" id="quiz-streak-chip">سلسلة الإجابات الصحيحة: <span class="num-val" id="streak-val">0</span></span>
+          <span class="chip" data-status="info" id="quiz-score-chip">النتيجة: <span class="num-val" id="quiz-score-val">0 / 14</span></span>
+        </div>
+      </div>
+
+      <div class="workbench">
+        <div class="workbench-header">
+          <div class="field-group" style="min-width:240px;">
+            <label for="quiz-topic-filter">تصفية الأسئلة حسب الفصل</label>
+            <select id="quiz-topic-filter" class="field-control" onchange="filterQuizTopic()">
+              <option value="all">جميع الفصول (14 سؤالاً)</option>
+              <option value="ch1">الفصل 1: النظام المحاسبي</option>
+              <option value="ch2">الفصل 2: معادلة الميزانية</option>
+              <option value="ch3">الفصل 3: القيود والأستاذ والأخطاء</option>
+              <option value="ch4">الفصل 4: رأس المال والمسحوبات</option>
+              <option value="ch5">الفصل 5: الأصول والإهلاك</option>
+              <option value="ch6">الفصل 6: الأوراق التجارية</option>
+              <option value="ch7">الفصل 7: القوائم المالية</option>
+            </select>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="prevQuizQ()">السابق</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="nextQuizQ()">السؤال التالي</button>
+          </div>
+        </div>
+
+        <div class="workbench-panel" id="quiz-card">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <span>المصدر المنهجي: كتاب المحاسبة المالية — الفرقة الأولى (الإطار المفاهيمي، المعادلة المحاسبية، رأس المال، الأصول، البضاعة، الأوراق التجارية، القوائم المالية).</span>
+    <span>نظام الحفظ التلقائي للتقدم مفعّل.</span>
+  </footer>
+
+</div>
+</div>
+
+<api-shim></api-shim>
+<script>
+/* =========================================================
+   STATE MANAGEMENT & SHIM INTEGRATION
+   ========================================================= */
+let appState = {
+  xp: 0,
+  streak: 0,
+  completedChapters: [],
+  quizAnswers: {},
+  eqHistory: [],
+  eqBalances: { cash: 0, goods: 0, machines: 0, liabilities: 0, capital: 0, netProfit: 0 },
+  journalEntries: []
+};
+
+const AIS_STAGES = {
+  inputs: {
+    title: `المدخلات المالية (<bdi dir="ltr">Inputs — Financial Data</bdi>)`,
+    badge: `المرحلة الأولى`,
+    summary: `تتمثل في كافة الصفقات والعمليات المالية التي قامت بها المنشأة خلال فترة زمنية (بيع، شراء، تحصيل فواتير، دفع فواتير، مصاريف).`,
+    details: [
+      `يُطلق عليها مفهوم «البيانات المالية» (<bdi dir="ltr">Financial Data</bdi>) باعتبارها المادة الخام للنظام.`,
+      `يتم الحصول عليها من واقع المستندات المؤيدة (<bdi dir="ltr">Documents</bdi>) مثل: فواتير البيع والشراء، سندات القبض، والشيكات.`,
+      `الشرط الجوهري: يجب أن تحقق العملية شروط الاعتراف المحاسبي وإمكانية القياس النقدي الموثوق (فمثلاً فاتورة كهرباء بدون تحديد قيمتها لا تدخل النظام بعد).`
+    ]
+  },
+  processing: {
+    title: `التشغيل المحاسبي (<bdi dir="ltr">Processing</bdi>)`,
+    badge: `المرحلة الثانية`,
+    summary: `يشمل الوظائف الأساسية الأربعة للمحاسبة في ضوء الفروض والمبادئ المحاسبية المتعارف عليها.`,
+    details: [
+      `1. القياس (<bdi dir="ltr">Measurement</bdi>): تحديد القيمة النقدية للعملية والتحقق من شروط الاعتراف.`,
+      `2. التسجيل (<bdi dir="ltr">Recording</bdi>): إثبات العملية في دفتر اليومية (<bdi dir="ltr">Journal</bdi>) بتحليلها لطرفين مدين ودائن.`,
+      `3. التبويب (<bdi dir="ltr">Classifying</bdi>): ترحيل العمليات المتشابهة لحساباتها في دفتر الأستاذ (<bdi dir="ltr">Ledger</bdi>).`,
+      `4. التلخيص (<bdi dir="ltr">Summarizing</bdi>): إعداد ميزان المراجعة والتسويات تمهيداً لإخراج القوائم.`
+    ]
+  },
+  outputs: {
+    title: `المخرجات المالية (<bdi dir="ltr">Outputs — Financial Information</bdi>)`,
+    badge: `المرحلة الثالثة`,
+    summary: `تمثل الناتج النهائي للنظام المحاسبي في صورة مجموعة مترابطة من القوائم والتقارير المالية.`,
+    details: [
+      `تُسمى «المعلومات المالية» (<bdi dir="ltr">Financial Information</bdi>) لأنها بيانات جرى تشغيلها وتنظيمها لتصلح لاتخاذ القرار.`,
+      `أهم المخرجات: قائمة الدخل (لبيان نتيجة النشاط من ربح أو خسارة) وقائمة المركز المالي / الميزانية (لبيان الأصول والالتزامات وحقوق الملكية).`,
+      `ترتبط جودة المخرجات ارتباطاً وثيقاً بجودة المدخلات وكفاءة التشغيل المحاسبي.`
+    ]
+  },
+  feedback: {
+    title: `التغذية العكسية (<bdi dir="ltr">Feedback</bdi>)`,
+    badge: `المرحلة الرابعة`,
+    summary: `حلقة الوصل الرقابية التي تعيد تقييم المخرجات لضمان دقة المدخلات وكفاءة التشغيل في الدورات التالية.`,
+    details: [
+      `تساعد الإدارة والمراجعين على اكتشاف أخطاء القياس أو التسجيل وتصحيحها في الوقت المناسب.`,
+      `تقيس مدى استيفاء القوائم المالية لاحتياجات المستخدمين الداخليين والخارجيين.`,
+      `توجّه القرارات المالية المستقبلية مثل تعديل رأس المال أو جدولة التزامات أوراق الدفع.`
+    ]
+  }
+};
+
+const AIS_DRILLS = [
+  { text: `فاتورة شراء بضاعة بمبلغ 15,000 ج.م لم تُقيد بالدفاتر بعد`, answer: `inputs`, explain: `الفاتورة المستندية تمثل بيانات مالية خام (مدخلات) قبل تشغيلها محاسبياً.` },
+  { text: `ترحيل قيد بيع البضاعة من دفتر اليومية إلى حـ/ النقدية بدفتر الأستاذ`, answer: `processing`, explain: `التسجيل والتبويب في دفتر الأستاذ هي عمليات تشغيل محاسبي.` },
+  { text: `قائمة المركز المالي التي تُظهر أصول المنشأة والتزاماتها في نهاية السنة`, answer: `outputs`, explain: `القوائم المالية هي المخرجات النهائية (معلومات مالية) لمتخذي القرار.` }
+];
+let currentAisDrill = 0;
+
+const QUIZ_QUESTIONS = [
+  {
+    id: `q1`, topic: `ch1`,
+    q: `تُعرف فواتير البيع وسندات القبض قبل معالجتها محاسبياً بأنها:`,
+    opts: [`معلومات مالية (Outputs)`, `بيانات مالية خام (Financial Data — Inputs)`, `قوائم مالية ختامية`, `تغذية عكسية (Feedback)`],
+    correct: 1,
+    exp: `تمثل الفواتير وسندات القبض المادة الخام أو «البيانات المالية» التي تشكل مدخلات النظام المحاسبي، وتتحول إلى «معلومات مالية» بعد التشغيل.`
+  },
+  {
+    id: `q2`, topic: `ch1`,
+    q: `أيٌّ من المراحل التالية يمثل وظيفة «التبويب» (Classifying) في التشغيل المحاسبي؟`,
+    opts: [`الاحتفاظ بفواتير الشراء في الملفات`, `تجميع العمليات المتشابهة في حساب واحد بدفتر الأستاذ`, `إرسال القوائم المالية للضرائب`, `سداد فاتورة الكهرباء نقداً`],
+    correct: 1,
+    exp: `التبويب هو ترحيل وتجميع كل العمليات المتشابهة من دفتر اليومية في صفحة حساب مستقل بدفتر الأستاذ (Ledger).`
+  },
+  {
+    id: `q3`, topic: `ch2`,
+    q: `اشترت المنشأة آلات بمبلغ 20,000 جنيه نقداً. ما أثر هذه العملية على معادلة الميزانية؟`,
+    opts: [`زيادة الأصول وزيادة الالتزامات بمقدار 20,000`, `زيادة أصل (الآلات) ونقص أصل آخر (النقدية) بنفس القيمة دون تغير الإجمالي`, `نقص حقوق الملكية بمقدار 20,000`, `زيادة حقوق الملكية بمقدار 20,000`],
+    correct: 1,
+    exp: `تُعد مبادلة أصل بأصل آخر: يزيد حـ/ الآلات بـ 20,000 وينقص حـ/ النقدية بـ 20,000، فيظل إجمالي الأصول ومعادلة الميزانية متوازنة.`
+  },
+  {
+    id: `q4`, topic: `ch2`,
+    q: `قامت المنشأة بسداد فاتورة الكهرباء عن شهر يناير بمبلغ 6,000 جنيه نقداً. كيف تتأثر المعادلة؟`,
+    opts: [`نقص النقدية (الأصول) ونقص حقوق الملكية (كمصروف) بمبلغ 6,000`, `زيادة الآلات ونقص النقدية`, `زيادة الدائنين بمبلغ 6,000`, `لا تتأثر المعادلة المحاسبية`],
+    correct: 0,
+    exp: `المصروفات تنقص النقدية في جانب الأصول وتخفض صافي الربح وبالتالي تنقص حقوق الملكية في الجانب الآخر.`
+  },
+  {
+    id: `q5`, topic: `ch3`,
+    q: `اشترت المنشأة بضاعة بقيمة 7,000 جنيه وبخصم تجاري 20% نقداً. بكم يُثبت حـ/ المشتريات في الدفتر؟`,
+    opts: [`7,000 جنيه مع إثبات خصم تجاري دائن 1,400`, `5,600 جنيه مباشرة ولا يُثبت الخصم التجاري بالدفاتر`, `1,400 جنيه فقط`, `8,400 جنيه`],
+    correct: 1,
+    exp: `الخصم التجاري لا يُثبت في دفاتر المشتري أو البائع، بل تُسجل المشتريات بالقيمة الصافية: 7,000 × 80% = 5,600 جنيه.`
+  },
+  {
+    id: `q6`, topic: `ch3`,
+    q: `باعت المنشأة بضاعة بمبلغ 10,000 جنيه نقداً، وأخطأ المحاسب وسجل القيد بـ 2,000 جنيه فقط. ما قيد التصحيح بالطريقة المختصرة؟`,
+    opts: [`إلغاء القيد ثم عمل قيد بـ 10,000`, `قيد واحد بالفرق: 8,000 من حـ/ النقدية إلى حـ/ المبيعات`, `2,000 من حـ/ المبيعات إلى حـ/ النقدية`, `12,000 من حـ/ النقدية إلى حـ/ المبيعات`],
+    correct: 1,
+    exp: `بالطريقة المختصرة يُجرى قيد واحد بالفرق المكمل (10,000 - 2,000 = 8,000) من حـ/ النقدية إلى حـ/ المبيعات.`
+  },
+  {
+    id: `q7`, topic: `ch4`,
+    q: `قدم مالك المنشأة أصولاً إجماليتها 113,000 جنيه (أثاث، بضاعة، مدينون، نقدية) والتزامات أوراق دفع 26,000 جنيه. كم يبلغ رأس المال؟`,
+    opts: [`113,000 جنيه`, `139,000 جنيه`, `87,000 جنيه`, `26,000 جنيه`],
+    correct: 2,
+    exp: `رأس المال = صافي الأصول = إجمالي الأصول (113,000) - إجمالي الالتزامات (26,000) = 87,000 جنيه.`
+  },
+  {
+    id: `q8`, topic: `ch4`,
+    q: `أحد الأسباب الرئيسية التي تدفع صاحب المنشأة الفردية إلى «تخفيض رأس المال» هو:`,
+    opts: [`تحقيق أرباح مرتفعة غير متوقعة`, `انكماش حجم السوق وانخفاض الطلب أو زيادة الأموال عن حاجة المشروع`, `شراء آلات جديدة بالإيجار`, `دفع أجور العمال الشهرية`],
+    correct: 1,
+    exp: `ينشأ قرار تخفيض رأس المال عند انكماش السوق وانخفاض الطلب على المنتجات أو وجود سيولة فائضة تفوق احتياجات المشروع.`
+  },
+  {
+    id: `q9`, topic: `ch5`,
+    q: `أجرت المنشأة عمرة طويلة الأجل على إحدى سياراتها وتستفيد منها عدة سنوات. كيف تُعالج محاسبياً؟`,
+    opts: [`مصروف إيرادي في حـ/ الصيانة`, `مصروف رأسمالي يُضاف إلى حـ/ السيارات (الأصل الثابت)`, `خسارة رأسمالية في قائمة الدخل`, `مسحوبات شخصية`],
+    correct: 1,
+    exp: `بما أن العمرة طويلة الأجل وتستفيد منها أكثر من فترة محاسبية، فهي مصروف رأسمالي يُرسمل في جانب المدين لـ حـ/ السيارات.`
+  },
+  {
+    id: `q10`, topic: `ch5`,
+    q: `تمت مبادلة آلات قديمة قيمتها الدفترية 50,000 جنيه بقيمة عادلة قدرها 58,000 جنيه. ما نتيجة التصرف؟`,
+    opts: [`خسارة تخلص 8,000 جنيه`, `مكسب التخلص من الآلات القديمة 8,000 جنيه`, `إهلاك سنوي 58,000 جنيه`, `لا يوجد مكسب أو خسارة`],
+    correct: 1,
+    exp: `مكسب أو خسارة التخلص = القيمة العادلة (58,000) - القيمة الدفترية (50,000) = +8,000 جنيه مكسب تخلص.`
+  },
+  {
+    id: `q11`, topic: `ch6`,
+    q: `عند رفض المسحوب عليه سداد الكمبيالة في ميعادها ودفع الساحب مصاريف البروتستو، ما القيد الصحيح بدفاتر الساحب؟`,
+    opts: [`من حـ/ أ.ق إلى حـ/ النقدية`, `من حـ/ المسحوب عليه إلى مذكورين: حـ/ النقدية (البروتستو) وحـ/ أ.ق`, `من حـ/ النقدية إلى حـ/ فوائد التأخير`, `من حـ/ الدائنين إلى حـ/ أ.د`],
+    correct: 1,
+    exp: `يُعاد تحميل المسحوب عليه بقيمة الورقة المرفوضة مضافاً إليها مصاريف البروتستو المدفوعة نقداً، وتُلغى ورقة القبض.`
+  },
+  {
+    id: `q12`, topic: `ch6`,
+    q: `عند تحويل ملكية ورقة قبض لأحد الدائنين سداداً لدين مستحق عليه، تُعرف هذه العملية بـ:`,
+    opts: [`خصم الورقة بالبنك (Discounting)`, `تظهير الورقة (Endorsement)`, `إرسال الورقة للتحصيل`, `بروتستو عدم الدفع`],
+    correct: 1,
+    exp: `تظهير الورقة التجارية هو التنازل عنها لأحد الدائنين لسداد مديونية المنشأة تجاهه: من حـ/ الدائن إلى حـ/ أ.ق.`
+  },
+  {
+    id: `q13`, topic: `ch7`,
+    q: `إذا بلغت المبيعات 120,000 ج.م، وتكلفة البضاعة المباعة 75,000 ج.م، والمصروفات التشغيلية 25,000 ج.م، فكم صافي الربح؟`,
+    opts: [`45,000 جنيه`, `20,000 جنيه`, `95,000 جنيه`, `50,000 جنيه`],
+    correct: 1,
+    exp: `مجمل الربح = 120,000 - 75,000 = 45,000 ج.م، ثم يُطرح منه المصروفات التشغيلية (25,000) = صافي الربح 20,000 ج.م.`
+  },
+  {
+    id: `q14`, topic: `ch7`,
+    q: `إذا كان رأس المال 95,000 ج.م، وصافي الربح 20,000 ج.م، والمسحوبات 5,000 ج.م، كم تبلغ حقوق الملكية نهاية العام؟`,
+    opts: [`115,000 جنيه`, `110,000 جنيه`, `120,000 جنيه`, `90,000 جنيه`],
+    correct: 1,
+    exp: `حقوق الملكية = رأس المال (95,000) - المسحوبات (5,000) + صافي الربح (20,000) = 110,000 جنيه.`
+  }
+];
+
+let filteredQuiz = [...QUIZ_QUESTIONS];
+let currentQuizIdx = 0;
+let depMethod = 'straight';
+
+/* =========================================================
+   HELPERS & PERSISTENCE
+   ========================================================= */
+function fmt(num) {
+  const n = Number(num) || 0;
+  return n.toLocaleString('en-US');
+}
+
+async function saveState() {
+  const statusEl = document.getElementById('save-status');
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState(appState);
+      if (statusEl) statusEl.textContent = `تم الحفظ تلقائياً`;
+    }
+  } catch (e) {
+    if (statusEl) statusEl.textContent = `وضع العرض التفاعلي`;
+  }
+  updateProgressUI();
+}
+
+function updateProgressUI() {
+  const xpEl = document.getElementById('xp-display');
+  if (xpEl) xpEl.textContent = fmt(appState.xp);
+
+  const count = appState.completedChapters.length;
+  const masteryText = document.getElementById('mastery-text');
+  if (masteryText) masteryText.textContent = `${count} / 7 فصول`;
+
+  const bar = document.getElementById('mastery-bar');
+  if (bar) bar.style.width = `${Math.round((count / 7) * 100)}%`;
+
+  for (let i = 1; i <= 7; i++) {
+    const id = `ch${i}`;
+    const done = appState.completedChapters.includes(id);
+    const btn = document.getElementById(`complete-${id}`);
+    const nav = document.getElementById(`nav-${id}`);
+    if (btn) {
+      btn.textContent = done ? `مكتمل ✓ (اضغط للإلغاء)` : `تحديد الفصل كمكتمل`;
+      btn.className = done ? `btn btn-primary btn-sm` : `btn btn-secondary btn-sm`;
+    }
+    if (nav) {
+      if (done) nav.classList.add('completed');
+      else nav.classList.remove('completed');
+    }
+  }
+
+  const correctCount = Object.keys(appState.quizAnswers).filter(k => {
+    const q = QUIZ_QUESTIONS.find(item => item.id === k);
+    return q && appState.quizAnswers[k] === q.correct;
+  }).length;
+  const scoreVal = document.getElementById('quiz-score-val');
+  if (scoreVal) scoreVal.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+
+  const streakVal = document.getElementById('streak-val');
+  if (streakVal) streakVal.textContent = fmt(appState.streak);
+}
+
+function toggleChapterComplete(chId) {
+  const idx = appState.completedChapters.indexOf(chId);
+  if (idx === -1) {
+    appState.completedChapters.push(chId);
+    appState.xp += 25;
+  } else {
+    appState.completedChapters.splice(idx, 1);
+    appState.xp = Math.max(0, appState.xp - 25);
+  }
+  saveState();
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `تأكيد إعادة الضبط؟`;
+    setTimeout(() => {
+      if (btn.dataset.armed === 'true') {
+        btn.dataset.armed = 'false';
+        btn.textContent = `إعادة ضبط التقدم`;
+      }
+    }, 4000);
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = `إعادة ضبط التقدم`;
+  appState = {
+    xp: 0,
+    streak: 0,
+    completedChapters: [],
+    quizAnswers: {},
+    eqHistory: [],
+    eqBalances: { cash: 0, goods: 0, machines: 0, liabilities: 0, capital: 0, netProfit: 0 },
+    journalEntries: []
+  };
+  initDefaultData();
+  saveState();
+  renderEquationUI();
+  renderJournalAndTAccounts();
+  renderQuizQuestion();
+}
+
+/* =========================================================
+   CH 1: AIS FLOW & DRILL
+   ========================================================= */
+function selectAisStage(stageKey) {
+  const stages = ['inputs', 'processing', 'outputs', 'feedback'];
+  stages.forEach(k => {
+    const btn = document.getElementById(`ais-btn-${k}`);
+    if (btn) {
+      if (k === stageKey) btn.classList.add('active');
+      else btn.classList.remove('active');
+    }
+  });
+
+  const data = AIS_STAGES[stageKey];
+  const panel = document.getElementById('ais-detail-panel');
+  if (!panel || !data) return;
+
+  const listItems = data.details.map(d => `<li>${d}</li>`).join('');
+  panel.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm);">
+      <h4 class="sub-title">${data.title}</h4>
+      <span class="chip" data-status="info">${data.badge}</span>
+    </div>
+    <p style="margin:0;color:var(--on-surface);font-weight:600;">${data.summary}</p>
+    <ul style="margin:0;padding-inline-start:var(--space-lg);color:var(--on-surface-variant);display:grid;gap:var(--space-xs);">
+      ${listItems}
+    </ul>
+  `;
+}
+
+function renderAisDrill() {
+  const item = AIS_DRILLS[currentAisDrill];
+  const promptEl = document.getElementById('ais-drill-prompt');
+  const scoreEl = document.getElementById('ais-drill-score');
+  const fbEl = document.getElementById('ais-drill-feedback');
+  if (promptEl && item) promptEl.textContent = item.text;
+  if (scoreEl) scoreEl.textContent = `السؤال ${currentAisDrill + 1} من ${AIS_DRILLS.length}`;
+  if (fbEl) { fbEl.textContent = ``; fbEl.className = `inline-msg`; }
+}
+
+function answerAisDrill(choice) {
+  const item = AIS_DRILLS[currentAisDrill];
+  const fbEl = document.getElementById('ais-drill-feedback');
+  if (!item || !fbEl) return;
+  if (choice === item.answer) {
+    fbEl.className = `inline-msg ok`;
+    fbEl.textContent = `صحيح! ${item.explain}`;
+  } else {
+    fbEl.className = `inline-msg err`;
+    fbEl.textContent = `غير دقيق. ${item.explain}`;
+  }
+}
+
+function nextAisDrill() {
+  currentAisDrill = (currentAisDrill + 1) % AIS_DRILLS.length;
+  renderAisDrill();
+}
+
+/* =========================================================
+   CH 2: ACCOUNTING EQUATION SIMULATOR
+   ========================================================= */
+function applyEqPreset(key) {
+  const b = appState.eqBalances;
+  let row = null;
+  if (key === 'capital') {
+    b.cash += 40000;
+    b.capital += 40000;
+    row = { desc: `إيداع رأس مال نقدي بالصندوق`, a: `+40,000 نقدية`, l: `0`, e: `+40,000 رأس المال` };
+  } else if (key === 'machine') {
+    if (b.cash < 20000) {
+      showEqMsg(`النقدية الحالية (${fmt(b.cash)} ج.م) لا تكفي لشراء آلات بـ 20,000. أودع رأس المال أولاً!`, true);
+      return;
+    }
+    b.cash -= 20000;
+    b.machines += 20000;
+    row = { desc: `شراء آلات للمنشأة نقداً`, a: `+20,000 آلات / -20,000 نقدية`, l: `0`, e: `0` };
+  } else if (key === 'inventory_credit') {
+    b.goods += 23000;
+    b.liabilities += 23000;
+    row = { desc: `شراء بضاعة على الحساب (شركة طيبة)`, a: `+23,000 بضاعة`, l: `+23,000 دائنون`, e: `0` };
+  } else if (key === 'electricity') {
+    if (b.cash < 6000) {
+      showEqMsg(`النقدية الحالية (${fmt(b.cash)} ج.م) لا تكفي لسداد 6,000 ج.م كهرباء.`, true);
+      return;
+    }
+    b.cash -= 6000;
+    b.netProfit -= 6000;
+    row = { desc: `سداد فاتورة الكهرباء نقداً`, a: `-6,000 نقدية`, l: `0`, e: `-6,000 (مصروف كهرباء)` };
+  } else if (key === 'sale_profit') {
+    if (b.goods < 8000) {
+      showEqMsg(`رصيد البضاعة الحالي (${fmt(b.goods)} ج.م) أقل من تكلفة البيع 8,000. اشترِ بضاعة أولاً!`, true);
+      return;
+    }
+    b.cash += 12000;
+    b.goods -= 8000;
+    b.netProfit += 4000;
+    row = { desc: `بيع بضاعة بـ 12,000 نقداً (تكلفتها 8,000)`, a: `+12,000 نقدية / -8,000 بضاعة`, l: `0`, e: `+4,000 (مجمل ربح)` };
+  } else if (key === 'drawings') {
+    if (b.cash < 3000) {
+      showEqMsg(`النقدية الحالية لا تكفي لمسحوبات 3,000 ج.م.`, true);
+      return;
+    }
+    b.cash -= 3000;
+    b.netProfit -= 3000;
+    row = { desc: `مسحوبات شخصية لصاحب المنشأة نقداً`, a: `-3,000 نقدية`, l: `0`, e: `-3,000 (مسحوبات)` };
+  }
+
+  if (row) {
+    appState.eqHistory.unshift(row);
+    appState.xp += 5;
+    showEqMsg(`تم تطبيق العملية وتحديث معادلة الميزانية بنجاح.`, false);
+    renderEquationUI();
+    saveState();
+  }
+}
+
+function applyCustomEqOp() {
+  const typeEl = document.getElementById('eq-custom-type');
+  const amtEl = document.getElementById('eq-custom-amount');
+  if (!typeEl || !amtEl) return;
+  const op = typeEl.value;
+  const amt = Math.round(Number(amtEl.value));
+  if (!amt || amt <= 0) {
+    showEqMsg(`يرجى إدخال مبلغ صحيح أكبر من صفر.`, true);
+    return;
+  }
+
+  const b = appState.eqBalances;
+  let row = null;
+
+  if (op === 'invest_cash') {
+    b.cash += amt; b.capital += amt;
+    row = { desc: `زيادة رأس المال نقداً`, a: `+${fmt(amt)} نقدية`, l: `0`, e: `+${fmt(amt)} رأس المال` };
+  } else if (op === 'buy_asset_cash') {
+    if (b.cash < amt) { showEqMsg(`النقدية غير كافية للشراء النقدي.`, true); return; }
+    b.cash -= amt; b.machines += amt;
+    row = { desc: `شراء آلات نقداً`, a: `+${fmt(amt)} آلات / -${fmt(amt)} نقدية`, l: `0`, e: `0` };
+  } else if (op === 'buy_goods_credit') {
+    b.goods += amt; b.liabilities += amt;
+    row = { desc: `شراء بضاعة على الحساب`, a: `+${fmt(amt)} بضاعة`, l: `+${fmt(amt)} دائنون`, e: `0` };
+  } else if (op === 'pay_creditor') {
+    if (b.cash < amt || b.liabilities < amt) { showEqMsg(`تأكد من كفاية النقدية ورصيد الدائنين.`, true); return; }
+    b.cash -= amt; b.liabilities -= amt;
+    row = { desc: `سداد جزء من الدائنين نقداً`, a: `-${fmt(amt)} نقدية`, l: `-${fmt(amt)} دائنون`, e: `0` };
+  } else if (op === 'pay_expense') {
+    if (b.cash < amt) { showEqMsg(`النقدية غير كافية لسداد المصروف.`, true); return; }
+    b.cash -= amt; b.netProfit -= amt;
+    row = { desc: `سداد مصروف تشغيل نقداً`, a: `-${fmt(amt)} نقدية`, l: `0`, e: `-${fmt(amt)} (مصروف)` };
+  } else if (op === 'earn_revenue') {
+    b.cash += amt; b.netProfit += amt;
+    row = { desc: `تحصيل إيراد خدمات نقداً`, a: `+${fmt(amt)} نقدية`, l: `0`, e: `+${fmt(amt)} (إيراد)` };
+  }
+
+  if (row) {
+    appState.eqHistory.unshift(row);
+    appState.xp += 5;
+    showEqMsg(`أُضيفت العملية المخصصة إلى المعادلة.`, false);
+    renderEquationUI();
+    saveState();
+  }
+}
+
+function showEqMsg(text, isErr) {
+  const el = document.getElementById('eq-msg');
+  if (!el) return;
+  el.textContent = text;
+  el.className = isErr ? `inline-msg err` : `inline-msg ok`;
+}
+
+function resetEquationSim() {
+  appState.eqBalances = { cash: 40000, goods: 23000, machines: 0, liabilities: 23000, capital: 40000, netProfit: 0 };
+  appState.eqHistory = [
+    { desc: `رصيد افتتاحي متوازن (نقدية + بضاعة = دائنون + رأس مال)`, a: `+63,000`, l: `+23,000`, e: `+40,000` }
+  ];
+  showEqMsg(`تمت إعادة الضبط على المثال المتوازن الأساسي.`, false);
+  renderEquationUI();
+  saveState();
+}
+
+function renderEquationUI() {
+  const b = appState.eqBalances;
+  const totalAssets = b.cash + b.goods + b.machines;
+  const totalEquity = b.capital + b.netProfit;
+  const rightSide = b.liabilities + totalEquity;
+  const balanced = totalAssets === rightSide;
+
+  const assetsEl = document.getElementById('eq-assets-total');
+  const assetsBreak = document.getElementById('eq-assets-breakdown');
+  const liabEl = document.getElementById('eq-liab-total');
+  const eqEl = document.getElementById('eq-equity-total');
+  const eqBreak = document.getElementById('eq-equity-breakdown');
+  const leftNum = document.getElementById('eq-left-num');
+  const rightNum = document.getElementById('eq-right-num');
+  const chip = document.getElementById('eq-balance-chip');
+
+  if (assetsEl) assetsEl.textContent = `${fmt(totalAssets)} ج.م`;
+  if (assetsBreak) assetsBreak.textContent = `نقدية: ${fmt(b.cash)} | بضاعة: ${fmt(b.goods)} | آلات: ${fmt(b.machines)}`;
+  if (liabEl) liabEl.textContent = `${fmt(b.liabilities)} ج.م`;
+  if (eqEl) eqEl.textContent = `${fmt(totalEquity)} ج.م`;
+  if (eqBreak) eqBreak.textContent = `رأس المال: ${fmt(b.capital)} | صافي أرباح/مصروفات: ${fmt(b.netProfit)}`;
+  if (leftNum) leftNum.textContent = `${fmt(totalAssets)} ج.م`;
+  if (rightNum) rightNum.textContent = `${fmt(rightSide)} ج.م`;
+
+  if (chip) {
+    chip.textContent = balanced ? `المعادلة متوازنة (${fmt(totalAssets)} = ${fmt(rightSide)})` : `غير متوازنة`;
+    chip.setAttribute('data-status', balanced ? 'ok' : 'alert');
+  }
+
+  const barA = document.getElementById('bar-assets');
+  const barL = document.getElementById('bar-liabilities');
+  const barE = document.getElementById('bar-equity');
+  if (barA && barL && barE) {
+    if (totalAssets <= 0 && rightSide <= 0) {
+      barA.style.width = `100%`; barL.style.width = `0%`; barE.style.width = `0%`;
+    } else {
+      barA.style.width = `100%`;
+      barA.textContent = `الأصول (${fmt(totalAssets)})`;
+      const denom = Math.max(1, rightSide);
+      const lPct = Math.max(0, Math.round((b.liabilities / denom) * 100));
+      const ePct = Math.max(0, 100 - lPct);
+      barL.style.width = `${lPct}%`;
+      barL.textContent = lPct >= 14 ? `التزامات ${lPct}%` : ``;
+      barE.style.width = `${ePct}%`;
+      barE.textContent = ePct >= 14 ? `ملكية ${ePct}%` : ``;
+    }
+  }
+
+  const tbody = document.getElementById('eq-history-body');
+  if (tbody) {
+    if (!appState.eqHistory.length) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--on-surface-variant);">لا توجد عمليات مسجلة بعد.</td></tr>`;
+    } else {
+      tbody.innerHTML = appState.eqHistory.map((r, i) => `
+        <tr>
+          <td class="num-val">${appState.eqHistory.length - i}</td>
+          <td><strong>${r.desc}</strong></td>
+          <td class="num-val" style="color:var(--debit-text);">${r.a}</td>
+          <td class="num-val" style="color:var(--credit-text);">${r.l}</td>
+          <td class="num-val" style="color:var(--equity-text);">${r.e}</td>
+        </tr>
+      `).join('');
+    }
+  }
+}
+
+/* =========================================================
+   CH 3: JOURNAL ENTRY & T-ACCOUNT BUILDER
+   ========================================================= */
+function loadJournalPreset(preset) {
+  const dAcc = document.getElementById('j-debit-acc');
+  const dAmt = document.getElementById('j-debit-amt');
+  const cAcc = document.getElementById('j-credit-acc');
+  const cAmt = document.getElementById('j-credit-amt');
+  const desc = document.getElementById('j-desc');
+  if (!dAcc || !dAmt || !cAcc || !cAmt || !desc) return;
+
+  if (preset === 'cash_sale') {
+    dAcc.value = `النقدية`; dAmt.value = 25000;
+    cAcc.value = `المبيعات`; cAmt.value = 25000;
+    desc.value = `بيع بضاعة نقداً (مثال القاهرة الجديدة)`;
+  } else if (preset === 'trade_discount') {
+    dAcc.value = `المشتريات`; dAmt.value = 5600;
+    cAcc.value = `النقدية`; cAmt.value = 5600;
+    desc.value = `شراء بضاعة بـ 7,000 بخصم تجاري 20% نقداً (الصافي 5,600)`;
+  } else if (preset === 'wages') {
+    dAcc.value = `الأجور والمرتبات`; dAmt.value = 5000;
+    cAcc.value = `النقدية`; cAmt.value = 5000;
+    desc.value = `دفع أجور شهر يناير نقداً`;
+  } else if (preset === 'compound_note') {
+    dAcc.value = `أوراق القبض (أ.ق)`; dAmt.value = 8600;
+    cAcc.value = `المبيعات`; cAmt.value = 8600;
+    desc.value = `جزء الكمبيالة من بيع بضاعة بـ 17,200 (نصفها نقداً والباقي بكمبيالة)`;
+  }
+}
+
+function postJournalEntry() {
+  const dAcc = document.getElementById('j-debit-acc')?.value;
+  const dAmt = Math.round(Number(document.getElementById('j-debit-amt')?.value));
+  const cAcc = document.getElementById('j-credit-acc')?.value;
+  const cAmt = Math.round(Number(document.getElementById('j-credit-amt')?.value));
+  const desc = document.getElementById('j-desc')?.value?.trim() || `قيد يومية`;
+  const msgEl = document.getElementById('j-validation-msg');
+
+  if (!dAcc || !cAcc || !dAmt || !cAmt || dAmt <= 0 || cAmt <= 0) {
+    if (msgEl) { msgEl.className = `inline-msg err`; msgEl.textContent = `يرجى إدخال مبالغ صحيحة أكبر من صفر.`; }
+    return;
+  }
+  if (dAcc === cAcc) {
+    if (msgEl) { msgEl.className = `inline-msg err`; msgEl.textContent = `لا يمكن أن يكون الحساب المدين والدائن نفس الحساب في قيد واحد.`; }
+    return;
+  }
+  if (dAmt !== cAmt) {
+    if (msgEl) {
+      msgEl.className = `inline-msg err`;
+      msgEl.textContent = `القيد غير متوازن! إجمالي المدين (${fmt(dAmt)}) لا يساوي إجمالي الدائن (${fmt(cAmt)}). عدّل القيم لتتساوى.`;
+    }
+    return;
+  }
+
+  appState.journalEntries.unshift({ debitAcc: dAcc, creditAcc: cAcc, amount: dAmt, desc: desc });
+  appState.xp += 8;
+  if (msgEl) {
+    msgEl.className = `inline-msg ok`;
+    msgEl.textContent = `قيد متوازن (${fmt(dAmt)} ج.م) — تم تسجيله باليومية وترحيله آلياً لحسابات الأستاذ!`;
+  }
+  renderJournalAndTAccounts();
+  saveState();
+}
+
+function resetJournalBuilder() {
+  appState.journalEntries = [
+    { debitAcc: `النقدية`, creditAcc: `المبيعات`, amount: 25000, desc: `بيع بضاعة نقداً` },
+    { debitAcc: `المشتريات`, creditAcc: `النقدية`, amount: 5600, desc: `شراء بضاعة بخصم تجاري 20%` }
+  ];
+  renderJournalAndTAccounts();
+  saveState();
+}
+
+function renderJournalAndTAccounts() {
+  const tbody = document.getElementById('journal-book-body');
+  if (tbody) {
+    tbody.innerHTML = appState.journalEntries.map(e => `
+      <tr>
+        <td><span class="tag-debit num-val">${fmt(e.amount)}</span></td>
+        <td><span class="tag-credit num-val">${fmt(e.amount)}</span></td>
+        <td>
+          <div><strong style="color:var(--debit-text);">من حـ/ ${e.debitAcc}</strong></div>
+          <div style="padding-inline-start:var(--space-lg);"><strong style="color:var(--credit-text);">إلى حـ/ ${e.creditAcc}</strong></div>
+          <div style="font-size:0.84rem;color:var(--on-surface-variant);">${e.desc}</div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  // Build T-Accounts dynamically
+  const tMap = {};
+  appState.journalEntries.slice().reverse().forEach(e => {
+    if (!tMap[e.debitAcc]) tMap[e.debitAcc] = { debits: [], credits: [] };
+    if (!tMap[e.creditAcc]) tMap[e.creditAcc] = { debits: [], credits: [] };
+    tMap[e.debitAcc].debits.push({ counter: e.creditAcc, amount: e.amount });
+    tMap[e.creditAcc].credits.push({ counter: e.debitAcc, amount: e.amount });
+  });
+
+  const container = document.getElementById('t-accounts-container');
+  if (!container) return;
+
+  const accounts = Object.keys(tMap);
+  if (!accounts.length) {
+    container.innerHTML = `<p style="color:var(--on-surface-variant);">لا توجد حسابات مرحلة بعد.</p>`;
+    return;
+  }
+
+  container.innerHTML = accounts.map(acc => {
+    const data = tMap[acc];
+    const sumD = data.debits.reduce((s, x) => s + x.amount, 0);
+    const sumC = data.credits.reduce((s, x) => s + x.amount, 0);
+    const diff = sumD - sumC;
+    let balLabel = `مرصّد (0)`;
+    let balColor = `var(--on-surface-variant)`;
+    if (diff > 0) { balLabel = `رصيد مدين: ${fmt(diff)} ج.م`; balColor = `var(--debit-text)`; }
+    else if (diff < 0) { balLabel = `رصيد دائن: ${fmt(Math.abs(diff))} ج.م`; balColor = `var(--credit-text)`; }
+
+    const debLines = data.debits.map(x => `<div class="t-line"><span class="num-val">${fmt(x.amount)}</span><span>إلى حـ/ ${x.counter}</span></div>`).join('') || `<span style="font-size:0.8rem;color:var(--on-surface-variant);">—</span>`;
+    const credLines = data.credits.map(x => `<div class="t-line"><span class="num-val">${fmt(x.amount)}</span><span>من حـ/ ${x.counter}</span></div>`).join('') || `<span style="font-size:0.8rem;color:var(--on-surface-variant);">—</span>`;
+
+    return `
+      <div class="t-account">
+        <div class="t-account-head">
+          <span>حـ/ ${acc}</span>
+          <span class="en-term">T-Account</span>
+        </div>
+        <div class="t-account-body">
+          <div class="t-side debit">
+            <div class="t-side-label" style="color:var(--debit-text);">مدين (منه)</div>
+            ${debLines}
+          </div>
+          <div class="t-side credit">
+            <div class="t-side-label" style="color:var(--credit-text);">دائن (له)</div>
+            ${credLines}
+          </div>
+        </div>
+        <div class="t-account-foot">
+          <span>الإجمالي: <bdi class="num-val">${fmt(Math.max(sumD, sumC))}</bdi></span>
+          <span style="color:${balColor};">${balLabel}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* =========================================================
+   CH 4: CAPITAL & DRAWINGS WORKBENCH
+   ========================================================= */
+function updateCapitalWorkbench() {
+  const op = document.getElementById('cap-op')?.value || 'formation';
+  const amt = Math.max(0, Math.round(Number(document.getElementById('cap-amount')?.value) || 0));
+  const profit = Math.round(Number(document.getElementById('cap-profit')?.value) || 0);
+  const out = document.getElementById('cap-output-area');
+  if (!out) return;
+
+  let entryHtml = ``;
+  let baseCapital = 87000;
+  let drawings = 0;
+
+  if (op === 'formation') {
+    baseCapital = amt;
+    entryHtml = `
+      <div class="debit-box" style="margin-bottom:var(--space-sm);">
+        <div class="debit-title">من مذكورين (الأصول المقدمة):</div>
+        <div>أثاث (40,000) + بضاعة (30,000) + مدينون (20,000) + نقدية (23,000) = <span class="num-val">113,000 ج.م</span></div>
+      </div>
+      <div class="credit-box">
+        <div class="credit-title">إلى مذكورين (الالتزامات ورأس المال):</div>
+        <div>حـ/ أوراق الدفع: <span class="num-val">26,000 ج.م</span></div>
+        <div>حـ/ رأس المال (صافي الأصول): <span class="num-val">${fmt(baseCapital)} ج.م</span></div>
+      </div>
+    `;
+  } else if (op === 'increase') {
+    baseCapital = 87000 + amt;
+    entryHtml = `
+      <div class="debit-box" style="margin-bottom:var(--space-sm);">
+        <div class="debit-title">من حـ/ البنك: <span class="num-val">${fmt(amt)} ج.م</span></div>
+      </div>
+      <div class="credit-box">
+        <div class="credit-title">إلى حـ/ رأس المال: <span class="num-val">${fmt(amt)} ج.م</span></div>
+        <div style="font-size:0.88rem;">إثبات زيادة رأس المال بإيداع بنكي.</div>
+      </div>
+    `;
+  } else if (op === 'decrease') {
+    baseCapital = Math.max(0, 87000 - amt);
+    entryHtml = `
+      <div class="debit-box" style="margin-bottom:var(--space-sm);">
+        <div class="debit-title">من حـ/ رأس المال: <span class="num-val">${fmt(amt)} ج.م</span></div>
+      </div>
+      <div class="credit-box">
+        <div class="credit-title">إلى حـ/ النقدية أو البنك: <span class="num-val">${fmt(amt)} ج.م</span></div>
+        <div style="font-size:0.88rem;">تخفيض رأس المال لزيادة الأموال عن حاجة المشروع.</div>
+      </div>
+    `;
+  } else if (op === 'draw_cash') {
+    drawings = amt;
+    entryHtml = `
+      <div class="debit-box" style="margin-bottom:var(--space-sm);">
+        <div class="debit-title">من حـ/ المسحوبات الشخصية: <span class="num-val">${fmt(amt)} ج.م</span></div>
+      </div>
+      <div class="credit-box">
+        <div class="credit-title">إلى حـ/ النقدية: <span class="num-val">${fmt(amt)} ج.م</span></div>
+        <div style="font-size:0.88rem;">إثبات سحب نقدي للاستخدام الشخصي.</div>
+      </div>
+    `;
+  } else if (op === 'draw_goods') {
+    drawings = amt;
+    entryHtml = `
+      <div class="debit-box" style="margin-bottom:var(--space-sm);">
+        <div class="debit-title">من حـ/ المسحوبات الشخصية: <span class="num-val">${fmt(amt)} ج.م</span></div>
+      </div>
+      <div class="credit-box">
+        <div class="credit-title">إلى حـ/ المشتريات: <span class="num-val">${fmt(amt)} ج.م</span></div>
+        <div style="font-size:0.88rem;">إثبات سحب بضاعة بسعر التكلفة (تخفض المشتريات).</div>
+      </div>
+    `;
+  }
+
+  const finalEquity = baseCapital - drawings + profit;
+  out.innerHTML = `
+    <div class="workbench-panel">
+      <strong>التوجيه المحاسبي (قيد اليومية):</strong>
+      ${entryHtml}
+    </div>
+    <div class="workbench-panel">
+      <strong>أثر العملية على قائمة المركز المالي (حقوق الملكية):</strong>
+      <div class="statement-line"><span>رأس المال</span><span class="num-val">${fmt(baseCapital)} ج.م</span></div>
+      <div class="statement-line"><span>(-) المسحوبات الشخصية</span><span class="num-val" style="color:var(--error);">(${fmt(drawings)}) ج.م</span></div>
+      <div class="statement-line"><span>(±) صافي الربح / الخسارة</span><span class="num-val" style="color:var(--debit-text);">${fmt(profit)} ج.م</span></div>
+      <div class="statement-total equity-box">
+        <span>إجمالي حقوق الملكية النهائية</span>
+        <span class="num-val">${fmt(finalEquity)} ج.م</span>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   CH 5: ASSETS & DEPRECIATION SIMULATOR
+   ========================================================= */
+function setDepMethod(method) {
+  depMethod = method;
+  const slBtn = document.getElementById('dep-btn-sl');
+  const ddbBtn = document.getElementById('dep-btn-ddb');
+  if (slBtn && ddbBtn) {
+    slBtn.className = method === 'straight' ? `btn btn-sm btn-active` : `btn btn-sm btn-ghost`;
+    ddbBtn.className = method === 'declining' ? `btn btn-sm btn-active` : `btn btn-sm btn-ghost`;
+  }
+  updateDepreciation();
+}
+
+function updateDepreciation() {
+  const cost = Math.max(1000, Number(document.getElementById('dep-cost')?.value) || 100000);
+  const salvage = Math.max(0, Number(document.getElementById('dep-salvage')?.value) || 0);
+  const life = Math.min(10, Math.max(2, Math.round(Number(document.getElementById('dep-life')?.value) || 5)));
+  const sellPrice = Math.max(0, Number(document.getElementById('dep-sell-price')?.value) || 0);
+  const msgEl = document.getElementById('dep-msg');
+
+  if (salvage >= cost) {
+    if (msgEl) { msgEl.className = `inline-msg err`; msgEl.textContent = `تنبيه: يجب أن تكون القيمة التخريدية أقل من تكلفة الأصل.`; }
+    return;
+  } else if (msgEl) {
+    msgEl.textContent = ``;
+  }
+
+  const rows = [];
+  let bv = cost;
+  let accum = 0;
+  const slAnnual = (cost - salvage) / life;
+  const ddbRate = 2 / life;
+
+  for (let y = 1; y <= life; y++) {
+    const startBV = bv;
+    let dep = 0;
+    if (depMethod === 'straight') {
+      dep = slAnnual;
+    } else {
+      dep = startBV * ddbRate;
+      if (startBV - dep < salvage) dep = Math.max(0, startBV - salvage);
+      if (y === life && startBV - dep > salvage) dep = startBV - salvage;
+    }
+    dep = Math.round(dep);
+    accum += dep;
+    const endBV = Math.max(salvage, startBV - dep);
+    rows.push({ y, startBV, dep, accum, endBV });
+    bv = endBV;
+  }
+
+  // Table
+  const tbody = document.getElementById('dep-table-body');
+  if (tbody) {
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td class="num-val">السنة ${r.y}</td>
+        <td class="num-val">${fmt(r.startBV)}</td>
+        <td class="num-val" style="color:var(--error);font-weight:700;">${fmt(r.dep)}</td>
+        <td class="num-val">${fmt(r.accum)}</td>
+        <td class="num-val" style="color:var(--debit-text);font-weight:700;">${fmt(r.endBV)}</td>
+      </tr>
+    `).join('');
+  }
+
+  // Year 1 Entry
+  const y1Dep = rows[0]?.dep || 0;
+  const entryBox = document.getElementById('dep-entry-box');
+  if (entryBox) {
+    entryBox.innerHTML = `
+      <strong>قيد إثبات الإهلاك (السنة الأولى):</strong>
+      <div class="debit-box"><span class="debit-title">من حـ/ مصروف الإهلاك:</span> <span class="num-val">${fmt(y1Dep)} ج.م</span></div>
+      <div class="credit-box"><span class="credit-title">إلى حـ/ مجمع إهلاك الأصل:</span> <span class="num-val">${fmt(y1Dep)} ج.م</span></div>
+    `;
+  }
+
+  // Disposal calculation after Year 2 (or midpoint)
+  const midRow = rows[Math.min(1, rows.length - 1)];
+  const midBV = midRow.endBV;
+  const diff = sellPrice - midBV;
+  const disposalBox = document.getElementById('dep-disposal-box');
+  if (disposalBox) {
+    const statusText = diff > 0 ? `مكسب التخلص من الأصل (+${fmt(diff)} ج.م)` : diff < 0 ? `خسارة التخلص من الأصل (${fmt(diff)} ج.م)` : `لا يوجد ربح أو خسارة (0 ج.م)`;
+    const statusAttr = diff >= 0 ? `ok` : `alert`;
+    disposalBox.innerHTML = `
+      <strong>محاكاة التصرف في الأصل بنهاية السنة 2:</strong>
+      <div style="font-size:0.9rem;color:var(--on-surface-variant);">القيمة الدفترية المتبقية = <span class="num-val">${fmt(midBV)} ج.م</span> | سعر البيع = <span class="num-val">${fmt(sellPrice)} ج.م</span></div>
+      <span class="chip" data-status="${statusAttr}">${statusText}</span>
+    `;
+  }
+
+  // SVG Chart
+  renderDepChart(rows, cost, salvage);
+}
+
+function renderDepChart(rows, cost, salvage) {
+  const box = document.getElementById('dep-chart-box');
+  if (!box) return;
+  const W = 480, H = 240, padL = 54, padR = 20, padT = 26, padB = 34;
+  const innerW = W - padL - padR;
+  const innerH = H - padT - padB;
+  const maxVal = cost;
+
+  const yPos = val => padT + innerH - (val / maxVal) * innerH;
+  const barSlot = innerW / rows.length;
+  const barW = Math.min(36, barSlot * 0.45);
+
+  // Horizontal gridlines
+  const gridTicks = [0, 0.25, 0.5, 0.75, 1];
+  const gridSvg = gridTicks.map(t => {
+    const val = Math.round(maxVal * t);
+    const y = yPos(val);
+    return `
+      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--outline-variant)" stroke-width="1" />
+      <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-size="10" font-family="var(--font-mono)">${Math.round(val / 1000)}k</text>
+    `;
+  }).join('');
+
+  // Salvage reference band
+  const salvY = yPos(salvage);
+  const salvH = Math.max(0, yPos(0) - salvY);
+  const salvBand = `<rect x="${padL}" y="${salvY}" width="${innerW}" height="${salvH}" fill="var(--tertiary)" fill-opacity="0.12" />`;
+
+  // Bars (Annual Depreciation) & Line points (Ending Book Value)
+  let linePts = [];
+  const barsSvg = rows.map((r, i) => {
+    const cx = padL + i * barSlot + barSlot / 2;
+    const by = yPos(r.dep);
+    const bh = Math.max(2, yPos(0) - by);
+    linePts.push(`${cx},${yPos(r.endBV)}`);
+    return `
+      <rect x="${cx - barW / 2}" y="${by}" width="${barW}" height="${bh}" rx="3" fill="var(--data-3)" fill-opacity="0.85" />
+      <text x="${cx}" y="${H - 12}" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-weight="600">س${r.y}</text>
+    `;
+  }).join('');
+
+  const polyline = `<polyline fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${linePts.join(' ')}" />`;
+  const dots = linePts.map(pt => {
+    const [x, y] = pt.split(',');
+    return `<circle cx="${x}" cy="${y}" r="4.5" fill="var(--primary)" stroke="var(--background)" stroke-width="1.5" />`;
+  }).join('');
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-xs);flex-wrap:wrap;gap:var(--space-xs);">
+      <strong style="font-size:0.95rem;">القيمة الدفترية المتناقصة (أزرق) مقابل الإهلاك السنوي (عنبر)</strong>
+      <span style="font-size:0.78rem;color:var(--secondary);">النطاق الأخضر: القيمة التخريدية</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" aria-label="مخطط الإهلاك السنوي والقيمة الدفترية">
+      ${salvBand}
+      ${gridSvg}
+      ${barsSvg}
+      ${polyline}
+      ${dots}
+    </svg>
+  `;
+}
+
+/* =========================================================
+   CH 6: COMMERCIAL PAPERS SIMULATOR
+   ========================================================= */
+function updateCommercialPaper() {
+  const type = document.getElementById('cp-type')?.value || `كمبيالة`;
+  const method = document.getElementById('cp-method')?.value || `hold`;
+  const outcome = document.getElementById('cp-outcome')?.value || `paid`;
+  const amount = Math.max(1000, Math.round(Number(document.getElementById('cp-amount')?.value) || 92000));
+  const months = Math.min(12, Math.max(1, Math.round(Number(document.getElementById('cp-months')?.value) || 3)));
+  const rate = Math.max(1, Number(document.getElementById('cp-rate')?.value) || 12);
+  const protest = Math.max(50, Math.round(Number(document.getElementById('cp-protest')?.value) || 200));
+
+  const discountCost = Math.round(amount * (rate / 100) * (months / 12));
+  const netCash = amount - discountCost;
+  const colFee = Math.round(amount * 0.005);
+
+  let sellerSteps = [];
+  let buyerSteps = [];
+
+  // Step 1: Drawing/Acceptance
+  sellerSteps.push({
+    stage: `1. تحرير وقبول ${type}`,
+    debit: `من حـ/ أوراق القبض (أ.ق): ${fmt(amount)}`,
+    credit: `إلى حـ/ المشتري (منشأة الاتحاد): ${fmt(amount)}`
+  });
+  buyerSteps.push({
+    stage: `1. قبول ${type}`,
+    debit: `من حـ/ البائع (الدائن): ${fmt(amount)}`,
+    credit: `إلى حـ/ أوراق الدفع (أ.د): ${fmt(amount)}`
+  });
+
+  // Step 2: Action path
+  if (method === 'collection') {
+    sellerSteps.push({
+      stage: `2. الإرسال للتحصيل بالبنك`,
+      debit: `من حـ/ أ.ق برسم التحصيل: ${fmt(amount)}`,
+      credit: `إلى حـ/ أ.ق: ${fmt(amount)}`
+    });
+  } else if (method === 'discount') {
+    sellerSteps.push({
+      stage: `2. خصم (قطع) الورقة بالبنك`,
+      debit: `من مذكورين: حـ/ البنك (${fmt(netCash)})، حـ/ مصاريف خصم (${fmt(discountCost)})`,
+      credit: `إلى حـ/ أ.ق: ${fmt(amount)}`
+    });
+  } else if (method === 'endorse') {
+    sellerSteps.push({
+      stage: `2. تظهير الورقة لأحد الدائنين`,
+      debit: `من حـ/ الدائن المظهر إليه: ${fmt(amount)}`,
+      credit: `إلى حـ/ أ.ق: ${fmt(amount)}`
+    });
+  }
+
+  // Step 3: Outcome
+  if (outcome === 'paid') {
+    if (method === 'hold') {
+      sellerSteps.push({
+        stage: `3. تحصيل الورقة في الموعد`,
+        debit: `من حـ/ النقدية: ${fmt(amount)}`,
+        credit: `إلى حـ/ أ.ق: ${fmt(amount)}`
+      });
+    } else if (method === 'collection') {
+      sellerSteps.push({
+        stage: `3. إشعار البنك بالتحصيل`,
+        debit: `من مذكورين: حـ/ البنك (${fmt(amount - colFee)})، حـ/ عمولة تحصيل (${fmt(colFee)})`,
+        credit: `إلى حـ/ أ.ق برسم التحصيل: ${fmt(amount)}`
+      });
+    } else {
+      sellerSteps.push({
+        stage: `3. السداد في الموعد للبنك/الدائن`,
+        debit: `لا توجد قيود إضافية بدفاتر الساحب عند سداد المدين للورقة.`,
+        credit: `تم إقفال التزام التحصيل بنجاح.`
+      });
+    }
+    buyerSteps.push({
+      stage: `2. سداد قيمة الورقة في الموعد`,
+      debit: `من حـ/ أوراق الدفع (أ.د): ${fmt(amount)}`,
+      credit: `إلى حـ/ النقدية أو البنك: ${fmt(amount)}`
+    });
+  } else {
+    // Dishonored + protest + new note with delay interest
+    const creditTarget = method === 'collection' ? `حـ/ أ.ق برسم التحصيل (${fmt(amount)})` : method === 'discount' ? `حـ/ البنك (${fmt(amount)})` : method === 'endorse' ? `حـ/ الدائن المظهر إليه (${fmt(amount)})` : `حـ/ أ.ق (${fmt(amount)})`;
+    const newTotal = amount + protest + 300;
+    sellerSteps.push({
+      stage: `3. رفض ${type} ودفع البروتستو`,
+      debit: `من حـ/ منشأة الاتحاد (المدين): ${fmt(amount + protest)}`,
+      credit: `إلى مذكورين: ${creditTarget}، حـ/ النقدية بروتستو (${fmt(protest)})`
+    });
+    sellerSteps.push({
+      stage: `4. تحرير ورقة جديدة + فوائد تأخير (300 ج.م)`,
+      debit: `من حـ/ أ.ق الجديدة: ${fmt(newTotal)}`,
+      credit: `إلى مذكورين: حـ/ منشأة الاتحاد (${fmt(amount + protest)})، حـ/ فوائد تأخير دائنة (300)`
+    });
+
+    buyerSteps.push({
+      stage: `2. إثبات الرفض والبروتستو`,
+      debit: `من مذكورين: حـ/ أ.د (${fmt(amount)})، حـ/ م. بروتستو (${fmt(protest)})`,
+      credit: `إلى حـ/ البائع: ${fmt(amount + protest)}`
+    });
+    buyerSteps.push({
+      stage: `3. قبول ورقة جديدة بفوائد تأخير`,
+      debit: `من مذكورين: حـ/ البائع (${fmt(amount + protest)})، حـ/ فوائد تأخير مدينة (300)`,
+      credit: `إلى حـ/ أ.د الجديدة: ${fmt(newTotal)}`
+    });
+  }
+
+  const out = document.getElementById('cp-ledgers-output');
+  if (!out) return;
+
+  const renderCol = (title, badge, steps, cls) => `
+    <div class="workbench-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+        <strong>${title}</strong>
+        <span class="chip" data-status="${cls}">${badge}</span>
+      </div>
+      ${steps.map(s => `
+        <div style="border-top:1px solid var(--outline-variant);padding-top:var(--space-sm);display:grid;gap:var(--space-xs);">
+          <div style="font-weight:700;font-size:0.9rem;">${s.stage}</div>
+          <div class="debit-box" style="padding:var(--space-xs) var(--space-sm);font-size:0.88rem;">${s.debit}</div>
+          <div class="credit-box" style="padding:var(--space-xs) var(--space-sm);font-size:0.88rem;">${s.credit}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  out.innerHTML =
+    renderCol(`دفاتر الساحب / المستفيد (البائع)`, `أوراق قبض (أ.ق)`, sellerSteps, `ok`) +
+    renderCol(`دفاتر المسحوب عليه (المشتري)`, `أوراق دفع (أ.د)`, buyerSteps, `info`);
+}
+
+/* =========================================================
+   CH 7: FINANCIAL STATEMENTS LIVE BUILDER
+   ========================================================= */
+function updateFinancialStatements() {
+  const sales = Math.max(0, Number(document.getElementById('fs-sales')?.value) || 0);
+  const cogs = Math.max(0, Number(document.getElementById('fs-cogs')?.value) || 0);
+  const opex = Math.max(0, Number(document.getElementById('fs-opex')?.value) || 0);
+  const drawings = Math.max(0, Number(document.getElementById('fs-drawings')?.value) || 0);
+
+  const fixed = Math.max(0, Number(document.getElementById('fs-fixed')?.value) || 0);
+  const inventory = Math.max(0, Number(document.getElementById('fs-inventory')?.value) || 0);
+  const liabilities = Math.max(0, Number(document.getElementById('fs-liabilities')?.value) || 0);
+  const capital = Math.max(0, Number(document.getElementById('fs-capital')?.value) || 0);
+
+  const grossProfit = sales - cogs;
+  const netProfit = grossProfit - opex;
+  const finalEquity = capital - drawings + netProfit;
+  const totalRight = liabilities + finalEquity;
+  const cash = Math.max(0, totalRight - fixed - inventory);
+  const totalAssets = fixed + inventory + cash;
+  const balanced = totalAssets === totalRight;
+
+  const badge = document.getElementById('fs-balance-badge');
+  if (badge) {
+    badge.textContent = balanced ? `الميزانية متوازنة (${fmt(totalAssets)} = ${fmt(totalRight)})` : `فجوة: تحقق من الأصول مقابل الخصوم`;
+    badge.setAttribute('data-status', balanced ? 'ok' : 'alert');
+  }
+
+  const grid = document.getElementById('fs-output-grid');
+  if (!grid) return;
+
+  grid.innerHTML = `
+    <div class="statement-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h4 class="sub-title">قائمة الدخل</h4>
+        <span class="en-term">Income Statement</span>
+      </div>
+      <div class="statement-line"><span>صافي المبيعات (<bdi dir="ltr">Net Sales</bdi>)</span><span class="num-val">${fmt(sales)} ج.م</span></div>
+      <div class="statement-line"><span>(-) تكلفة البضاعة المباعة (<bdi dir="ltr">COGS</bdi>)</span><span class="num-val" style="color:var(--error);">(${fmt(cogs)}) ج.م</span></div>
+      <div class="statement-line" style="font-weight:700;"><span>(=) مجمل الربح (<bdi dir="ltr">Gross Profit</bdi>)</span><span class="num-val">${fmt(grossProfit)} ج.م</span></div>
+      <div class="statement-line"><span>(-) المصروفات التشغيلية والإهلاك</span><span class="num-val" style="color:var(--error);">(${fmt(opex)}) ج.م</span></div>
+      <div class="statement-total ${netProfit >= 0 ? 'debit-box' : 'equity-box'}">
+        <span>${netProfit >= 0 ? 'صافي الربح (يرحّل للمركز المالي)' : 'صافي الخسارة'}</span>
+        <span class="num-val">${fmt(netProfit)} ج.م</span>
+      </div>
+    </div>
+
+    <div class="statement-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h4 class="sub-title">قائمة المركز المالي (الميزانية)</h4>
+        <span class="en-term">Balance Sheet</span>
+      </div>
+      <strong style="color:var(--debit-text);font-size:0.9rem;">أولاً: الأصول (<bdi dir="ltr">Assets</bdi>)</strong>
+      <div class="statement-line"><span>صافي الأصول الثابتة</span><span class="num-val">${fmt(fixed)} ج.م</span></div>
+      <div class="statement-line"><span>البضاعة والمدينون</span><span class="num-val">${fmt(inventory)} ج.م</span></div>
+      <div class="statement-line"><span>النقدية بالصندوق والبنك</span><span class="num-val">${fmt(cash)} ج.م</span></div>
+      <div class="statement-total debit-box"><span>إجمالي الأصول</span><span class="num-val">${fmt(totalAssets)} ج.م</span></div>
+
+      <strong style="color:var(--credit-text);font-size:0.9rem;margin-top:var(--space-xs);">ثانياً: الالتزامات وحقوق الملكية</strong>
+      <div class="statement-line"><span>الالتزامات (دائنون وأوراق دفع)</span><span class="num-val">${fmt(liabilities)} ج.م</span></div>
+      <div class="statement-line"><span>رأس المال - المسحوبات + صافي الربح</span><span class="num-val">${fmt(finalEquity)} ج.م</span></div>
+      <div class="statement-total credit-box"><span>إجمالي الالتزامات وحقوق الملكية</span><span class="num-val">${fmt(totalRight)} ج.م</span></div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   CH 8: GAMIFIED QUIZ
+   ========================================================= */
+function filterQuizTopic() {
+  const val = document.getElementById('quiz-topic-filter')?.value || 'all';
+  filteredQuiz = val === 'all' ? [...QUIZ_QUESTIONS] : QUIZ_QUESTIONS.filter(q => q.topic === val);
+  currentQuizIdx = 0;
+  renderQuizQuestion();
+}
+
+function prevQuizQ() {
+  if (!filteredQuiz.length) return;
+  currentQuizIdx = (currentQuizIdx - 1 + filteredQuiz.length) % filteredQuiz.length;
+  renderQuizQuestion();
+}
+
+function nextQuizQ() {
+  if (!filteredQuiz.length) return;
+  currentQuizIdx = (currentQuizIdx + 1) % filteredQuiz.length;
+  renderQuizQuestion();
+}
+
+function selectQuizOption(optIdx) {
+  const q = filteredQuiz[currentQuizIdx];
+  if (!q) return;
+  const alreadyAnswered = appState.quizAnswers[q.id] !== undefined;
+  appState.quizAnswers[q.id] = optIdx;
+
+  if (!alreadyAnswered) {
+    if (optIdx === q.correct) {
+      appState.xp += 15;
+      appState.streak += 1;
+    } else {
+      appState.streak = 0;
+    }
+  }
+  saveState();
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const card = document.getElementById('quiz-card');
+  if (!card || !filteredQuiz.length) return;
+  const q = filteredQuiz[currentQuizIdx];
+  const chosen = appState.quizAnswers[q.id];
+  const answered = chosen !== undefined;
+
+  const optsHtml = q.opts.map((opt, idx) => {
+    let cls = `quiz-option`;
+    if (answered) {
+      if (idx === q.correct) cls += ` correct`;
+      else if (idx === chosen) cls += ` wrong`;
+    }
+    return `
+      <button type="button" class="${cls}" onclick="selectQuizOption(${idx})">
+        <span>${opt}</span>
+        ${answered && idx === q.correct ? '<span class="chip">صحيح</span>' : ''}
+      </button>
+    `;
+  }).join('');
+
+  let feedbackHtml = ``;
+  if (answered) {
+    const isOk = chosen === q.correct;
+    feedbackHtml = `
+      <div class="feedback-banner ${isOk ? 'ok' : 'err'}">
+        <strong>${isOk ? 'إجابة ممتازة! (+15 XP)' : 'إجابة غير صحيحة — راجع القاعدة المحاسبية:'}</strong>
+        <span>${q.exp}</span>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">
+      <span class="chip" data-status="info">السؤال ${currentQuizIdx + 1} من ${filteredQuiz.length}</span>
+      <span style="font-size:var(--label-size);color:var(--on-surface-variant);">الفصل المرتبط: ${q.topic.toUpperCase()}</span>
+    </div>
+    <h4 class="sub-title">${q.q}</h4>
+    <div style="display:grid;gap:var(--space-sm);">
+      ${optsHtml}
+    </div>
+    ${feedbackHtml}
+  `;
+}
+
+/* =========================================================
+   BOOT & INITIALIZATION
+   ========================================================= */
+function initDefaultData() {
+  if (!appState.eqHistory || appState.eqHistory.length === 0) {
+    appState.eqBalances = { cash: 40000, goods: 23000, machines: 0, liabilities: 23000, capital: 40000, netProfit: 0 };
+    appState.eqHistory = [
+      { desc: `رصيد افتتاحي متوازن (نقدية + بضاعة = دائنون + رأس مال)`, a: `+63,000`, l: `+23,000`, e: `+40,000` }
+    ];
+  }
+  if (!appState.journalEntries || appState.journalEntries.length === 0) {
+    appState.journalEntries = [
+      { debitAcc: `النقدية`, creditAcc: `المبيعات`, amount: 25000, desc: `بيع بضاعة نقداً` },
+      { debitAcc: `المشتريات`, creditAcc: `النقدية`, amount: 5600, desc: `شراء بضاعة بخصم تجاري 20%` }
+    ];
+  }
+}
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        appState = {
+          xp: Number(saved.xp) || 0,
+          streak: Number(saved.streak) || 0,
+          completedChapters: Array.isArray(saved.completedChapters) ? saved.completedChapters : [],
+          quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === 'object' ? saved.quizAnswers : {},
+          eqHistory: Array.isArray(saved.eqHistory) ? saved.eqHistory : [],
+          eqBalances: saved.eqBalances && typeof saved.eqBalances === 'object' ? saved.eqBalances : appState.eqBalances,
+          journalEntries: Array.isArray(saved.journalEntries) ? saved.journalEntries : []
+        };
+      }
+    }
+  } catch (e) {
+    // Fallback to clean initial state
+  }
+
+  initDefaultData();
+  selectAisStage('inputs');
+  renderAisDrill();
+  renderEquationUI();
+  renderJournalAndTAccounts();
+  updateCapitalWorkbench();
+  updateDepreciation();
+  updateCommercialPaper();
+  updateFinancialStatements();
+  renderQuizQuestion();
+  updateProgressUI();
+
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>

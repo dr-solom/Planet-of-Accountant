@@ -1,0 +1,3209 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>موسوعة الاقتصاد الجزئي التفاعلية — المنهج الكامل والمحاكاة التطبيقية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series & High-Contrast Domain Coding */
+      --data-1: #1f4e5f;        /* Demand: Deep Petrol Slate */
+      --data-2: #d99000;        /* Costs & Utility: Dossier Gold */
+      --data-3: #2b6e52;        /* Equilibrium: Civic Pine */
+      --data-4: #b84a39;        /* Supply: Brick Red */
+      --data-context: #c4bfb2;  /* Context lines and gridlines */
+
+      /* Domain Surface Tints */
+      --demand-tint: #eef5f7;
+      --supply-tint: #fcedea;
+      --eq-tint: #ebf5f0;
+      --cost-tint: #fbf4e4;
+      --error-tint: #fef3f2;
+      --gold-tag-bg: #f5e6c4;
+
+      /* Semantic UI */
+      --positive: #2b6e52;
+      --warning: #b84a39;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Amiri', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', 'Noto Sans Arabic', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.45rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: 0;
+      --label-tracking: 0;
+      --latin-tracking: 0.06em;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Masthead */
+    .masthead {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--section-rule);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-bar-start {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .en-term {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.9em;
+      letter-spacing: 0.01em;
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-md) 0;
+      line-height: 1.55;
+      max-width: 62ch;
+    }
+
+    .hero-lead {
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Progress & Color Legend Card in Hero */
+    .dossier-status-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .status-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-mini {
+      border-top: var(--section-rule);
+      padding-top: var(--space-xs);
+    }
+
+    .metric-mini-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .metric-mini-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--data-3);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .color-legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .domain-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      border: 1px solid transparent;
+    }
+    .domain-chip--demand { background: var(--demand-tint); color: var(--data-1); border-color: var(--data-1); }
+    .domain-chip--supply { background: var(--supply-tint); color: var(--data-4); border-color: var(--data-4); }
+    .domain-chip--eq { background: var(--eq-tint); color: var(--data-3); border-color: var(--data-3); }
+    .domain-chip--cost { background: var(--cost-tint); color: var(--tertiary); border-color: var(--data-2); }
+
+    .dot-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot-demand { background: var(--data-1); }
+    .dot-supply { background: var(--data-4); }
+    .dot-eq { background: var(--data-3); }
+    .dot-cost { background: var(--data-2); }
+
+    /* Navigation Bar */
+    .chapter-nav {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .chapter-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .nav-pill--tool {
+      background: var(--gold-tag-bg);
+      color: var(--tertiary);
+      border-color: var(--data-2);
+    }
+    .nav-pill--tool:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--secondary); border-color: var(--secondary); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn--secondary:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .btn--gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline);
+    }
+    .btn--gold:hover {
+      background: var(--gold-tag-bg);
+    }
+
+    .btn--danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Section Headings */
+    .chapter-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .section-head-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .chapter-deck {
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Adaptive Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid--wide {
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+    }
+
+    /* Lesson Cards with Progressive Disclosure */
+    .lesson-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-top: 4px solid var(--outline);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .lesson-card--demand { border-top-color: var(--data-1); }
+    .lesson-card--supply { border-top-color: var(--data-4); }
+    .lesson-card--eq { border-top-color: var(--data-3); }
+    .lesson-card--cost { border-top-color: var(--data-2); }
+
+    .lesson-card.is-mastered {
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 1px var(--data-3);
+    }
+
+    .card-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .card-summary {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    .key-equation-strip {
+      background: var(--surface-container);
+      border-right: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .card-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .expand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .expand-btn:hover { background: var(--surface-container-high); }
+    .expand-btn[aria-expanded="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .expand-btn svg {
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .expand-btn[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .mastery-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .mastery-btn:hover { border-color: var(--data-3); color: var(--data-3); }
+    .mastery-btn.active {
+      background: var(--eq-tint);
+      color: var(--data-3);
+      border-color: var(--data-3);
+    }
+
+    /* Full Unabridged Explanation Drawer */
+    .full-explanation {
+      display: none;
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-xs);
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .full-explanation.is-open {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .detail-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      display: inline-block;
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-right: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    /* Math formulas & fractions */
+    .math-box {
+      direction: ltr;
+      unicode-bidi: isolate;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      overflow-x: auto;
+    }
+
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2rem;
+    }
+    .math-frac > span:first-child {
+      border-bottom: 1.5px solid var(--on-surface);
+      padding: 0 0.35rem 0.15rem;
+    }
+    .math-frac > span:last-child {
+      padding: 0.15rem 0.35rem 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    table.briefing-table th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: right;
+      padding: 0.65rem 0.75rem;
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+
+    table.briefing-table td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.briefing-table tr.row-eq {
+      background: var(--eq-tint);
+      font-weight: 700;
+      color: var(--data-3);
+    }
+    table.briefing-table tr.row-selected {
+      background: var(--gold-tag-bg);
+      font-weight: 700;
+    }
+
+    /* Interactive Figure / Simulator Panels */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .sim-controls {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .preset-btn {
+      min-height: 44px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--outline); background: var(--surface-container-high); }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .kpi-tile--demand { border-top-color: var(--data-1); }
+    .kpi-tile--supply { border-top-color: var(--data-4); }
+    .kpi-tile--eq { border-top-color: var(--data-3); }
+    .kpi-tile--cost { border-top-color: var(--data-2); }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .kpi-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.55rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .chart-container {
+      width: 100%;
+      min-height: 360px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      border-right: 4px solid var(--data-3);
+      background: var(--eq-tint);
+      color: var(--data-3);
+    }
+    .status-banner--surplus {
+      border-right-color: var(--data-4);
+      background: var(--supply-tint);
+      color: var(--data-4);
+    }
+    .status-banner--shortage {
+      border-right-color: var(--data-1);
+      background: var(--demand-tint);
+      color: var(--data-1);
+    }
+
+    /* Calculator Mode Switcher */
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .mode-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .calc-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .step-breakdown {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Quiz Section */
+    .quiz-shell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .quiz-question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-option-btn {
+      min-height: 48px;
+      padding: 0.7rem 1rem;
+      text-align: right;
+      font-size: 0.95rem;
+      font-weight: 500;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-option-btn.is-correct {
+      background: var(--eq-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-option-btn.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-right: 4px solid var(--positive);
+      background: var(--eq-tint);
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback.is-wrong {
+      border-right-color: var(--error);
+      background: var(--error-tint);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-grid, .sim-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .lesson-card, .figure-card, .quiz-question-card {
+        padding: var(--space-md);
+      }
+      .chart-container {
+        min-height: 280px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER / DOSSIER MASTHEAD -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">مرجع تفاعلي شامل</span>
+          <span class="dossier-meta">مبادئ الاقتصاد الجزئي <bdi dir="ltr">(Microeconomics)</bdi> — الفصول الستة والنماذج الرياضية</span>
+        </div>
+        <div class="dossier-bar-start">
+          <span class="dossier-meta mono-num" id="header-progress-text">الإنجاز: 0 / 15 درساً</span>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="title">موسوعة الاقتصاد الجزئي التفاعلية</h1>
+          <p class="standfirst">من الندرة النسبية وتوازن السوق إلى منحنيات السواء، وتكاليف الإنتاج، وهياكل المنافسة والاحتكار.</p>
+          <p class="hero-lead">دليل دراسي متكامل يجمع ملخصات مركزة مع شروحات أكاديمية كاملة قابلة للتوسيع في كل بطاقة، مدعوماً بمحاكٍ بياني حي للطلب والعرض، وحاسبات تفاعلية للمرونة والتكاليف، وأمثلة رقمية محلولة خطوة بخطوة، وبنك أسئلة تفاعلي.</p>
+        </div>
+
+        <aside class="dossier-status-panel" aria-label="لوحة التقدم والترميز اللوني">
+          <div class="status-metrics">
+            <div class="metric-mini">
+              <span class="metric-mini-label">الدروس المتقنة</span>
+              <span class="metric-mini-val mono-num" id="stat-mastered">0 / 15</span>
+            </div>
+            <div class="metric-mini">
+              <span class="metric-mini-label">نتيجة الاختبار</span>
+              <span class="metric-mini-val mono-num" id="stat-quiz-score">0 / 10</span>
+            </div>
+          </div>
+          <div>
+            <div class="control-label-row" style="margin-bottom: var(--space-xs);">
+              <span class="metric-mini-label">مؤشر الاستيعاب الكلي</span>
+              <span class="metric-mini-label mono-num" id="stat-progress-pct">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progressbar">
+              <div class="progress-fill" id="overall-progress-fill"></div>
+            </div>
+          </div>
+          <div class="color-legend-strip" aria-label="دليل الألوان المعياري">
+            <span class="domain-chip domain-chip--demand"><span class="dot-swatch dot-demand"></span>الطلب <bdi dir="ltr">Demand</bdi></span>
+            <span class="domain-chip domain-chip--supply"><span class="dot-swatch dot-supply"></span>العرض <bdi dir="ltr">Supply</bdi></span>
+            <span class="domain-chip domain-chip--eq"><span class="dot-swatch dot-eq"></span>التوازن <bdi dir="ltr">Equilibrium</bdi></span>
+            <span class="domain-chip domain-chip--cost"><span class="dot-swatch dot-cost"></span>التكاليف والمنفعة <bdi dir="ltr">Costs &amp; Utility</bdi></span>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- CHAPTER NAVIGATION & GLOBAL CONTROLS -->
+    <nav class="chapter-nav" aria-label="فهرس الفصول والأدوات">
+      <div class="chapter-links">
+        <a class="nav-pill" href="#ch1">1. المشكلة الاقتصادية</a>
+        <a class="nav-pill" href="#ch2">2. الطلب والعرض والتوازن</a>
+        <a class="nav-pill nav-pill--tool" href="#sim-eq">محاكي السوق الحي</a>
+        <a class="nav-pill" href="#ch3">3. المرونة</a>
+        <a class="nav-pill nav-pill--tool" href="#calc-elasticity">حاسبة المرونة</a>
+        <a class="nav-pill" href="#ch4">4. المستهلك والسواء</a>
+        <a class="nav-pill" href="#ch5">5. الإنتاج والتكاليف</a>
+        <a class="nav-pill nav-pill--tool" href="#calc-costs">حاسبة التكاليف</a>
+        <a class="nav-pill" href="#ch6">6. هياكل السوق</a>
+        <a class="nav-pill nav-pill--tool" href="#quiz-section">الاختبار التقييمي</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn btn--secondary" onclick="toggleAllLessons(true)">توسيع جميع الشروحات</button>
+        <button type="button" class="btn btn--secondary" onclick="toggleAllLessons(false)">طي جميع الشروحات</button>
+        <button type="button" class="btn btn--secondary" id="btn-reset-all" onclick="resetAllProgress(this)">إعادة ضبط التقدم</button>
+      </div>
+    </nav>
+
+    <!-- =====================================================
+         CHAPTER 1: INTRODUCTION & THE ECONOMIC PROBLEM
+    ===================================================== -->
+    <section id="ch1" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">الفصل الأول</span>
+          <span class="dossier-meta">مدخل إلى علم الاقتصاد <bdi dir="ltr">Introduction &amp; Scarcity</bdi></span>
+        </div>
+        <span class="index-num">01</span>
+      </div>
+      <div class="section-head-block">
+        <h2 class="chapter-title">الندرة النسبية تصنع المشكلة الاقتصادية وتفرض الاختيار والتضحية</h2>
+        <p class="chapter-deck">كيف يعالج علم الاقتصاد الجزئي التوفيق بين الحاجات البشرية المتجددة والموارد المحدودة ذات الاستخدامات البديلة عبر النظم الاقتصادية المختلفة.</p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Card 1.1 -->
+        <article class="lesson-card" id="card-c1-1">
+          <div class="card-top-row">
+            <span class="index-num">1.1</span>
+            <span class="domain-chip domain-chip--eq">مفاهيم أساسية <bdi dir="ltr">Microeconomics</bdi></span>
+          </div>
+          <h3 class="card-title">تعريف علم الاقتصاد والنظرية الاقتصادية</h3>
+          <p class="card-summary">علم اجتماعي يدرس سلوك الإنسان والمجتمع في تنسيق الحاجات اللانهائية مع الموارد النادرة ذات الاستخدامات البديلة، ويُختبر بصلاحيته للتنبؤ.</p>
+          <div class="key-equation-strip">
+            <span>معيار صلاحية النظرية = <strong>القدرة على التنبؤ بالسلوك الاقتصادي</strong></span>
+          </div>
+          <div class="card-controls-row">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="exp-c1-1" onclick="toggleExplanation('c1-1', this)">
+              <span>عرض الشرح المفصل الكامل</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="mastery-btn" id="mbtn-c1-1" onclick="toggleMastered('c1-1')">
+              <span>تمت المذاكرة</span>
+            </button>
+          </div>
+          <div class="full-explanation" id="exp-c1-1">
+            <div class="detail-block">
+              <span class="detail-label">التعريفات المرجعية في الفكر الاقتصادي</span>
+              <ul class="detail-list">
+                <li><strong>تعريف بيجو <bdi dir="ltr">(A. C. Pigou)</bdi>:</strong> هو العلم الذي يعمل على تحقيق الرفاهية الاقتصادية <bdi dir="ltr">(Economic Welfare)</bdi> للأفراد والمجتمع.</li>
+                <li><strong>تعريف ليونيل روبنز <bdi dir="ltr">(Lionel Robbins)</bdi>:</strong> هو العلم الذي يدرس سلوك الإنسان عندما يسعى لإشباع حاجاته المتعددة من خلال موارد محدودة ولها استخدامات بديلة وذات ندرة نسبية (وجود الشيء مع عدم كفايته).</li>
+                <li><strong>التعريف الجامع للاقتصاد الجزئي <bdi dir="ltr">(Microeconomics)</bdi>:</strong> علم اجتماعي يدرس كيفية تنسيق الإنسان أو المجتمع بين حاجاته ورغباته غير المحدودة وموارده المحدودة والنادرة من ناحية أخرى، مع التركيز على الوحدات الفردية كالمستهلك والمنتج وسوق السلعة الواحدة.</li>
+              </ul>
+            </div>
+            <div class="aside-box">
+              <strong>النظرية الاقتصادية ومعيار صلاحيتها:</strong> تُعرّف النظرية الاقتصادية <bdi dir="ltr">(Economic Theory)</bdi> بأنها عدد من التعميمات المتعلقة بنشاط الإنسان الإنتاجي أو الاستهلاكي. ويتمثل <strong>معيار صلاحية النظرية</strong> في مقدرتها على التنبؤ بالسلوك الاقتصادي موضوع النظرية، وليس مجرد وصف الواقع القائم.
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 1.2 -->
+        <article class="lesson-card lesson-card--cost" id="card-c1-2">
+          <div class="card-top-row">
+            <span class="index-num">1.2</span>
+            <span class="domain-chip domain-chip--cost">الندرة والاختيار <bdi dir="ltr">Scarcity &amp; Opportunity Cost</bdi></span>
+          </div>
+          <h3 class="card-title">المشكلة الاقتصادية وأركانها الثلاثة</h3>
+          <p class="card-summary">تنشأ المشكلة الاقتصادية بسبب الندرة النسبية للموارد مقابل الحاجات اللانهائية، وترتكز على: الندرة، والاختيار، والتضحية.</p>
+          <div class="key-equation-strip">
+            <span>أركان المشكلة = <strong>الندرة النسبية + الاختيار + التضحية (الفرصة البديلة)</strong></span>
+          </div>
+          <div class="card-controls-row">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="exp-c1-2" onclick="toggleExplanation('c1-2', this)">
+              <span>عرض الشرح المفصل الكامل</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="mastery-btn" id="mbtn-c1-2" onclick="toggleMastered('c1-2')">
+              <span>تمت المذاكرة</span>
+            </button>
+          </div>
+          <div class="full-explanation" id="exp-c1-2">
+            <div class="detail-block">
+              <span class="detail-label">أصل المشكلة الاقتصادية</span>
+              <p>تنشأ المشكلة الاقتصادية بسبب <strong>الندرة النسبية <bdi dir="ltr">(Relative Scarcity)</bdi></strong> في الموارد الاقتصادية (عناصر الإنتاج) وتعدد حاجات الأفراد والمجتمع المراد إشباعها. فالمشكلة ليست ندرة مطلقة؛ إذ قد توجد الموارد بكميات هائلة عند النظر إليها بشكل مجرد، لكن عند مقارنتها بالحاجات البشرية اللانهائية تظهر الندرة النسبية. ولو كانت الموارد المتاحة موازية لجميع الحاجات لما برزت المشكلة الاقتصادية.</p>
+              <ul class="detail-list">
+                <li><strong>تصنيف الحاجات:</strong> تنقسم الحاجات من حيث طبيعتها إلى حاجات مادية (كالغذاء والكساء) وحاجات غير مادية (كالتعليم والأمن والترفيه).</li>
+                <li><strong>أركان المشكلة الاقتصادية الثلاثة:</strong>
+                  <ol>
+                    <li><strong>الندرة <bdi dir="ltr">(Scarcity)</bdi>:</strong> عدم كفاية الموارد المتاحة لإشباع كافة الحاجات.</li>
+                    <li><strong>الاختيار <bdi dir="ltr">(Choice)</bdi>:</strong> اضطرار الفرد والمجتمع لاختيار الحاجات الأكثر أولوية وتوجيه الموارد ذات الاستخدامات البديلة نحوها.</li>
+                    <li><strong>التضحية <bdi dir="ltr">(Sacrifice / Opportunity Cost)</bdi>:</strong> تضحية الفرد أو المجتمع بالبدائل الأخرى عند اختيار بديل معين (تكلفة الفرصة البديلة = قيمة أفضل بديل تمت التضحية به).</li>
+                  </ol>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 1.3 -->
+        <article class="lesson-card lesson-card--demand" id="card-c1-3">
+          <div class="card-top-row">
+            <span class="index-num">1.3</span>
+            <span class="domain-chip domain-chip--demand">الزمن والتحليل <bdi dir="ltr">Flow vs. Stock</bdi></span>
+          </div>
+          <h3 class="card-title">الفرق بين التيار والرصيد (الاستثمار ورأس المال)</h3>
+          <p class="card-summary">التيار متغير يُقاس خلال فترة زمنية محددة، بينما الرصيد كمية ثابتة تُقاس في لحظة زمنية معينة، والاستثمار هو التغير في رصيد رأس المال.</p>
+          <div class="key-equation-strip">
+            <span>صافي التغير في الرصيد = <strong>تدفق الاستثمار − إهلاك رأس المال</strong></span>
+          </div>
+          <div class="card-controls-row">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="exp-c1-3" onclick="toggleExplanation('c1-3', this)">
+              <span>عرض الشرح المفصل الكامل</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="mastery-btn" id="mbtn-c1-3" onclick="toggleMastered('c1-3')">
+              <span>تمت المذاكرة</span>
+            </button>
+          </div>
+          <div class="full-explanation" id="exp-c1-3">
+            <div class="detail-block">
+              <span class="detail-label">التمييز الدقيق وتطبيقه الاقتصادي</span>
+              <ul class="detail-list">
+                <li><strong>التيار / التدفق <bdi dir="ltr">(Flow)</bdi>:</strong> يعني التغير الحاصل خلال فترة زمنية معينة (مثل: الدخل الشهري، الاستهلاك السنوي، أو تدفق الاستثمار).</li>
+                <li><strong>الرصيد <bdi dir="ltr">(Stock)</bdi>:</strong> يعني كمية ثابتة مقاسة في وقت محدد أو لحظة زمنية معينة (مثل: رصيد رأس المال في 31 ديسمبر، أو الثروة).</li>
+                <li><strong>العلاقة بين الاستثمار ورأس المال:</strong> الاستثمار هو التغير في رصيد رأس المال. يمكن زيادة رصيد رأس المال عن طريق زيادة التدفق في الاستثمار في السلع الرأسمالية خلال فترة زمنية معينة؛ فكلما زاد تدفق الاستثمار بمعدل يفوق إهلاك رأس المال <bdi dir="ltr">(Capital Depreciation)</bdi> زاد رصيد المجتمع من رأس المال، والعكس صحيح.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 1.4 -->
+        <article class="lesson-card lesson-card--eq" id="card-c1-4">
+          <div class="card-top-row">
+            <span class="index-num">1.4</span>
+            <span class="domain-chip domain-chip--eq">النظم الاقتصادية <bdi dir="ltr">Economic Systems</bdi></span>
+          </div>
+          <h3 class="card-title">حل المشكلة الاقتصادية في النظم الاقتصادية</h3>
+          <p class="card-summary">مقارنة بين النظام الرأسمالي (السوق والملكية الخاصة)، والنظام الاشتراكي (الملكية الجماعية والتخطيط المركزي)، والنظام الإسلامي.</p>
+          <div class="key-equation-strip">
+            <span>الأسئلة الأساسية: <strong>ماذا ننتج؟ كيف ننتج؟ لمن ننتج؟</strong></span>
+          </div>
+          <div class="card-controls-row">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="exp-c1-4" onclick="toggleExplanation('c1-4', this)">
+              <span>عرض الشرح المفصل الكامل</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="mastery-btn" id="mbtn-c1-4" onclick="toggleMastered('c1-4')">
+              <span>تمت المذاكرة</span>
+            </button>
+          </div>
+          <div class="full-explanation" id="exp-c1-4">
+            <div class="table-wrap">
+              <table class="briefing-table">
+                <thead>
+                  <tr>
+                    <th>النظام الاقتصادي</th>
+                    <th>شكل الملكية</th>
+                    <th>آلية اتخاذ القرار</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>النظام الرأسمالي <bdi dir="ltr">(Capitalism)</bdi></strong></td>
+                    <td>ملكية خاصة لعناصر الإنتاج وحرية التملك</td>
+                    <td>آلية السوق والأسعار <bdi dir="ltr">(Price Mechanism)</bdi> وتفاعل الطلب والعرض</td>
+                  </tr>
+                  <tr>
+                    <td><strong>النظام الاشتراكي <bdi dir="ltr">(Socialism)</bdi></strong></td>
+                    <td>ملكية جماعية/تعاونية (خاصة في الزراعة والإسكان)؛ وتقتصر ملكية الفرد على السلع الاستهلاكية فقط</td>
+                    <td>لجان تخطيط مركزية تشكلها الحكومة <bdi dir="ltr">(Central Planning)</bdi> وليس نظام السوق</td>
+                  </tr>
+                  <tr>
+                    <td><strong>النظام الإسلامي <bdi dir="ltr">(Islamic System)</bdi></strong></td>
+                    <td>الملكية وظيفة اجتماعية يُشترط حسن استخدامها ومقاومة سوء استغلالها</td>
+                    <td>التوازن بين المصلحة الفردية والجماعية عبر ضوابط آلية الأسعار وتوزيع الدخل</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CHAPTER 2: DEMAND, SUPPLY & MARKET EQUILIBRIUM
+    ===================================================== -->
+    <section id="ch2" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">الفصل الثاني</span>
+          <span class="dossier-meta">آلية السوق <bdi dir="ltr">Demand, Supply &amp; Equilibrium</bdi></span>
+        </div>
+        <span class="index-num">02</span>
+      </div>
+      <div class="section-head-block">
+        <h2 class="chapter-title">بتلاقي قوى الطلب والعرض يتحدد السعر التوازني وينعدم الفائض والعجز</h2>
+        <p class="chapter-deck">دراسة قوانين الطلب والعرض، محدداتهما التي تنقل المنحنيات، وشروط تحقق التوازن جدولياً وبيانياً وجبرياً.</p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Card 2.1 -->
+        <article class="lesson-card lesson-card--demand" id="card-c2-1">
+          <div class="card-top-row">
+            <span class="index-num">2.1</span>
+            <span class="domain-chip domain-chip--demand">الطلب <bdi dir="ltr">Demand (D)</bdi></span>
+          </div>
+          <h3 class="card-title">الطلب وقانونه ومحدداته</h3>
+          <p class="card-summary">الكميات التي يرغب المستهلكون ويستطيعون شراءها عند أسعار مختلفة. يربط قانون الطلب السعر بالكمية المطلوبة بعلاقة عكسية.</p>
+          <div class="key-equation-strip">
+            <span>قانون الطلب: <strong><bdi dir="ltr">↑ P ⇒ ↓ Qd</bdi></strong> (بثبات العوامل الأخرى)</span>
+          </div>
+          <div class="card-controls-row">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="exp-c2-1" onclick="toggleExplanation('c2-1', this)">
+              <span>عرض الشرح المفصل الكامل</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="mastery-btn" id="mbtn-c2-1" onclick="toggleMastered('c2-1')">
+              <span>تمت المذاكرة</span>
+            </button>
+          </div>
+          <div class="full-explanation" id="exp-c2-1">
+            <div class="detail-block">
+              <span class="detail-label">التحرك على المنحنى مقابل انتقال المنحنى</span>
+              <ul class="detail-list">
+                <li><strong>التحرك على نفس منحنى الطلب:</strong> يحدث فقط نتيجة تغير <strong>سعر السلعة نفسها</strong> (تغير في الكمية المطلوبة).</li>
+                <li><strong>انتقال منحنى الطلب بالكامل <bdi dir="ltr">(Shift in Demand)</bdi>:</strong> ينتقل المنحنى <strong>لليمين</strong> (زيادة الطلب) أو <strong>لليسار</strong> (نقص الطلب) عند تغير أي من محددات الطلب غير السعرية:
+                  <ul>
+                    <li>دخل المستهلك (يزيد الطلب للسلع العادية ويقل للسلع الدنيا).</li>
+                    <li>أسعار السلع المرتبطة: ارتفاع سعر <strong>السلعة البديلة</strong> يزيد الطلب على السلعة الأصلية؛ بينما ارتفاع سعر <strong>السلعة المكملة</strong> يخفض الطلب عليها.</li>
+                    <li>أذواق المستهلكين وتفضيلاتهم، وعدد المشترين، والتوقعات المستقبلية للأسعار.</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2.2 -->
+        <article class="lesson-card lesson-card--supply" id="card-c2-2">
+          <div class="card-top-row">
+            <span class="index-num">2.2</span>
+            <span class="domain-chip domain-chip--supply">العرض <bdi dir="ltr">Supply (S)</bdi></span>
+          </div>
+          <h3 class="card-title">العرض وقانونه ومحدداته</h3>
+          <p class="card-summary">الكميات التي يرغب المنتجون ويستطيعون عرضها للبيع عند أسعار مختلفة. يربط قانون العرض السعر بالكمية المعروضة بعلاقة طردية.</p>
+          <div class="key-equation-strip">
+            <span>قانون العرض: <strong><bdi dir="ltr">↑ P ⇒ ↑ Qs</bdi></strong> (بثبات العوامل الأخرى)</span>
+          </div>
+          <div class="card-controls-row">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="exp-c2-2" onclick="toggleExplanation('c2-2', this)">
+              <span>عرض الشرح المفصل الكامل</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="mastery-btn" id="mbtn-c2-2" onclick="toggleMastered('c2-2')">
+              <span>تمت المذاكرة</span>
+            </button>
+          </div>
+          <div class="full-explanation" id="exp-c2-2">
+            <div class="detail-block">
+              <span class="detail-label">محددات انتقال منحنى العرض</span>
+              <ul class="detail-list">
+                <li><strong>أسعار عناصر الإنتاج:</strong> ارتفاع أجور العمال أو أسعار الخامات يرفع التكلفة وينقل منحنى العرض <strong>لليسار</strong> (نقص العرض).</li>
+                <li><strong>المستوى التكنولوجي <bdi dir="ltr">(Technology)</bdi>:</strong> التقدم التقني يخفض تكلفة الوحدة وينقل منحنى العرض <strong>لليمين</strong> (زيادة العرض).</li>
+                <li><strong>الضرائب والإعانات:</strong> فرض الضرائب ينقل العرض لليسار، بينما منح الإعانات الإنتاجية ينقله لليمين.</li>
+                <li><strong>عدد المنتجين في السوق:</strong> دخول شركات جديدة ينقل منحنى عرض السوق لليمين.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2.3 -->
+        <article class="lesson-card lesson-card--eq" id="card-c2-3">
+          <div class="card-top-row">
+            <span class="index-num">2.3</span>
+            <span class="domain-chip domain-chip--eq">التوازن <bdi dir="ltr">Market Equilibrium</bdi></span>
+          </div>
+          <h3 class="card-title">شروط التوازن، الفائض والعجز، والمثال التطبيقي</h3>
+          <p class="card-summary">يتحقق التوازن عند تقاطع منحنى الطلب مع العرض، حيث تتساوى الكمية المطلوبة مع المعروضة ويكون فائض أو عجز السوق مساوياً للصفر.</p>
+          <div class="key-equation-strip">
+            <span>شرط التوازن: <strong class="mono-num"><bdi dir="ltr">Qs = Qd</bdi></strong> &nbsp;|&nbsp; الفائض أو العجز = <strong class="mono-num"><bdi dir="ltr">Qs − Qd = 0</bdi></strong></span>
+          </div>
+          <div class="card-controls-row">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="exp-c2-3" onclick="toggleExplanation('c2-3', this)">
+              <span>عرض الشرح المفصل الكامل</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="mastery-btn" id="mbtn-c2-3" onclick="toggleMastered('c2-3')">
+              <span>تمت المذاكرة</span>
+            </button>
+          </div>
+          <div class="full-explanation" id="exp-c2-3">
+            <div class="detail-block">
+              <span class="detail-label">مثال الكتاب المحلول خطوة بخطوة (نقطة التوازن <bdi dir="ltr">C</bdi>)</span>
+              <p>يتحقق التوازن جدولياً عند النقطة <strong>C</strong> حيث السعر التوازني <span class="mono-num"><bdi dir="ltr">P* = 6</bdi></span> والكمية التوازنية <span class="mono-num"><bdi dir="ltr">Q* = 15</bdi></span>. وباستخدام المعادلة: <strong>الفائض أو العجز في السوق = الكمية المعروضة − الكمية المطلوبة</strong>، نحصل على جدول السوق التالي:</p>
+              <div class="table-wrap">
+                <table class="briefing-table">
+                  <thead>
+                    <tr>
+                      <th>النقطة</th>
+                      <th>السعر <bdi dir="ltr">(P)</bdi></th>
+                      <th>الكمية المطلوبة <bdi dir="ltr">(Qd)</bdi></th>
+                      <th>الكمية المعروضة <bdi dir="ltr">(Qs)</bdi></th>
+                      <th>الفائض / العجز <bdi dir="ltr">(Qs − Qd)</bdi></th>
+                      <th>حالة السوق واتجاه السعر</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>A</td><td class="mono-num">2</td><td class="mono-num">23</td><td class="mono-num">7</td><td class="mono-num"><bdi dir="ltr">-16</bdi></td><td>فائض طلب (عجز) — يرتفع السعر</td>
+                    </tr>
+                    <tr>
+                      <td>B</td><td class="mono-num">4</td><td class="mono-num">19</td><td class="mono-num">11</td><td class="mono-num"><bdi dir="ltr">-8</bdi></td><td>فائض طلب (عجز) — يرتفع السعر</td>
+                    </tr>
+                    <tr class="row-eq">
+                      <td>C (التوازن)</td><td class="mono-num">6</td><td class="mono-num">15</td><td class="mono-num">15</td><td class="mono-num">0</td><td>توازن السوق — استقرار السعر</td>
+                    </tr>
+                    <tr>
+                      <td>D</td><td class="mono-num">8</td><td class="mono-num">11</td><td class="mono-num">19</td><td class="mono-num"><bdi dir="ltr">+8</bdi></td><td>فائض عرض — ينخفض السعر</td>
+                    </tr>
+                    <tr>
+                      <td>E</td><td class="mono-num">10</td><td class="mono-num">7</td><td class="mono-num">23</td><td class="mono-num"><bdi dir="ltr">+16</bdi></td><td>فائض عرض — ينخفض السعر</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="aside-box">
+              <strong>تغير الطلب والعرض معاً:</strong> هناك عدد لا نهائي من الحالات عند تغير ظروف العرض والطلب معاً، ويتوقف أثر التغير على سعر وكمية التوازن على ثلاثة عوامل: <strong>1. ميل منحنى الطلب والعرض</strong>، <strong>2. نسبة التغيرات في العرض والطلب</strong>، و<strong>3. اتجاه التغيرات ذاتها</strong>.
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE TOOL 1: SUPPLY & DEMAND GRAPH SIMULATOR -->
+      <div id="sim-eq" class="figure-card">
+        <div class="card-top-row">
+          <div>
+            <span class="dossier-pill">محاكاة تفاعلية حية</span>
+            <h3 class="card-title" style="margin-top: var(--space-xs);">محاكي منحنيات الطلب والعرض وتوازن السوق</h3>
+          </div>
+          <button type="button" class="btn btn--secondary" onclick="resetEqSimulator()">إرجاع إلى توازن الكتاب <bdi dir="ltr">(P*=6, Q*=15)</bdi></button>
+        </div>
+        <p style="margin: 0; color: var(--on-surface-variant);">حرّك منزلقات إزاحة الطلب والعرض أو غيّر السعر السوقي المفروض لمشاهدة انتقال المنحنيات، وتغير السعر والكمية التوازنية، وظهور مناطق الفائض والعجز لحظياً.</p>
+
+        <div class="sim-layout">
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="slider-d-shift" style="color: var(--data-1);">إزاحة منحنى الطلب <bdi dir="ltr">(ΔD)</bdi></label>
+                <span class="mono-num" id="val-d-shift">0</span>
+              </div>
+              <input type="range" id="slider-d-shift" min="-8" max="8" step="1" value="0" oninput="onEqControlChange()">
+              <div class="preset-row">
+                <button type="button" class="preset-btn" onclick="applyEqPreset(6, 0, null)">ارتفاع الدخل (+طلب)</button>
+                <button type="button" class="preset-btn" onclick="applyEqPreset(-6, 0, null)">بديل أرخص (−طلب)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="slider-s-shift" style="color: var(--data-4);">إزاحة منحنى العرض <bdi dir="ltr">(ΔS)</bdi></label>
+                <span class="mono-num" id="val-s-shift">0</span>
+              </div>
+              <input type="range" id="slider-s-shift" min="-8" max="8" step="1" value="0" oninput="onEqControlChange()">
+              <div class="preset-row">
+                <button type="button" class="preset-btn" onclick="applyEqPreset(0, 6, null)">تطور تقني (+عرض)</button>
+                <button type="button" class="preset-btn" onclick="applyEqPreset(0, -6, null)">ارتفاع التكلفة (−عرض)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="slider-mkt-price" style="color: var(--data-3);">اختبار سعر سوقي محدد <bdi dir="ltr">(P)</bdi></label>
+                <span class="mono-num" id="val-mkt-price">6.0</span>
+              </div>
+              <input type="range" id="slider-mkt-price" min="1" max="12" step="0.5" value="6" oninput="onEqPriceSlider()">
+              <div class="preset-row">
+                <button type="button" class="preset-btn" onclick="snapToNewEquilibrium()">ضبط على التوازن الجديد <bdi dir="ltr">(P*)</bdi></button>
+                <button type="button" class="preset-btn" onclick="applyEqPreset(4, -4, null)">صدمة مزدوجة (+D, −S)</button>
+              </div>
+            </div>
+
+            <div id="eq-status-banner" class="status-banner">
+              السوق في حالة توازن تام: الكمية المعروضة تساوي الكمية المطلوبة (الفائض/العجز = 0).
+            </div>
+
+            <div class="table-wrap">
+              <table class="briefing-table" id="sim-eq-table">
+                <thead>
+                  <tr>
+                    <th><bdi dir="ltr">P</bdi></th>
+                    <th><bdi dir="ltr">Qd</bdi></th>
+                    <th><bdi dir="ltr">Qs</bdi></th>
+                    <th><bdi dir="ltr">Qs − Qd</bdi></th>
+                  </tr>
+                </thead>
+                <tbody id="sim-eq-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Graph & Live KPIs -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="kpi-strip">
+              <div class="kpi-tile kpi-tile--eq">
+                <span class="kpi-label">السعر التوازني الجديد <bdi dir="ltr">(P*)</bdi></span>
+                <span class="kpi-val mono-num" id="kpi-eq-p">6.00</span>
+              </div>
+              <div class="kpi-tile kpi-tile--eq">
+                <span class="kpi-label">الكمية التوازنية الجديدة <bdi dir="ltr">(Q*)</bdi></span>
+                <span class="kpi-val mono-num" id="kpi-eq-q">15.00</span>
+              </div>
+              <div class="kpi-tile kpi-tile--demand">
+                <span class="kpi-label">المطلوب عند <bdi dir="ltr">P</bdi> المختار</span>
+                <span class="kpi-val mono-num" id="kpi-mkt-qd">15.00</span>
+              </div>
+              <div class="kpi-tile kpi-tile--supply">
+                <span class="kpi-label">المعروض عند <bdi dir="ltr">P</bdi> المختار</span>
+                <span class="kpi-val mono-num" id="kpi-mkt-qs">15.00</span>
+              </div>
+            </div>
+
+            <div class="chart-container" style="min-height: 390px;">
+              <svg id="eq-svg" class="chart-svg" viewBox="0 0 600 400" role="img" aria-label="رسم بياني تفاعلي لمنحنى الطلب والعرض وتوازن السوق"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CHAPTER 3: ELASTICITY
+    ===================================================== -->
+    <section id="ch3" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">الفصل الثالث</span>
+          <span class="dossier-meta">حساسية الاستجابة <bdi dir="ltr">Elasticity of Demand &amp; Supply</bdi></span>
+        </div>
+        <span class="index-num">03</span>
+      </div>
+      <div class="section-head-block">
+        <h2 class="chapter-title">المرونة تقيس مدى استجابة الكميات لتغيرات الأسعار والدخل والسلع البديلة</h2>
+        <p class="chapter-deck">التمييز بين مرونة الطلب السعرية والدخلية والتقاطعية ومرونة العرض، وحسابها الرياضي وتفسير إشارتها ومعاملها.</p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Card 3.1 -->
+        <article class="lesson-card lesson-card--demand" id="card-c3-1">
+          <div class="card-top-row">
+            <span class="index-num">3.1</span>
+            <span class="domain-chip domain-chip--demand">المرونة السعرية <bdi dir="ltr">Price Elasticity (Ed)</bdi></span>
+          </div>
+          <h3 class="card-title">مرونة الطلب السعرية وحالاتها الخمس</h3>
+          <p class="card-summary">مدى حساسية أو استجابة الكمية المطلوبة للتغير في سعر السلعة. معاملها سالب الإشارة دائماً بسبب قانون الطلب وتُفسّر بقيمتها المطلقة.</p>
+          <div class="key-equation-strip">
+            <span>معامل المرونة السعرية = <strong class="mono-num"><bdi dir="ltr">%ΔQd / %ΔP</bdi></strong></span>
+          </div>
+          <div class="card-controls-row">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="exp-c3-1" onclick="toggleExplanation('c3-1', this)">
+              <span>عرض الشرح المفصل الكامل</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="mastery-btn" id="mbtn-c3-1" onclick="toggleMastered('c3-1')">
+              <span>تمت المذاكرة</span>
+            </button>
+          </div>
+          <div class="full-explanation" id="exp-c3-1">
+            <div class="detail-block">
+              <span class="detail-label">الصيغة الرياضية وحالات المرونة</span>
+              <div class="math-box">
+                <span>Ed =</span>
+                <div class="math-frac"><span>%ΔQd</span><span>%ΔP</span></div>
+                <span>=</span>
+                <div class="math-frac"><span>Q2 − Q1</span><span>Q1</span></div>
+                <span>÷</span>
+                <div class="math-frac"><span>P2 − P1</span><span>P1</span></div>
+                <span>&nbsp;|&nbsp; Arc =</span>
+                <div class="math-frac"><span>ΔQ / ((Q1+Q2)/2)</span><span>ΔP / ((P1+P2)/2)</span></div>
+              </div>
+              <ul class="detail-list">
+                <li><strong>طلب مرن <bdi dir="ltr">(|Ed| &gt; 1)</bdi>:</strong> نسبة تغير الكمية أكبر من نسبة تغير السعر (تخفيض السعر يرفع الإيراد الكلي).</li>
+                <li><strong>طلب غير مرن <bdi dir="ltr">(|Ed| &lt; 1)</bdi>:</strong> نسبة تغير الكمية أقل من نسبة تغير السعر (كالسلع الضرورية؛ رفع السعر يزيد الإيراد الكلي).</li>
+                <li><strong>طلب متكافئ المرونة <bdi dir="ltr">(|Ed| = 1)</bdi>:</strong> الإيراد الكلي يظل ثابتاً عند تغير السعر.</li>
+                <li><strong>عديم المرونة <bdi dir="ltr">(Ed = 0)</bdi>:</strong> منحنى رأسي تماماً، لا تتغير الكمية مهما تغير السعر (كالأدوية المنقذة للحياة).</li>
+                <li><strong>لانهائي المرونة <bdi dir="ltr">(|Ed| = ∞)</bdi>:</strong> منحنى أفقي تماماً عند سعر السوق السائد.</li>
+              </ul>
+            </div>
+            <div class="aside-box">
+              <strong>مثال تطبيقي محلول (من تدريبات المقرر):</strong> إذا انخفض سعر نوع معين من الأحذية بنسبة <span class="mono-num"><bdi dir="ltr">20%</bdi></span> مما أدى إلى ارتفاع الكمية المطلوبة منها بنسبة <span class="mono-num"><bdi dir="ltr">12%</bdi></span>، فما مرونة الطلب السعرية؟<br>
+              <strong>الحل:</strong> <span class="mono-num"><bdi dir="ltr">Ed = (+12%) ÷ (−20%) = −0.6</bdi></span>. وبما أن <span class="mono-num"><bdi dir="ltr">|Ed| = 0.6 &lt; 1</bdi></span> فالطلب <strong>غير مرن</strong>.
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3.2 -->
+        <article class="lesson-card lesson-card--supply" id="card-c3-2">
+          <div class="card-top-row">
+            <span class="index-num">3.2</span>
+            <span class="domain-chip domain-chip--supply">الدخلية والتقاطعية والعرض <bdi dir="ltr">EI, Exy, Es</bdi></span>
+          </div>
+          <h3 class="card-title">مرونة الدخل، والمرونة التقاطعية، ومرونة العرض</h3>
+          <p class="card-summary">تحدد إشارة معامل المرونة الدخلية والتقاطعية طبيعة السلعة (عادية أم دنيا، بديلة أم مكملة أم مستقلة)، بينما تقيس مرونة العرض استجابة المنتجين.</p>
+          <div class="key-equation-strip">
+            <span>البديلة: <strong class="mono-num"><bdi dir="ltr">Exy &gt; 0</bdi></strong> &nbsp;|&nbsp; المكملة: <strong class="mono-num"><bdi dir="ltr">Exy &lt; 0</bdi></strong> &nbsp;|&nbsp; المستقلة: <strong class="mono-num"><bdi dir="ltr">Exy = 0</bdi></strong></span>
+          </div>
+          <div class="card-controls-row">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="exp-c3-2" onclick="toggleExplanation('c3-2', this)">
+              <span>عرض الشرح المفصل الكامل</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="mastery-btn" id="mbtn-c3-2" onclick="toggleMastered('c3-2')">
+              <span>تمت المذاكرة</span>
+            </button>
+          </div>
+          <div class="full-explanation" id="exp-c3-2">
+            <div class="detail-block">
+              <span class="detail-label">التصنيف الاقتصادي حسب إشارة المعامل</span>
+              <ul class="detail-list">
+                <li><strong>مرونة الطلب الدخلية <bdi dir="ltr">(Income Elasticity)</bdi>:</strong> تقيس <span class="mono-num"><bdi dir="ltr">%ΔQd / %ΔI</bdi></span>. إذا كانت موجبة فالسلعة <strong>عادية</strong> (ضرورية إن كانت أقل من 1، وكمالية إن فاقت 1)، وإذا كانت سالبة فالسلعة <strong>دنيا/رديئة</strong>.</li>
+                <li><strong>مرونة الطلب التقاطعية / التبادلية <bdi dir="ltr">(Cross Elasticity)</bdi>:</strong> تقيس <span class="mono-num"><bdi dir="ltr">%ΔQx / %ΔPy</bdi></span>:
+                  <ul>
+                    <li><strong>السلع البديلة <bdi dir="ltr">(Substitutes)</bdi>:</strong> كالشاي والقهوة؛ ارتفاع سعر القهوة يزيد الطلب على الشاي، فيكون المعامل <strong>موجباً</strong>.</li>
+                    <li><strong>السلع المكملة <bdi dir="ltr">(Complements)</bdi>:</strong> كالسيارة والوقود؛ ارتفاع سعر إحداهما يخفض الطلب على الأخرى، فيكون المعامل <strong>سالباً</strong>.</li>
+                    <li><strong>السلع المستقلة <bdi dir="ltr">(Independent Goods)</bdi>:</strong> سلع لا ترتبط ببعضها البعض، تغير سعر إحداهما لا يغير الطلب على الأخرى، ويكون المعامل <strong>مساوياً للصفر</strong>.</li>
+                  </ul>
+                </li>
+                <li><strong>مرونة العرض السعرية <bdi dir="ltr">(Price Elasticity of Supply, Es)</bdi>:</strong> تقيس نسبة التغير في الكمية المعروضة لسلعة معينة خلال فترة زمنية محددة الناتجة عن نسبة تغير معينة في سعر هذه السلعة، ومعاملها موجب.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE TOOL 2: ELASTICITY CALCULATOR -->
+      <div id="calc-elasticity" class="figure-card">
+        <div class="card-top-row">
+          <div>
+            <span class="dossier-pill">أداة حسابية تفاعلية</span>
+            <h3 class="card-title" style="margin-top: var(--space-xs);">حاسبة المرونة الاقتصادية مع التفصيل الرياضي خطوة بخطوة</h3>
+          </div>
+          <button type="button" class="btn btn--secondary" onclick="loadElasticityShoePreset()">تحميل مثال الأحذية (−20%، +12%)</button>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="نوع المرونة">
+          <button type="button" class="mode-btn active" id="el-tab-price" onclick="setElasticityMode('price')">مرونة الطلب السعرية (<bdi dir="ltr">Ed</bdi>)</button>
+          <button type="button" class="mode-btn" id="el-tab-arc" onclick="setElasticityMode('arc')">مرونة القوس السعرية (<bdi dir="ltr">Arc</bdi>)</button>
+          <button type="button" class="mode-btn" id="el-tab-income" onclick="setElasticityMode('income')">مرونة الدخل (<bdi dir="ltr">EI</bdi>)</button>
+          <button type="button" class="mode-btn" id="el-tab-cross" onclick="setElasticityMode('cross')">المرونة التقاطعية (<bdi dir="ltr">Exy</bdi>)</button>
+          <button type="button" class="mode-btn" id="el-tab-supply" onclick="setElasticityMode('supply')">مرونة العرض (<bdi dir="ltr">Es</bdi>)</button>
+        </div>
+
+        <div class="calc-inputs-grid">
+          <div>
+            <label class="field-label" for="el-x1" id="lbl-el-x1">السعر الأول (<bdi dir="ltr">P1</bdi>)</label>
+            <input type="number" id="el-x1" value="100" step="1" oninput="computeElasticity()">
+          </div>
+          <div>
+            <label class="field-label" for="el-x2" id="lbl-el-x2">السعر الثاني (<bdi dir="ltr">P2</bdi>)</label>
+            <input type="number" id="el-x2" value="80" step="1" oninput="computeElasticity()">
+          </div>
+          <div>
+            <label class="field-label" for="el-q1" id="lbl-el-q1">الكمية الأولى (<bdi dir="ltr">Q1</bdi>)</label>
+            <input type="number" id="el-q1" value="100" step="1" oninput="computeElasticity()">
+          </div>
+          <div>
+            <label class="field-label" for="el-q2" id="lbl-el-q2">الكمية الثانية (<bdi dir="ltr">Q2</bdi>)</label>
+            <input type="number" id="el-q2" value="112" step="1" oninput="computeElasticity()">
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-tile kpi-tile--demand">
+            <span class="kpi-label">معامل المرونة المحسوب</span>
+            <span class="kpi-val mono-num" id="el-res-coef">-0.60</span>
+          </div>
+          <div class="kpi-tile kpi-tile--eq">
+            <span class="kpi-label">التصنيف الاقتصادي</span>
+            <span class="kpi-val" id="el-res-type" style="font-size: 1.2rem;">طلب غير مرن</span>
+          </div>
+          <div class="kpi-tile kpi-tile--cost">
+            <span class="kpi-label">التغير النسبي في الكمية</span>
+            <span class="kpi-val mono-num" id="el-res-dq">+12.00%</span>
+          </div>
+          <div class="kpi-tile kpi-tile--supply">
+            <span class="kpi-label">التغير النسبي في المتغير المستقل</span>
+            <span class="kpi-val mono-num" id="el-res-dx">-20.00%</span>
+          </div>
+        </div>
+
+        <div class="step-breakdown" id="el-steps-box" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CHAPTER 4: CONSUMER BEHAVIOR (UTILITY & INDIFFERENCE CURVES)
+    ===================================================== -->
+    <section id="ch4" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">الفصل الرابع</span>
+          <span class="dossier-meta">تحليل سلوك المستهلك <bdi dir="ltr">Utility &amp; Indifference Curves</bdi></span>
+        </div>
+        <span class="index-num">04</span>
+      </div>
+      <div class="section-head-block">
+        <h2 class="chapter-title">تعظيم الإشباع في حدود الدخل: من المنفعة الحدية إلى تماس منحنيات السواء</h2>
+        <p class="chapter-deck">المدخل الكمي (المنفعة الكلية والحدية) والمدخل الترتيبي (منحنيات السواء وخط الميزانية ومعدل الإحلال الحدي) مع مسائل محلولة كاملة.</p>
+      </div>
+
+      <div class="card-grid card-grid--wide">
+        <!-- Card 4.1: Marginal Utility -->
+        <article class="lesson-card lesson-card--cost" id="card-c4-1">
+          <div class="card-top-row">
+            <span class="index-num">4.1</span>
+            <span class="domain-chip domain-chip--cost">نظرية المنفعة <bdi dir="ltr">TU &amp; MU</bdi></span>
+          </div>
+          <h3 class="card-title">المنفعة الكلية والحدية، تناقص المنفعة، وتوازن المستهلك</h3>
+          <p class="card-summary">تتزايد المنفعة الكلية بمعدل متناقص حتى تصل لقمتها عند الإشباع التام (<bdi dir="ltr">MU = 0</bdi>)، ويتوازن المستهلك بتساوي المنفعة الحدية للوحدة النقدية الأخيرة.</p>
+          <div class="key-equation-strip">
+            <span>شرط التوازن: <strong class="mono-num"><bdi dir="ltr">MU1 / P1 = MU2 / P2</bdi></strong> &nbsp;و&nbsp; <strong class="mono-num"><bdi dir="ltr">P1·Q1 + P2·Q2 = I</bdi></strong></span>
+          </div>
+          <div class="card-controls-row">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="exp-c4-1" onclick="toggleExplanation('c4-1', this)">
+              <span>عرض الشرح المفصل الكامل</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="mastery-btn" id="mbtn-c4-1" onclick="toggleMastered('c4-1')">
+              <span>تمت المذاكرة</span>
+            </button>
+          </div>
+          <div class="full-explanation" id="exp-c4-1">
+            <div class="detail-block">
+              <span class="detail-label">التعريفات والقانون والسلع الحرة</span>
+              <ul class="detail-list">
+                <li><strong>المنفعة الكلية <bdi dir="ltr">(Total Utility - TU)</bdi>:</strong> مجموع المنافع (الإشباع الكلي) المتحقق من استهلاك كميات متتالية من سلعة خلال فترة محددة؛ تتزايد حتى نقطة الإشباع ثم تتناقص.</li>
+                <li><strong>المنفعة الحدية <bdi dir="ltr">(Marginal Utility - MU)</bdi>:</strong> التغير في المنفعة الكلية المترتب على تغير الاستهلاك بمقدار وحدة واحدة: <span class="mono-num"><bdi dir="ltr">MU = ΔTU / ΔQ</bdi></span>.</li>
+                <li><strong>قانون تناقص المنفعة الحدية:</strong> ينص على أن المنفعة الحدية التي يحصل عليها الفرد من استهلاك وحدات متتالية من سلعة ما تتناقص باستمرار مع زيادة الاستهلاك الكلي بشرط ثبات الكميات المستهلكة من السلع الأخرى (مع استثناءات مثل زيادة المنفعة الحدية للتدخين عند المدخنين).</li>
+                <li><strong>السلع الاقتصادية مقابل السلع الحرة:</strong> السلع النادرة (الاقتصادية) لها منفعة حدية موجبة وبالتالي سعر موجب، أما السلع الحرة المتوافرة بكميات تكفي حاجة الأفراد فيستمر استهلاكها حتى <span class="mono-num"><bdi dir="ltr">MU = 0</bdi></span> فلا يكون لها سعر.</li>
+              </ul>
+            </div>
+
+            <div class="detail-block">
+              <span class="detail-label">مثال تطبيقي محلول بالكامل (مشكلة الدخل 150 جنيهاً)</span>
+              <p><strong>المعطيات:</strong> مستهلك دخله <span class="mono-num"><bdi dir="ltr">I = 150</bdi></span> جنيهاً، يستهلك اللحم بسعر <span class="mono-num"><bdi dir="ltr">P1 = 15</bdi></span> جنيهاً، والفاكهة بسعر <span class="mono-num"><bdi dir="ltr">P2 = 5</bdi></span> جنيهات. إذا رغب المستهلك في إنقاص المنفعة الحدية لسلعة ما للوصول للتوازن فإنه <strong>يزيد من استهلاكه من السلعة</strong>.</p>
+              <div class="table-wrap">
+                <table class="briefing-table">
+                  <thead>
+                    <tr>
+                      <th>الوحدات (<bdi dir="ltr">Q</bdi>)</th>
+                      <th><bdi dir="ltr">TU</bdi> اللحم</th>
+                      <th><bdi dir="ltr">MU</bdi> اللحم</th>
+                      <th><bdi dir="ltr">MU/15</bdi> اللحم</th>
+                      <th><bdi dir="ltr">TU</bdi> الفاكهة</th>
+                      <th><bdi dir="ltr">MU</bdi> الفاكهة</th>
+                      <th><bdi dir="ltr">MU/5</bdi> الفاكهة</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="mono-num">1</td><td class="mono-num">150</td><td class="mono-num">150</td><td class="mono-num">10</td><td class="mono-num">40</td><td class="mono-num">40</td><td class="mono-num">8</td></tr>
+                    <tr><td class="mono-num">2</td><td class="mono-num">285</td><td class="mono-num">135</td><td class="mono-num">9</td><td class="mono-num">75</td><td class="mono-num">35</td><td class="mono-num">7</td></tr>
+                    <tr><td class="mono-num">3</td><td class="mono-num">405</td><td class="mono-num">120</td><td class="mono-num">8</td><td class="mono-num">105</td><td class="mono-num">30</td><td class="mono-num">6</td></tr>
+                    <tr><td class="mono-num">4</td><td class="mono-num">510</td><td class="mono-num">105</td><td class="mono-num">7</td><td class="mono-num">130</td><td class="mono-num">25</td><td class="mono-num">5</td></tr>
+                    <tr><td class="mono-num">5</td><td class="mono-num">600</td><td class="mono-num">90</td><td class="mono-num">6</td><td class="mono-num">150</td><td class="mono-num">20</td><td class="mono-num">4</td></tr>
+                    <tr class="row-selected"><td class="mono-num">6</td><td class="mono-num">675</td><td class="mono-num">75</td><td class="mono-num">5</td><td class="mono-num">165</td><td class="mono-num">15</td><td class="mono-num">3 ★</td></tr>
+                    <tr><td class="mono-num">7</td><td class="mono-num">735</td><td class="mono-num">60</td><td class="mono-num">4</td><td class="mono-num">175</td><td class="mono-num">10</td><td class="mono-num">2</td></tr>
+                    <tr class="row-eq"><td class="mono-num">8</td><td class="mono-num">780</td><td class="mono-num">45</td><td class="mono-num">3 ★</td><td class="mono-num">175</td><td class="mono-num">0</td><td class="mono-num">0</td></tr>
+                    <tr><td class="mono-num">9</td><td class="mono-num">780</td><td class="mono-num">0</td><td class="mono-num">0</td><td class="mono-num">170</td><td class="mono-num">-5</td><td class="mono-num">-1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="aside-box" style="margin-top: var(--space-sm);">
+                <strong>خطوات التحقق من التوازن:</strong> عند تساوي المنفعة الحدية للجنيه الأخير عند القيمة <span class="mono-num"><bdi dir="ltr">3</bdi></span>، يشتري المستهلك <strong>8 وحدات من اللحم</strong> بتكلفة <span class="mono-num"><bdi dir="ltr">8 × 15 = 120</bdi></span> جنيهاً، و<strong>6 وحدات من الفاكهة</strong> بتكلفة <span class="mono-num"><bdi dir="ltr">6 × 5 = 30</bdi></span> جنيهاً. مجموع الإنفاق = <span class="mono-num"><bdi dir="ltr">120 + 30 = 150</bdi></span> جنيهاً (ينفق كامل دخله)، ويحقق أقصى منفعة كلية = <span class="mono-num"><bdi dir="ltr">780 + 165 = 945</bdi></span> وحدة منفعة.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4.2: Indifference Curves -->
+        <article class="lesson-card lesson-card--eq" id="card-c4-2">
+          <div class="card-top-row">
+            <span class="index-num">4.2</span>
+            <span class="domain-chip domain-chip--eq">منحنيات السواء <bdi dir="ltr">Indifference Curves</bdi></span>
+          </div>
+          <h3 class="card-title">منحنيات السواء، معدل الإحلال الحدي، وخط الميزانية</h3>
+          <p class="card-summary">يبين منحنى السواء كافة التوليفات السلعية ذات الإشباع المتساوي، ويتحقق التوازن عندما يمس خط الدخل أعلى منحنى سواء ممكن.</p>
+          <div class="key-equation-strip">
+            <span>شرط التماس: <strong class="mono-num"><bdi dir="ltr">MRS = P1 / P2</bdi></strong> &nbsp;|&nbsp; خط الدخل: <strong class="mono-num"><bdi dir="ltr">I = P1·X1 + P2·X2</bdi></strong></span>
+          </div>
+          <div class="card-controls-row">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="exp-c4-2" onclick="toggleExplanation('c4-2', this)">
+              <span>عرض الشرح المفصل الكامل</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="mastery-btn" id="mbtn-c4-2" onclick="toggleMastered('c4-2')">
+              <span>تمت المذاكرة</span>
+            </button>
+          </div>
+          <div class="full-explanation" id="exp-c4-2">
+            <div class="detail-block">
+              <span class="detail-label">مفاهيم التحليل الترتيبي وجدول السواء من الكتاب</span>
+              <ul class="detail-list">
+                <li><strong>خصائص منحنيات السواء:</strong> تنحدر من أعلى اليسار إلى أسفل اليمين (ميل سالب)، محدبة تجاه نقطة الأصل (بسبب تناقص معدل الإحلال الحدي)، لا تتقاطع أبداً، وكلما ابتعد المنحنى عن نقطة الأصل زاد مستوى الإشباع.</li>
+                <li><strong>معدل الإحلال الحدي <bdi dir="ltr">(MRS)</bdi>:</strong> عدد الوحدات من السلعة الثانية <bdi dir="ltr">(X2)</bdi> التي يتخلى عنها المستهلك لتحل محل وحدة واحدة من السلعة الأولى <bdi dir="ltr">(X1)</bdi> لإعطاء نفس الإشباع.</li>
+                <li><strong>خط الدخل / خط الميزانية <bdi dir="ltr">(Budget Line)</bdi>:</strong> يعكس إمكانيات المستهلك المحكومة بالندرة وفق دخله <bdi dir="ltr">(I)</bdi> وأسعار السلعتين. يختار المستهلك المجموعة السلعية التي يتساوى عندها <strong>ميل خط الميزانية مع ميل منحنى السواء</strong>.</li>
+              </ul>
+
+              <div class="table-wrap">
+                <table class="briefing-table">
+                  <thead>
+                    <tr>
+                      <th>المجموعة (جدول السواء)</th>
+                      <th>السلعة <bdi dir="ltr">X1</bdi></th>
+                      <th>السلعة <bdi dir="ltr">X2</bdi></th>
+                      <th><bdi dir="ltr">MRS = |ΔX1 / ΔX2|</bdi></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>A</td><td class="mono-num">7</td><td class="mono-num">1</td><td class="mono-num">—</td></tr>
+                    <tr><td>B</td><td class="mono-num">5</td><td class="mono-num">2</td><td class="mono-num">2.0</td></tr>
+                    <tr><td>C</td><td class="mono-num">4</td><td class="mono-num">3</td><td class="mono-num">1.0</td></tr>
+                    <tr><td>D</td><td class="mono-num">3.5</td><td class="mono-num">4</td><td class="mono-num">0.5</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="aside-box" style="margin-top: var(--space-sm);">
+                <strong>مسألة خط الميزانية المحلولة (من تدريبات المقرر):</strong> افترض أن دخل المستهلك <span class="mono-num"><bdi dir="ltr">I = 30</bdi></span>، وسعر <span class="mono-num"><bdi dir="ltr">X1 = 3</bdi></span> وسعر <span class="mono-num"><bdi dir="ltr">X2 = 2</bdi></span>:<br>
+                1. <strong>معادلة خط الميزانية:</strong> <span class="mono-num"><bdi dir="ltr">3X1 + 2X2 = 30</bdi></span>.<br>
+                2. <strong>أقصى كمية من <bdi dir="ltr">X1</bdi></strong> (عند <bdi dir="ltr">X2=0</bdi>): <span class="mono-num"><bdi dir="ltr">30 ÷ 3 = 10</bdi></span> وحدات.<br>
+                3. <strong>أقصى كمية من <bdi dir="ltr">X2</bdi></strong> (عند <bdi dir="ltr">X1=0</bdi>): <span class="mono-num"><bdi dir="ltr">30 ÷ 2 = 15</bdi></span> وحدة.<br>
+                4. <strong>ميل خط الميزانية:</strong> <span class="mono-num"><bdi dir="ltr">−P1 / P2 = −3 / 2 = −1.5</bdi></span>، وتتحقق نقطة التوازن المثالية عند التماس مع أعلى منحنى سواء (مثلاً عند <span class="mono-num"><bdi dir="ltr">X1*=5, X2*=7.5</bdi></span> حيث <span class="mono-num"><bdi dir="ltr">MRS = 1.5</bdi></span>).
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- GRAPHICAL ANALYSIS FOR CHAPTER 4 (DUAL SVG: UTILITY & INDIFFERENCE) -->
+      <div class="card-grid card-grid--wide">
+        <div class="figure-card">
+          <h3 class="card-title">التحليل البياني للمنفعة الكلية (<bdi dir="ltr">TU</bdi>) والحدية (<bdi dir="ltr">MU</bdi>)</h3>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9rem;">عندما تصل المنفعة الكلية إلى ذروتها (نقطة الإشباع عند <bdi dir="ltr">Q=8</bdi>) تبلغ المنفعة الحدية الصفر، ثم تصبح سالبة بعد الإشباع.</p>
+          <div class="chart-container" style="min-height: 300px;">
+            <svg viewBox="0 0 540 300" class="chart-svg" role="img" aria-label="رسم بياني يوضح العلاقة بين المنفعة الكلية والمنفعة الحدية">
+              <!-- Axes -->
+              <line x1="60" y1="240" x2="500" y2="240" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <line x1="60" y1="30" x2="60" y2="275" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <!-- Gridlines -->
+              <line x1="60" y1="70" x2="500" y2="70" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+              <line x1="60" y1="155" x2="500" y2="155" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+              <!-- Saturation dashed guide -->
+              <line x1="390" y1="55" x2="390" y2="240" stroke="var(--data-3)" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <!-- TU curve -->
+              <path d="M 60 240 Q 230 50, 390 55 Q 450 58, 485 95" fill="none" stroke="var(--data-2)" stroke-width="3"/>
+              <circle cx="390" cy="55" r="5" fill="var(--data-2)"/>
+              <text x="398" y="45" fill="var(--tertiary)" font-family="var(--font-body)" font-size="13" font-weight="700">قمة TU (الإشباع)</text>
+              <!-- MU curve -->
+              <line x1="85" y1="115" x2="475" y2="275" stroke="var(--data-1)" stroke-width="3"/>
+              <circle cx="390" cy="240" r="5" fill="var(--data-3)"/>
+              <text x="125" y="125" fill="var(--data-1)" font-family="var(--font-mono)" font-size="13" font-weight="700">MU (المنفعة الحدية)</text>
+              <text x="395" y="228" fill="var(--data-3)" font-family="var(--font-mono)" font-size="12" font-weight="700">MU = 0</text>
+              <text x="485" y="258" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="12">Q</text>
+              <text x="20" y="42" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="12">TU/MU</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <h3 class="card-title">توازن المستهلك بيانياً: خط الميزانية ومنحنيات السواء (<bdi dir="ltr">I=30, P1=3, P2=2</bdi>)</h3>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9rem;">يمس خط الميزانية منحنى السواء الأعلى <bdi dir="ltr">(IC2)</bdi> عند نقطة التوازن <bdi dir="ltr">E(5, 7.5)</bdi> حيث يتساوى الميلان (<bdi dir="ltr">MRS = 1.5</bdi>).</p>
+          <div class="chart-container" style="min-height: 300px;">
+            <svg viewBox="0 0 540 300" class="chart-svg" role="img" aria-label="رسم بياني لتوازن المستهلك باستخدام منحنيات السواء وخط الميزانية">
+              <!-- Axes -->
+              <line x1="65" y1="250" x2="495" y2="250" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <line x1="65" y1="25" x2="65" y2="250" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <!-- IC1 (lower) -->
+              <path d="M 110 75 Q 160 190, 340 225" fill="none" stroke="var(--data-context)" stroke-width="2"/>
+              <text x="345" y="222" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="12">IC1</text>
+              <!-- IC2 (tangent) -->
+              <path d="M 145 45 Q 210 155, 430 195" fill="none" stroke="var(--data-3)" stroke-width="3"/>
+              <text x="435" y="195" fill="var(--data-3)" font-family="var(--font-mono)" font-size="12" font-weight="700">IC2 (التوازن)</text>
+              <!-- IC3 (unattainable) -->
+              <path d="M 210 35 Q 280 120, 470 155" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="473" y="152" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="12">IC3</text>
+              <!-- Budget Line: (0,15) -> (65, 50) to (10,0) -> (425, 250) -->
+              <line x1="65" y1="50" x2="425" y2="250" stroke="var(--data-4)" stroke-width="2.5"/>
+              <text x="72" y="46" fill="var(--data-4)" font-family="var(--font-mono)" font-size="12" font-weight="700">15 (I/P2)</text>
+              <text x="415" y="268" fill="var(--data-4)" font-family="var(--font-mono)" font-size="12" font-weight="700">10 (I/P1)</text>
+              <!-- Tangency point E (5, 7.5) => x=245, y=150 -->
+              <line x1="245" y1="150" x2="245" y2="250" stroke="var(--data-3)" stroke-dasharray="4 3"/>
+              <line x1="65" y1="150" x2="245" y2="150" stroke="var(--data-3)" stroke-dasharray="4 3"/>
+              <circle cx="245" cy="150" r="6" fill="var(--data-3)"/>
+              <text x="255" y="142" fill="var(--data-3)" font-family="var(--font-mono)" font-size="13" font-weight="700">E (5, 7.5)</text>
+              <text x="235" y="268" fill="var(--data-3)" font-family="var(--font-mono)" font-size="12">X1*=5</text>
+              <text x="16" y="154" fill="var(--data-3)" font-family="var(--font-mono)" font-size="12">X2*=7.5</text>
+              <text x="490" y="268" fill="var(--on-surface)" font-family="var(--font-mono)" font-size="12">X1</text>
+              <text x="32" y="30" fill="var(--on-surface)" font-family="var(--font-mono)" font-size="12">X2</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CHAPTER 5: PRODUCTION & COSTS
+    ===================================================== -->
+    <section id="ch5" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">الفصل الخامس</span>
+          <span class="dossier-meta">الإنتاج والتكاليف <bdi dir="ltr">Production &amp; Cost Curves</bdi></span>
+        </div>
+        <span class="index-num">05</span>
+      </div>
+      <div class="section-head-block">
+        <h2 class="chapter-title">تناقص الغلة في الإنتاج يقود حتمياً إلى تزايد التكاليف الحدية والمتوسطة</h2>
+        <p class="chapter-deck">تقسيم العمل الفني، قانون تناقص الغلة، ودوال التكاليف في الأجل القصير والطويل، والربح الاقتصادي.</p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Card 5.1 -->
+        <article class="lesson-card lesson-card--cost" id="card-c5-1">
+          <div class="card-top-row">
+            <span class="index-num">5.1</span>
+            <span class="domain-chip domain-chip--cost">نظرية الإنتاج <bdi dir="ltr">Production &amp; Diminishing Returns</bdi></span>
+          </div>
+          <h3 class="card-title">تقسيم العمل الفني وقانون تناقص الغلة</h3>
+          <p class="card-summary">زيادة عنصر إنتاجي متغير (كالعمل) مع ثبات العناصر الأخرى (كالآلات والمباني) تؤدي بعد حد معين إلى تناقص الإنتاجية الحدية ثم تناقص الناتج الكلي.</p>
+          <div class="key-equation-strip">
+            <span>الناتج الحدي (<bdi dir="ltr">MP</bdi>) = <strong class="mono-num"><bdi dir="ltr">ΔTP / ΔL</bdi></strong></span>
+          </div>
+          <div class="card-controls-row">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="exp-c5-1" onclick="toggleExplanation('c5-1', this)">
+              <span>عرض الشرح المفصل الكامل</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="mastery-btn" id="mbtn-c5-1" onclick="toggleMastered('c5-1')">
+              <span>تمت المذاكرة</span>
+            </button>
+          </div>
+          <div class="full-explanation" id="exp-c5-1">
+            <div class="detail-block">
+              <span class="detail-label">مزايا مبدأ تقسيم العمل الفني</span>
+              <ul class="detail-list">
+                <li><strong>تبسيط وتسهيل أداء العمل:</strong> تكليف العامل بأداء جزء يسير من عملية إنتاج السلعة أو الخدمة.</li>
+                <li><strong>ظهور المخترعات الحديثة:</strong> ساعدت العمليات النمطية المتكررة في اكتشاف آلات تؤدي نفس العمليات بدقة كبيرة وأوقات أقل (الإنتاج الآلي).</li>
+                <li><strong>توزيع الأعمال حسب المواهب:</strong> مما ساهم في رفع مستوى الكفاءة الإنتاجية.</li>
+              </ul>
+              <span class="detail-label" style="margin-top: var(--space-xs);">علاقة قانون تناقص الغلة بنظرية التكاليف</span>
+              <p>في الأجل القصير، عندما يلجأ المشروع لزيادة كمية العمل أو المواد الأولية مع بقاء حجم المشروع ورأس المال الثابت (آلات ومباني ومعدات) ثابتاً، يبدأ <strong>الإنتاج الحدي</strong> في التناقص بعد نقطة معينة، ويصاحب هذا التناقص <strong>ارتفاع في التكاليف الحدية <bdi dir="ltr">(MC)</bdi></strong>. وبالمثل، عندما يبدأ <strong>الناتج المتوسط <bdi dir="ltr">(AP)</bdi></strong> في التناقص، تبدأ <strong>التكاليف المتوسطة <bdi dir="ltr">(ATC)</bdi></strong> للسلعة في الزيادة.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5.2 -->
+        <article class="lesson-card lesson-card--cost" id="card-c5-2">
+          <div class="card-top-row">
+            <span class="index-num">5.2</span>
+            <span class="domain-chip domain-chip--cost">التكاليف والربح <bdi dir="ltr">Costs &amp; Economic Profit</bdi></span>
+          </div>
+          <h3 class="card-title">التكاليف القصيرة والطويلة والربح الاقتصادي</h3>
+          <p class="card-summary">يمثل منحنى التكلفة المتوسطة في الأجل الطويل (<bdi dir="ltr">LRATC</bdi>) غلافاً لمنحنيات الأجل القصير (<bdi dir="ltr">SRATC</bdi>) لتحديد الحجم الأمثل، والربح الاقتصادي يساوي <bdi dir="ltr">TR − TC</bdi>.</p>
+          <div class="key-equation-strip">
+            <span>الربح الاقتصادي = <strong class="mono-num"><bdi dir="ltr">TR − (TFC + TVC)</bdi></strong></span>
+          </div>
+          <div class="card-controls-row">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="exp-c5-2" onclick="toggleExplanation('c5-2', this)">
+              <span>عرض الشرح المفصل الكامل</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="mastery-btn" id="mbtn-c5-2" onclick="toggleMastered('c5-2')">
+              <span>تمت المذاكرة</span>
+            </button>
+          </div>
+          <div class="full-explanation" id="exp-c5-2">
+            <div class="detail-block">
+              <span class="detail-label">مكونات التكاليف والعلاقة بين الأجلين</span>
+              <ul class="detail-list">
+                <li><strong>التكاليف في الأجل القصير:</strong> تتكون التكلفة الكلية <bdi dir="ltr">(TC)</bdi> من تكاليف ثابتة <bdi dir="ltr">(TFC)</bdi> لا تتغير مع الإنتاج، وتكاليف متغيرة <bdi dir="ltr">(TVC)</bdi> ترتبط بحجم الإنتاج. ومنها نشتق: <span class="mono-num"><bdi dir="ltr">AFC = TFC/Q</bdi></span>، <span class="mono-num"><bdi dir="ltr">AVC = TVC/Q</bdi></span>، <span class="mono-num"><bdi dir="ltr">ATC = TC/Q = AFC + AVC</bdi></span>، والتكلفة الحدية <span class="mono-num"><bdi dir="ltr">MC = ΔTC/ΔQ</bdi></span>.</li>
+                <li><strong>اختيار الحجم الأمثل في الأجل الطويل:</strong> يتساوى منحنى التكاليف الكلية المتوسطة في الأجل الطويل ("ت م ل" / <bdi dir="ltr">LRATC</bdi>) عند نقطة تماسه مع منحنيات التكاليف الكلية المتوسطة في الأجل القصير ("ت م ق" / <bdi dir="ltr">SRATC</bdi>)، ويتحدد حجم الناتج بموقع منحنى "ت ح ل" والسعر السائد.</li>
+                <li><strong>الربح الاقتصادي <bdi dir="ltr">(Economic Profit)</bdi>:</strong> يساوي الفرق بين الإيراد الكلي للمنشأة وتكاليفها الكلية (التي تشمل بالفعل الربح العادي للمنظم ضمن تكاليف الإنتاج).</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE TOOL 3: COST & PROFIT CALCULATOR -->
+      <div id="calc-costs" class="figure-card">
+        <div class="card-top-row">
+          <div>
+            <span class="dossier-pill">حاسبة وراسم التكاليف التفاعلي</span>
+            <h3 class="card-title" style="margin-top: var(--space-xs);">حاسبة التكاليف الكلية والمتوسطة والحدية والربح الاقتصادي</h3>
+          </div>
+          <button type="button" class="btn btn--secondary" onclick="resetCostCalculator()">استعادة القيم القياسية</button>
+        </div>
+        <p style="margin: 0; color: var(--on-surface-variant);">تستخدم الأداة دالة تكلفة متغيرة خاضعة لقانون تناقص الغلة <bdi dir="ltr">TVC(Q) = k · (30Q − 5Q² + 0.6Q³)</bdi>. عدّل التكلفة الثابتة وحجم الإنتاج والسعر لمتابعة الحسابات والمنحنيات مباشرة.</p>
+
+        <div class="sim-layout">
+          <div class="sim-controls">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="cost-tfc">التكاليف الثابتة <bdi dir="ltr">(TFC)</bdi></label>
+                <span class="mono-num" id="lbl-cost-tfc">100</span>
+              </div>
+              <input type="range" id="cost-tfc" min="20" max="240" step="10" value="100" oninput="computeCosts()">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="cost-k">معامل التكلفة المتغيرة <bdi dir="ltr">(k)</bdi></label>
+                <span class="mono-num" id="lbl-cost-k">1.0</span>
+              </div>
+              <input type="range" id="cost-k" min="0.6" max="1.6" step="0.1" value="1.0" oninput="computeCosts()">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="cost-q">كمية الإنتاج المختارة <bdi dir="ltr">(Q)</bdi></label>
+                <span class="mono-num" id="lbl-cost-q">6</span>
+              </div>
+              <input type="range" id="cost-q" min="1" max="10" step="1" value="6" oninput="computeCosts()">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="cost-p">سعر السوق السائد <bdi dir="ltr">(P = MR)</bdi></label>
+                <span class="mono-num" id="lbl-cost-p">45</span>
+              </div>
+              <input type="range" id="cost-p" min="10" max="90" step="1" value="45" oninput="computeCosts()">
+            </div>
+
+            <div id="cost-profit-banner" class="status-banner"></div>
+            <div class="step-breakdown" id="cost-steps-box" style="font-size: 0.9rem;"></div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="kpi-strip">
+              <div class="kpi-tile kpi-tile--cost">
+                <span class="kpi-label">التكلفة الكلية <bdi dir="ltr">(TC)</bdi></span>
+                <span class="kpi-val mono-num" id="kpi-cost-tc">229.6</span>
+              </div>
+              <div class="kpi-tile kpi-tile--supply">
+                <span class="kpi-label">التكلفة الحدية <bdi dir="ltr">(MC)</bdi></span>
+                <span class="kpi-val mono-num" id="kpi-cost-mc">29.6</span>
+              </div>
+              <div class="kpi-tile kpi-tile--demand">
+                <span class="kpi-label">متوسط الكلية <bdi dir="ltr">(ATC)</bdi></span>
+                <span class="kpi-val mono-num" id="kpi-cost-atc">38.3</span>
+              </div>
+              <div class="kpi-tile kpi-tile--eq">
+                <span class="kpi-label">الربح الاقتصادي <bdi dir="ltr">(TR−TC)</bdi></span>
+                <span class="kpi-val mono-num" id="kpi-cost-profit">+40.4</span>
+              </div>
+            </div>
+
+            <div class="chart-container" style="min-height: 310px;">
+              <svg id="cost-svg" class="chart-svg" viewBox="0 0 600 320" role="img" aria-label="رسم بياني لمنحنيات التكاليف الحدية والمتوسطة"></svg>
+            </div>
+
+            <div class="table-wrap">
+              <table class="briefing-table">
+                <thead>
+                  <tr>
+                    <th><bdi dir="ltr">Q</bdi></th>
+                    <th><bdi dir="ltr">TFC</bdi></th>
+                    <th><bdi dir="ltr">TVC</bdi></th>
+                    <th><bdi dir="ltr">TC</bdi></th>
+                    <th><bdi dir="ltr">MC</bdi></th>
+                    <th><bdi dir="ltr">AVC</bdi></th>
+                    <th><bdi dir="ltr">ATC</bdi></th>
+                    <th>الربح (<bdi dir="ltr">Π</bdi>)</th>
+                  </tr>
+                </thead>
+                <tbody id="cost-schedule-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CHAPTER 6: MARKET STRUCTURES
+    ===================================================== -->
+    <section id="ch6" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">الفصل السادس</span>
+          <span class="dossier-meta">هياكل الأسواق <bdi dir="ltr">Market Structures &amp; Combinations</bdi></span>
+        </div>
+        <span class="index-num">06</span>
+      </div>
+      <div class="section-head-block">
+        <h2 class="chapter-title">بين آخذ السعر في المنافسة التامة وصانع السعر في الاحتكار التام</h2>
+        <p class="chapter-deck">توازن المنشأة في المنافسة التامة، العلاقة بين السعر والإيراد الحدي في الاحتكار، وأشكال التركز الاحتكاري (الترست والشركة القابضة).</p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Card 6.1 -->
+        <article class="lesson-card lesson-card--eq" id="card-c6-1">
+          <div class="card-top-row">
+            <span class="index-num">6.1</span>
+            <span class="domain-chip domain-chip--eq">المنافسة التامة <bdi dir="ltr">Perfect Competition</bdi></span>
+          </div>
+          <h3 class="card-title">توازن المنشأة ومنحنى عرضها في المنافسة التامة</h3>
+          <p class="card-summary">يبيع المنتج كل ما يرغب بالسعر السائد؛ لذا فإيراده الحدي يساوي السعر (<bdi dir="ltr">P = MR</bdi>)، ويتحقق التوازن عند <bdi dir="ltr">MC = MR = P</bdi>.</p>
+          <div class="key-equation-strip">
+            <span>توازن المنشأة: <strong class="mono-num"><bdi dir="ltr">P = MR = MC</bdi></strong> (في الجزء الصاعد من <bdi dir="ltr">MC</bdi>)</span>
+          </div>
+          <div class="card-controls-row">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="exp-c6-1" onclick="toggleExplanation('c6-1', this)">
+              <span>عرض الشرح المفصل الكامل</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="mastery-btn" id="mbtn-c6-1" onclick="toggleMastered('c6-1')">
+              <span>تمت المذاكرة</span>
+            </button>
+          </div>
+          <div class="full-explanation" id="exp-c6-1">
+            <div class="detail-block">
+              <span class="detail-label">التحليل الاقتصادي للتوازن في الأجل القصير</span>
+              <ul class="detail-list">
+                <li><strong>منحنى الطلب الأفقي:</strong> لأن المنشأة صغيرة أمام السوق، فإنها تأخذ السعر السائد، ويكون <span class="mono-num"><bdi dir="ltr">ط = أ ح = ع</bdi></span> (<bdi dir="ltr">D = MR = P</bdi>).</li>
+                <li><strong>شرط تعظيم الربح عند النقطة (س):</strong> لا يكون من مصلحة المنشأة زيادة الإنتاج بعد النقطة (س) لأن التكاليف الحدية (<bdi dir="ltr">ت ح / MC</bdi>) ستكون أكبر من الإيراد الحدي أو الثمن (<bdi dir="ltr">P</bdi>).</li>
+                <li><strong>الربح غير العادي:</strong> يحقق المشروع في المدى القصير ربحاً غير عادي (يفوق الربح العادي للمنظم المحسوب ضمن تكاليف الإنتاج) عندما يكون الإيراد الكلي أكبر من التكاليف الكلية (<bdi dir="ltr">P &gt; ATC</bdi>).</li>
+                <li><strong>منحنى عرض المنشأة:</strong> هو الجزء الصاعد من منحنى التكلفة الحدية (<bdi dir="ltr">ت ح / MC</bdi>) الواقع فوق أدنى نقطة للتكلفة المتوسطة المتغيرة (<bdi dir="ltr">ت م غ / AVC</bdi>).</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6.2 -->
+        <article class="lesson-card lesson-card--supply" id="card-c6-2">
+          <div class="card-top-row">
+            <span class="index-num">6.2</span>
+            <span class="domain-chip domain-chip--supply">الاحتكار والتركز <bdi dir="ltr">Monopoly &amp; Trusts</bdi></span>
+          </div>
+          <h3 class="card-title">الاحتكار التام، والشركة القابضة، والترست</h3>
+          <p class="card-summary">يواجه المحتكر منحنى طلب السوق المنحدر لأسفل؛ فيكون إيراده الحدي أقل من السعر (<bdi dir="ltr">MR &lt; P</bdi>). وتتشكل التكتلات عبر الشركة القابضة والترست الأفقي والعمودي.</p>
+          <div class="key-equation-strip">
+            <span>في الاحتكار التام: <strong class="mono-num"><bdi dir="ltr">MR &lt; P</bdi></strong> عند كل كمية موجبة</span>
+          </div>
+          <div class="card-controls-row">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-controls="exp-c6-2" onclick="toggleExplanation('c6-2', this)">
+              <span>عرض الشرح المفصل الكامل</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="mastery-btn" id="mbtn-c6-2" onclick="toggleMastered('c6-2')">
+              <span>تمت المذاكرة</span>
+            </button>
+          </div>
+          <div class="full-explanation" id="exp-c6-2">
+            <div class="detail-block">
+              <span class="detail-label">مقارنة الإيراد الحدي وأشكال التكتل الاحتكاري</span>
+              <ul class="detail-list">
+                <li><strong>العلاقة بين السعر والإيراد الحدي في الاحتكار:</strong> يواجه المحتكر منحنى طلب السوق المنحدر من أعلى إلى أسفل ناحية اليمين؛ فإذا أراد زيادة مبيعاته فإنه يتقاضى أسعاراً منخفضة على جميع الوحدات، وبالتالي يكون الإيراد الحدي (<bdi dir="ltr">MR</bdi>) أقل من سعر الوحدة (<bdi dir="ltr">P</bdi>).</li>
+                <li><strong>الشركة القابضة <bdi dir="ltr">(Holding Company)</bdi>:</strong> شركة تتكون أصولها أو معظم أصولها من أسهم شركات أخرى مستقلة صورياً، مما يتيح لها الحق في مراقبة إدارتها مالياً وإنتاجياً وتجارياً للوصول إلى وضع احتكاري أو شبه احتكاري.</li>
+                <li><strong>الترست <bdi dir="ltr">(Trust)</bdi>:</strong> ينقسم إلى نوعين:
+                  <ul>
+                    <li><strong>الترست الأفقي <bdi dir="ltr">(Horizontal Trust)</bdi>:</strong> الناتج من اتحاد شركات تعمل في فرع صناعي واحد.</li>
+                    <li><strong>الترست العمودي <bdi dir="ltr">(Vertical Trust)</bdi>:</strong> الشكل الذي يقوم بين مشروعات تؤلف سلسلة متكاملة من مراحل الإنتاج لتكوين منتج واحد.</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- MARKET STRUCTURES GRAPHICAL COMPARISON -->
+      <div class="card-grid card-grid--wide">
+        <div class="figure-card">
+          <h3 class="card-title">توازن المنشأة في المنافسة التامة (<bdi dir="ltr">P = MR = MC</bdi>)</h3>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9rem;">الطلب أفقي (<bdi dir="ltr">ط = أ ح = ع</bdi>)، وتوازن الإنتاج عند النقطة (س) بتحقيق ربح غير عادي مظلل بالأخضر.</p>
+          <div class="chart-container" style="min-height: 290px;">
+            <svg viewBox="0 0 540 290" class="chart-svg" role="img" aria-label="رسم بياني لتوازن المنشأة في المنافسة التامة">
+              <line x1="60" y1="245" x2="500" y2="245" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <line x1="60" y1="25" x2="60" y2="245" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <!-- Profit rectangle: x from 60 to 330, y from 95 to 145 -->
+              <rect x="60" y="95" width="270" height="50" fill="var(--eq-tint)" stroke="var(--data-3)" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="155" y="124" fill="var(--data-3)" font-family="var(--font-body)" font-size="13" font-weight="700">ربح اقتصادي غير عادي</text>
+              <!-- Demand line P=MR=AR -->
+              <line x1="60" y1="95" x2="480" y2="95" stroke="var(--data-1)" stroke-width="3"/>
+              <text x="360" y="85" fill="var(--data-1)" font-family="var(--font-body)" font-size="12" font-weight="700">ط = أ ح = ع (P=MR)</text>
+              <!-- ATC (ت م ك) -->
+              <path d="M 110 85 Q 250 185, 440 110" fill="none" stroke="var(--data-2)" stroke-width="2.5"/>
+              <text x="444" y="114" fill="var(--tertiary)" font-family="var(--font-body)" font-size="12" font-weight="700">ت م ك (ATC)</text>
+              <!-- AVC (ت م غ) -->
+              <path d="M 110 155 Q 220 225, 430 165" fill="none" stroke="var(--data-context)" stroke-width="2"/>
+              <text x="434" y="170" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">ت م غ (AVC)</text>
+              <!-- MC (ت ح) -->
+              <path d="M 140 215 Q 245 200, 355 50" fill="none" stroke="var(--data-4)" stroke-width="3"/>
+              <text x="362" y="55" fill="var(--data-4)" font-family="var(--font-body)" font-size="12" font-weight="700">ت ح (MC)</text>
+              <!-- Equilibrium dot (س) at x=330, y=95 -->
+              <line x1="330" y1="95" x2="330" y2="245" stroke="var(--data-3)" stroke-dasharray="4 3"/>
+              <circle cx="330" cy="95" r="5.5" fill="var(--data-3)"/>
+              <text x="336" y="114" fill="var(--data-3)" font-family="var(--font-body)" font-size="13" font-weight="700">نقطة التوازن (س)</text>
+              <text x="320" y="264" fill="var(--on-surface)" font-family="var(--font-mono)" font-size="12">Q*</text>
+              <text x="25" y="100" fill="var(--data-1)" font-family="var(--font-mono)" font-size="12">P*</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <h3 class="card-title">توازن المحتكر التام (<bdi dir="ltr">MR &lt; P</bdi>)</h3>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9rem;">يتحدد الإنتاج عند <bdi dir="ltr">MC = MR</bdi>، لكن المحتكر يبيع هذه الكمية عند السعر الأعلى <bdi dir="ltr">Pm</bdi> على منحنى طلب السوق <bdi dir="ltr">D</bdi>.</p>
+          <div class="chart-container" style="min-height: 290px;">
+            <svg viewBox="0 0 540 290" class="chart-svg" role="img" aria-label="رسم بياني لتوازن المحتكر التام">
+              <line x1="60" y1="245" x2="500" y2="245" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <line x1="60" y1="25" x2="60" y2="245" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <!-- Demand D -->
+              <line x1="60" y1="40" x2="465" y2="235" stroke="var(--data-1)" stroke-width="3"/>
+              <text x="445" y="220" fill="var(--data-1)" font-family="var(--font-mono)" font-size="12" font-weight="700">D (P)</text>
+              <!-- MR -->
+              <line x1="60" y1="40" x2="295" y2="245" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <text x="280" y="232" fill="var(--secondary)" font-family="var(--font-mono)" font-size="12" font-weight="700">MR</text>
+              <!-- MC -->
+              <path d="M 100 185 Q 200 190, 320 65" fill="none" stroke="var(--data-4)" stroke-width="3"/>
+              <text x="325" y="70" fill="var(--data-4)" font-family="var(--font-mono)" font-size="12" font-weight="700">MC</text>
+              <!-- Intersection MC = MR around x=202, y=164 -->
+              <line x1="202" y1="108" x2="202" y2="245" stroke="var(--data-3)" stroke-dasharray="4 3"/>
+              <line x1="60" y1="108" x2="202" y2="108" stroke="var(--data-3)" stroke-dasharray="4 3"/>
+              <circle cx="202" cy="164" r="5" fill="var(--data-4)"/>
+              <circle cx="202" cy="108" r="5.5" fill="var(--data-3)"/>
+              <text x="210" y="168" fill="var(--data-4)" font-family="var(--font-mono)" font-size="12" font-weight="700">MC=MR</text>
+              <text x="210" y="102" fill="var(--data-3)" font-family="var(--font-mono)" font-size="12" font-weight="700">Pm (السعر الاحتكاري)</text>
+              <text x="192" y="264" fill="var(--data-3)" font-family="var(--font-mono)" font-size="12">Qm</text>
+              <text x="25" y="112" fill="var(--data-3)" font-family="var(--font-mono)" font-size="12">Pm</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         GAMIFIED MULTIPLE-CHOICE PRACTICE QUIZ
+    ===================================================== -->
+    <section id="quiz-section" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بنك الأسئلة التفاعلي</span>
+          <span class="dossier-meta">اختبر فهمك التطبيقي <bdi dir="ltr">Practice Quiz</bdi></span>
+        </div>
+        <div class="dossier-bar-start">
+          <span class="dossier-meta mono-num" id="quiz-streak-badge">السلسلة الصحيحة: 0</span>
+        </div>
+      </div>
+
+      <div class="section-head-block">
+        <h2 class="chapter-title">تحدي الاقتصاد الجزئي — 10 أسئلة تطبيقية بالتصحيح والتعليل الفوري</h2>
+        <p class="chapter-deck">أسئلة منتقاة ومستوحاة من تدريبات المقرر تغطي كافة الفصول. اختر الإجابة الصحيحة للحصول على التفسير الرياضي والاقتصادي الكامل فوراً.</p>
+      </div>
+
+      <div class="figure-card">
+        <div class="kpi-strip">
+          <div class="kpi-tile kpi-tile--eq">
+            <span class="kpi-label">الدرجة الحالية</span>
+            <span class="kpi-val mono-num" id="quiz-score-val">0 / 10</span>
+          </div>
+          <div class="kpi-tile kpi-tile--demand">
+            <span class="kpi-label">الأسئلة المجابة</span>
+            <span class="kpi-val mono-num" id="quiz-answered-val">0 / 10</span>
+          </div>
+          <div class="kpi-tile kpi-tile--cost">
+            <span class="kpi-label">نسبة الدقة</span>
+            <span class="kpi-val mono-num" id="quiz-accuracy-val">0%</span>
+          </div>
+          <div class="kpi-tile" style="display: flex; align-items: center; justify-content: center;">
+            <button type="button" class="btn btn--gold" id="btn-reset-quiz" onclick="resetQuiz(this)">إعادة الاختبار من جديد</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-shell" id="quiz-container"></div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>المصادر العلمية:</strong> مبادئ الاقتصاد الجزئي — د/ رشدي حجازي، أ.م.د/ إبراهيم زكريا الشربيني، ومجموعات تمارين الطلب والعرض والتوازن، والمرونة، وتحليل سلوك المستهلك، ومنحنيات السواء.
+      </div>
+      <div class="mono-num">
+        <bdi dir="ltr">Microeconomics Interactive Edition</bdi>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const LESSON_IDS = [
+      `c1-1`, `c1-2`, `c1-3`, `c1-4`,
+      `c2-1`, `c2-2`, `c2-3`,
+      `c3-1`, `c3-2`,
+      `c4-1`, `c4-2`,
+      `c5-1`, `c5-2`,
+      `c6-1`, `c6-2`
+    ];
+    // Total lessons = 15; wait let's check header count: let's add one check or update count dynamically to LESSON_IDS.length (15).
+    // Let's keep total exact via LESSON_IDS.length!
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        chapter: `الفصل الأول`,
+        prompt: `وفقاً لتعريف ليونيل روبنز ونظرية المشكلة الاقتصادية، تنشأ المشكلة الاقتصادية بسبب:`,
+        options: [
+          `الندرة المطلقة للموارد الطبيعية في الكون`,
+          `الندرة النسبية للموارد ذات الاستخدامات البديلة أمام تعدد الحاجات`,
+          `عدم وجود نقود كافية لدى المستهلكين فقط`,
+          `تدخل الحكومة في تحديد الأسعار في النظام الرأسمالي`
+        ],
+        correct: 1,
+        explanation: `ترجع المشكلة الاقتصادية إلى الندرة النسبية (عدم كفاية الموارد مقارنة بالحاجات البشرية المتعددة واللانهائية)، وتقوم على أركان ثلاثة: الندرة، والاختيار، والتضحية (تكلفة الفرصة البديلة).`
+      },
+      {
+        id: `q2`,
+        chapter: `الفصل الأول`,
+        prompt: `أيٌّ من العبارات التالية تصف العلاقة بين "التيار" و"الرصيد" بشكل صحيح؟`,
+        options: [
+          `الاستثمار رصيد ثابت في لحظة زمنية، ورأس المال تيار خلال فترة`,
+          `يزداد رصيد رأس المال إذا زاد تدفق الاستثمار بمعدل يفوق إهلاك رأس المال`,
+          `التيار والرصيد مصطلحان متطابقان في التحليل الاقتصادي`,
+          `الرصيد يُقاس خلال سنة كاملة بينما التيار يُقاس في لحظة واحدة`
+        ],
+        correct: 1,
+        explanation: `التيار (مثل الاستثمار) يعني التغير خلال فترة زمنية، بينما الرصيد (مثل رأس المال) كمية ثابتة في لحظة زمنية. ويزداد رصيد رأس المال عندما يفوق تدفق الاستثمار معدل إهلاك رأس المال.`
+      },
+      {
+        id: `q3`,
+        chapter: `الفصل الثاني`,
+        prompt: `إذا كانت الكمية المعروضة في السوق 19 وحدة والكمية المطلوبة 11 وحدة عند السعر 8، فإن حالة السوق هي:`,
+        options: [
+          `فائض طلب (عجز) بمقدار 8 وحدات يدفع السعر للارتفاع`,
+          `توازن سوقي تام عند السعر 8`,
+          `فائض عرض بمقدار 8 وحدات يضغط على السعر للانخفاض`,
+          `فائض عرض بمقدار 30 وحدة`
+        ],
+        correct: 2,
+        explanation: `الفائض أو العجز = الكمية المعروضة − الكمية المطلوبة = 19 − 11 = +8 وحدات (فائض عرض موجب)، مما يدفع المنتجين لتخفيض السعر حتى يعود السوق للتوازن (Qs = Qd).`
+      },
+      {
+        id: `q4`,
+        chapter: `الفصل الثالث`,
+        prompt: `تُعرّف المرونة بأنها مدى حساسية أو استجابة المتغير التابع للتغير في المتغير المستقل، وتقاس مرونة الطلب السعرية بـ:`,
+        options: [
+          `استجابة السعر للتغير في الدخل`,
+          `مدى استجابة الكمية المطلوبة للتغير في سعر السلعة`,
+          `مدى استجابة الكمية المعروضة للتغير في التكنولوجيا`,
+          `الفرق المطلق بين السعرين مقسوماً على الكمية`
+        ],
+        correct: 1,
+        explanation: `العبارة صحيحة في المفهوم العام للمرونة، وتختص مرونة الطلب السعرية (Ed) بقياس مدى حساسية أو استجابة الكمية المطلوبة للتغير في سعر السلعة نفسها (%ΔQd ÷ %ΔP).`
+      },
+      {
+        id: `q5`,
+        chapter: `الفصل الثالث`,
+        prompt: `إذا انخفض سعر نوع معين من الأحذية بنسبة 20% مما أدى إلى ارتفاع الكمية المطلوبة منها بنسبة 12%، فتكون مرونة الطلب السعرية تساوي:`,
+        options: [
+          `−1.67 (طلب مرن)`,
+          `−0.6 (طلب غير مرن)`,
+          `+0.6 (سلعة بديلة)`,
+          `−0.3 (طلب عديم المرونة)`
+        ],
+        correct: 1,
+        explanation: `معامل مرونة الطلب السعرية = النسبة المئوية للتغير في الكمية المطلوبة (+12%) ÷ النسبة المئوية للتغير في السعر (−20%) = −0.6. وبما أن القيمة المطلقة |−0.6| < 1 فالطلب غير مرن.`
+      },
+      {
+        id: `q6`,
+        chapter: `الفصل الثالث`,
+        prompt: `إذا كان معامل مرونة الطلب التقاطعية بين الشاي والقهوة موجباً، فإن ذلك يعني أن السلعتين:`,
+        options: [
+          `سلعتان مستقلتان تماماً`,
+          `سلعتان مكملتان`,
+          `سلعتان بديلتان`,
+          `سلعتان رديئتان`
+        ],
+        correct: 2,
+        explanation: `في السلع البديلة (مثل الشاي والقهوة)، يؤدي ارتفاع سعر إحداهما إلى زيادة الطلب على الأخرى، فيتحركان في نفس الاتجاه ويكون معامل المرونة التقاطعية موجباً (Exy > 0).`
+      },
+      {
+        id: `q7`,
+        chapter: `الفصل الرابع`,
+        prompt: `إذا رغب المستهلك في إنقاص المنفعة الحدية من سلعة ما حتى يصل إلى شرط التوازن فإنه:`,
+        options: [
+          `يزيد من استهلاكه من السلعة`,
+          `ينقص من استهلاكه من السلعة`,
+          `يدفع ثمناً أعلى لنفس الكمية`,
+          `يتوقف عن استهلاك السلع الأخرى`
+        ],
+        correct: 0,
+        explanation: `بموجب قانون تناقص المنفعة الحدية، كلما زاد المستهلك من عدد الوحدات المستهلكة من السلعة تتناقص منفعتها الحدية (MU) حتى يتساوى MU/P مع باقي السلع.`
+      },
+      {
+        id: `q8`,
+        chapter: `الفصل الرابع`,
+        prompt: `وفقاً لنظرية منحنيات السواء، يتحقق توازن المستهلك عندما:`,
+        options: [
+          `يختار مجموعة تقع على أدنى منحنى سواء`,
+          `يتساوى ميل خط الميزانية مع ميل منحنى السواء (MRS = P1/P2)`,
+          `تتقاطع منحنيات السواء مع بعضها عند نقطة الأصل`,
+          `ينفق نصف دخله فقط ويدخر الباقي`
+        ],
+        correct: 1,
+        explanation: `يختار المستهلك المجموعة السلعية التي يمس عندها خط الميزانية أعلى منحنى سواء متاح، وعند نقطة التماس يتساوى ميل خط الميزانية (P1/P2) مع ميل منحنى السواء (معدل الإحلال الحدي MRS).`
+      },
+      {
+        id: `q9`,
+        chapter: `الفصل الخامس`,
+        prompt: `ما العلاقة بين قانون تناقص الغلة ونظرية تكاليف الإنتاج في الأجل القصير؟`,
+        options: [
+          `تناقص الإنتاج الحدي يصاحبه ارتفاع في التكاليف الحدية (MC)`,
+          `تناقص الإنتاج الحدي يؤدي إلى انخفاض التكاليف الحدية`,
+          `لا توجد أي علاقة بين الإنتاجية والتكاليف`,
+          `التكاليف الثابتة تزداد باستمرار مع زيادة الإنتاج`
+        ],
+        correct: 0,
+        explanation: `عندما يبدأ الناتج الحدي للعامل الإضافي في التناقص (بسبب ثبات الآلات ورأس المال)، يصبح إنتاج كل وحدة إضافية أكثر تكلفة، فترتفع التكاليف الحدية (MC) ثم ترتفع التكاليف المتوسطة.`
+      },
+      {
+        id: `q10`,
+        chapter: `الفصل السادس`,
+        prompt: `في سوق المنافسة التامة يكون الإيراد الحدي مساوياً دائماً للسعر، بينما في الاحتكار التام:`,
+        options: [
+          `يكون الإيراد الحدي أكبر من السعر دائماً`,
+          `يكون الإيراد الحدي أقل من السعر عند مستويات البيع المختلفة`,
+          `يواجه المحتكر منحنى طلب أفقي تماماً`,
+          `تتحدد الأسعار عبر لجان التخطيط المركزية فقط`
+        ],
+        correct: 1,
+        explanation: `يواجه المحتكر منحنى طلب السوق المنحدر لأسفل؛ فلكي يبيع كمية أكبر يضطر لتخفيض السعر على جميع الوحدات، مما يجعل الإيراد الحدي (MR) أقل من السعر (P).`
+      }
+    ];
+
+    let appState = {
+      expanded: {},
+      mastered: {},
+      eqSim: { dShift: 0, sShift: 0, mktPrice: 6 },
+      elasticity: { mode: `price`, x1: 100, x2: 80, q1: 100, q2: 112 },
+      costs: { tfc: 100, k: 1.0, q: 6, p: 45 },
+      quiz: { answers: {}, streak: 0 }
+    };
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function updateHeaderProgress() {
+      const total = LESSON_IDS.length;
+      const masteredCount = LESSON_IDS.filter(function(id) { return !!appState.mastered[id]; }).length;
+      const pct = Math.round((masteredCount / total) * 100);
+
+      const headerTxt = document.getElementById('header-progress-text');
+      const statMastered = document.getElementById('stat-mastered');
+      const statPct = document.getElementById('stat-progress-pct');
+      const fill = document.getElementById('overall-progress-fill');
+      const bar = document.getElementById('overall-progressbar');
+
+      if (headerTxt) headerTxt.textContent = `الإنجاز: ${masteredCount} / ${total} درساً`;
+      if (statMastered) statMastered.textContent = `${masteredCount} / ${total}`;
+      if (statPct) statPct.textContent = `${pct}%`;
+      if (fill) fill.style.width = `${pct}%`;
+      if (bar) bar.setAttribute('aria-valuenow', String(pct));
+
+      const quizCorrectCount = QUIZ_QUESTIONS.filter(function(q) {
+        return appState.quiz.answers[q.id] === q.correct;
+      }).length;
+      const statQuiz = document.getElementById('stat-quiz-score');
+      if (statQuiz) statQuiz.textContent = `${quizCorrectCount} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    function applyExpandedVisuals() {
+      LESSON_IDS.forEach(function(id) {
+        const panel = document.getElementById(`exp-${id}`);
+        const card = document.getElementById(`card-${id}`);
+        const btn = card ? card.querySelector('.expand-btn') : null;
+        const isOpen = !!appState.expanded[id];
+        if (panel) {
+          if (isOpen) panel.classList.add('is-open');
+          else panel.classList.remove('is-open');
+        }
+        if (btn) {
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          const labelSpan = btn.querySelector('span');
+          if (labelSpan) {
+            labelSpan.textContent = isOpen ? `إخفاء الشرح المفصل` : `عرض الشرح المفصل الكامل`;
+          }
+        }
+      });
+    }
+
+    function applyMasteredVisuals() {
+      LESSON_IDS.forEach(function(id) {
+        const card = document.getElementById(`card-${id}`);
+        const btn = document.getElementById(`mbtn-${id}`);
+        const isDone = !!appState.mastered[id];
+        if (card) {
+          if (isDone) card.classList.add('is-mastered');
+          else card.classList.remove('is-mastered');
+        }
+        if (btn) {
+          if (isDone) {
+            btn.classList.add('active');
+            btn.textContent = `✓ تمت المذاكرة`;
+          } else {
+            btn.classList.remove('active');
+            btn.textContent = `تمت المذاكرة`;
+          }
+        }
+      });
+      updateHeaderProgress();
+    }
+
+    function toggleExplanation(id, btnEl) {
+      appState.expanded[id] = !appState.expanded[id];
+      applyExpandedVisuals();
+      saveState();
+      if (btnEl) btnEl.focus();
+    }
+
+    function toggleAllLessons(openFlag) {
+      LESSON_IDS.forEach(function(id) {
+        appState.expanded[id] = !!openFlag;
+      });
+      applyExpandedVisuals();
+      saveState();
+    }
+
+    function toggleMastered(id) {
+      appState.mastered[id] = !appState.mastered[id];
+      applyMasteredVisuals();
+      saveState();
+    }
+
+    function resetAllProgress(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn--danger-armed');
+        btn.textContent = `اضغط مرة أخرى لتأكيد المسح`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn--danger-armed');
+            btn.textContent = `إعادة ضبط التقدم`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn--danger-armed');
+      btn.textContent = `إعادة ضبط التقدم`;
+
+      appState = {
+        expanded: {},
+        mastered: {},
+        eqSim: { dShift: 0, sShift: 0, mktPrice: 6 },
+        elasticity: { mode: `price`, x1: 100, x2: 80, q1: 100, q2: 112 },
+        costs: { tfc: 100, k: 1.0, q: 6, p: 45 },
+        quiz: { answers: {}, streak: 0 }
+      };
+      syncControlsFromState();
+      applyExpandedVisuals();
+      applyMasteredVisuals();
+      renderEqSimulator();
+      computeElasticity();
+      computeCosts();
+      renderQuiz();
+      saveState();
+    }
+
+    /* =====================================================
+       SIMULATOR 1: SUPPLY & DEMAND EQUILIBRIUM
+    ===================================================== */
+    function onEqControlChange() {
+      const dEl = document.getElementById('slider-d-shift');
+      const sEl = document.getElementById('slider-s-shift');
+      if (dEl) appState.eqSim.dShift = Number(dEl.value);
+      if (sEl) appState.eqSim.sShift = Number(sEl.value);
+      renderEqSimulator();
+      saveState();
+    }
+
+    function onEqPriceSlider() {
+      const pEl = document.getElementById('slider-mkt-price');
+      if (pEl) appState.eqSim.mktPrice = Number(pEl.value);
+      renderEqSimulator();
+      saveState();
+    }
+
+    function applyEqPreset(dShift, sShift, priceOverride) {
+      appState.eqSim.dShift = dShift;
+      appState.eqSim.sShift = sShift;
+      const pStar = 6 + (dShift - sShift) / 4;
+      appState.eqSim.mktPrice = priceOverride !== null ? priceOverride : pStar;
+      syncControlsFromState();
+      renderEqSimulator();
+      saveState();
+    }
+
+    function snapToNewEquilibrium() {
+      const pStar = 6 + (appState.eqSim.dShift - appState.eqSim.sShift) / 4;
+      appState.eqSim.mktPrice = pStar;
+      syncControlsFromState();
+      renderEqSimulator();
+      saveState();
+    }
+
+    function resetEqSimulator() {
+      applyEqPreset(0, 0, 6);
+    }
+
+    function renderEqSimulator() {
+      const dShift = appState.eqSim.dShift;
+      const sShift = appState.eqSim.sShift;
+      const pMkt = appState.eqSim.mktPrice;
+
+      const dLbl = document.getElementById('val-d-shift');
+      const sLbl = document.getElementById('val-s-shift');
+      const pLbl = document.getElementById('val-mkt-price');
+      if (dLbl) dLbl.textContent = dShift > 0 ? `+${dShift}` : `${dShift}`;
+      if (sLbl) sLbl.textContent = sShift > 0 ? `+${sShift}` : `${sShift}`;
+      if (pLbl) pLbl.textContent = pMkt.toFixed(1);
+
+      const pStar = 6 + (dShift - sShift) / 4;
+      const qStar = 15 + (dShift + sShift) / 2;
+      const qdMkt = Math.max(0, 27 + dShift - 2 * pMkt);
+      const qsMkt = Math.max(0, 3 + sShift + 2 * pMkt);
+      const gap = qsMkt - qdMkt;
+
+      const kpiP = document.getElementById('kpi-eq-p');
+      const kpiQ = document.getElementById('kpi-eq-q');
+      const kpiQd = document.getElementById('kpi-mkt-qd');
+      const kpiQs = document.getElementById('kpi-mkt-qs');
+      if (kpiP) kpiP.textContent = pStar.toFixed(2);
+      if (kpiQ) kpiQ.textContent = qStar.toFixed(2);
+      if (kpiQd) kpiQd.textContent = qdMkt.toFixed(2);
+      if (kpiQs) kpiQs.textContent = qsMkt.toFixed(2);
+
+      const banner = document.getElementById('eq-status-banner');
+      if (banner) {
+        banner.className = 'status-banner';
+        if (Math.abs(gap) < 0.05) {
+          banner.textContent = `السوق في حالة توازن تام عند السعر ${pMkt.toFixed(1)}: الكمية المعروضة = المطلوبة = ${qStar.toFixed(1)} (الفائض والعجز = 0).`;
+        } else if (gap > 0) {
+          banner.classList.add('status-banner--surplus');
+          banner.textContent = `يوجد فائض عرض (Surplus) بمقدار ${gap.toFixed(1)} وحدة لأن المعروض (${qsMkt.toFixed(1)}) أكبر من المطلوب (${qdMkt.toFixed(1)})؛ مما يضغط على السعر للانخفاض نحو ${pStar.toFixed(2)}.`;
+        } else {
+          banner.classList.add('status-banner--shortage');
+          banner.textContent = `يوجد فائض طلب / عجز (Shortage) بمقدار ${Math.abs(gap).toFixed(1)} وحدة لأن المطلوب (${qdMkt.toFixed(1)}) أكبر من المعروض (${qsMkt.toFixed(1)})؛ مما يدفع السعر للارتفاع نحو ${pStar.toFixed(2)}.`;
+        }
+      }
+
+      // Render dynamic 5-row schedule table
+      const tbody = document.getElementById('sim-eq-tbody');
+      if (tbody) {
+        const prices = [2, 4, 6, 8, 10];
+        if (prices.indexOf(pStar) === -1) prices.push(pStar);
+        prices.sort(function(a, b) { return a - b; });
+        tbody.innerHTML = prices.map(function(p) {
+          const qd = Math.max(0, 27 + dShift - 2 * p);
+          const qs = Math.max(0, 3 + sShift + 2 * p);
+          const diff = qs - qd;
+          const isEq = Math.abs(diff) < 0.01;
+          const isMkt = Math.abs(p - pMkt) < 0.01;
+          const cls = isEq ? 'row-eq' : (isMkt ? 'row-selected' : '');
+          const diffStr = diff > 0 ? `+${diff.toFixed(1)}` : `${diff.toFixed(1)}`;
+          return `<tr class="${cls}">
+            <td class="mono-num">${p.toFixed(1)}${isEq ? ' (توازن)' : ''}</td>
+            <td class="mono-num">${qd.toFixed(1)}</td>
+            <td class="mono-num">${qs.toFixed(1)}</td>
+            <td class="mono-num">${diffStr}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      // Render SVG Chart (Q: 0..35, P: 0..14)
+      const svg = document.getElementById('eq-svg');
+      if (!svg) return;
+      const padL = 62, padR = 28, padT = 26, padB = 46;
+      const W = 600, H = 400;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxQ = 34, maxP = 14;
+
+      function xOf(q) { return padL + (q / maxQ) * plotW; }
+      function yOf(p) { return padT + plotH - (p / maxP) * plotH; }
+
+      // Grid lines
+      let gridHtml = '';
+      for (let p = 2; p <= 12; p += 2) {
+        const yy = yOf(p);
+        gridHtml += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>`;
+        gridHtml += `<text x="${padL - 8}" y="${yy + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11">${p}</text>`;
+      }
+      for (let q = 5; q <= 30; q += 5) {
+        const xx = xOf(q);
+        gridHtml += `<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${padT + plotH}" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>`;
+        gridHtml += `<text x="${xx}" y="${padT + plotH + 18}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11">${q}</text>`;
+      }
+
+      // Baseline D0 and S0 (dashed context if shifted)
+      let baselineHtml = '';
+      if (dShift !== 0) {
+        const pD0_top = 13.5, qD0_bot = 27;
+        baselineHtml += `<line x1="${xOf(0)}" y1="${yOf(pD0_top)}" x2="${xOf(qD0_bot)}" y2="${yOf(0)}" stroke="var(--data-context)" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+        baselineHtml += `<text x="${xOf(25.5)}" y="${yOf(0.8)}" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11">D0</text>`;
+      }
+      if (sShift !== 0) {
+        const qS0_start = 3, pS0_end = 13.5, qS0_end = 3 + 2 * 13.5;
+        baselineHtml += `<line x1="${xOf(qS0_start)}" y1="${yOf(0)}" x2="${xOf(qS0_end)}" y2="${yOf(pS0_end)}" stroke="var(--data-context)" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+        baselineHtml += `<text x="${xOf(28.5)}" y="${yOf(12.2)}" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11">S0</text>`;
+      }
+
+      // Shifted D1 endpoints clipped cleanly to [0..maxQ], [0..maxP]
+      const aD = 27 + dShift;
+      const dP1 = Math.min(maxP, aD / 2);
+      const dQ1 = Math.max(0, aD - 2 * dP1);
+      const dQ2 = Math.min(maxQ, aD);
+      const dP2 = Math.max(0, (aD - dQ2) / 2);
+
+      // Shifted S1 endpoints
+      const aS = 3 + sShift;
+      const sP1 = aS >= 0 ? 0 : Math.min(maxP, -aS / 2);
+      const sQ1 = Math.max(0, aS + 2 * sP1);
+      const sP2 = Math.min(maxP, (maxQ - aS) / 2);
+      const sQ2 = Math.min(maxQ, aS + 2 * sP2);
+
+      // Surplus / Shortage shading
+      let gapHtml = '';
+      const yMkt = yOf(pMkt);
+      if (Math.abs(gap) >= 0.05) {
+        const x1 = xOf(Math.min(qdMkt, qsMkt));
+        const x2 = xOf(Math.max(qdMkt, qsMkt));
+        const fillCol = gap > 0 ? 'var(--supply-tint)' : 'var(--demand-tint)';
+        const strokeCol = gap > 0 ? 'var(--data-4)' : 'var(--data-1)';
+        const labelTxt = gap > 0 ? `فائض عرض = ${gap.toFixed(1)}` : `عجز (فائض طلب) = ${Math.abs(gap).toFixed(1)}`;
+        gapHtml += `<rect x="${x1}" y="${yMkt - 10}" width="${Math.max(2, x2 - x1)}" height="20" fill="${fillCol}" stroke="${strokeCol}" stroke-width="1.5" rx="2"/>`;
+        gapHtml += `<line x1="${padL}" y1="${yMkt}" x2="${W - padR}" y2="${yMkt}" stroke="${strokeCol}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+        gapHtml += `<circle cx="${xOf(qdMkt)}" cy="${yMkt}" r="4.5" fill="var(--data-1)"/>`;
+        gapHtml += `<circle cx="${xOf(qsMkt)}" cy="${yMkt}" r="4.5" fill="var(--data-4)"/>`;
+        gapHtml += `<text x="${(x1 + x2) / 2}" y="${yMkt - 15}" text-anchor="middle" fill="${strokeCol}" font-family="var(--font-body)" font-size="12" font-weight="700">${labelTxt}</text>`;
+      }
+
+      const eqX = xOf(qStar), eqY = yOf(pStar);
+
+      svg.innerHTML = `
+        ${gridHtml}
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--on-surface)" stroke-width="1.5"/>
+        ${baselineHtml}
+        ${gapHtml}
+        <line x1="${xOf(dQ1)}" y1="${yOf(dP1)}" x2="${xOf(dQ2)}" y2="${yOf(dP2)}" stroke="var(--data-1)" stroke-width="3.2" stroke-linecap="round"/>
+        <text x="${xOf(dQ2) - 6}" y="${yOf(dP2) - 10}" text-anchor="end" fill="var(--data-1)" font-family="var(--font-mono)" font-size="13" font-weight="700">${dShift === 0 ? 'D (الطلب)' : 'D1 (الطلب)'}</text>
+        <line x1="${xOf(sQ1)}" y1="${yOf(sP1)}" x2="${xOf(sQ2)}" y2="${yOf(sP2)}" stroke="var(--data-4)" stroke-width="3.2" stroke-linecap="round"/>
+        <text x="${xOf(sQ2) - 6}" y="${yOf(sP2) + 16}" text-anchor="end" fill="var(--data-4)" font-family="var(--font-mono)" font-size="13" font-weight="700">${sShift === 0 ? 'S (العرض)' : 'S1 (العرض)'}</text>
+        <line x1="${eqX}" y1="${eqY}" x2="${eqX}" y2="${padT + plotH}" stroke="var(--data-3)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <line x1="${padL}" y1="${eqY}" x2="${eqX}" y2="${eqY}" stroke="var(--data-3)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <circle cx="${eqX}" cy="${eqY}" r="6.5" fill="var(--data-3)" stroke="var(--surface-container-low)" stroke-width="2"/>
+        <text x="${eqX + 10}" y="${eqY - 10}" fill="var(--data-3)" font-family="var(--font-mono)" font-size="12" font-weight="700">E* (${qStar.toFixed(1)}, ${pStar.toFixed(1)})</text>
+        <text x="${W - padR}" y="${padT + plotH + 34}" text-anchor="end" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">الكمية (Q)</text>
+        <text x="${padL - 10}" y="${padT - 8}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">السعر (P)</text>
+      `;
+    }
+
+    /* =====================================================
+       TOOL 2: ELASTICITY CALCULATOR
+    ===================================================== */
+    function setElasticityMode(mode) {
+      appState.elasticity.mode = mode;
+      updateElasticityLabels();
+      computeElasticity();
+      saveState();
+    }
+
+    function updateElasticityLabels() {
+      const mode = appState.elasticity.mode;
+      const tabs = ['price', 'arc', 'income', 'cross', 'supply'];
+      tabs.forEach(function(t) {
+        const el = document.getElementById(`el-tab-${t}`);
+        if (el) {
+          if (t === mode) el.classList.add('active');
+          else el.classList.remove('active');
+        }
+      });
+
+      const lx1 = document.getElementById('lbl-el-x1');
+      const lx2 = document.getElementById('lbl-el-x2');
+      const lq1 = document.getElementById('lbl-el-q1');
+      const lq2 = document.getElementById('lbl-el-q2');
+
+      if (mode === 'income') {
+        if (lx1) lx1.textContent = `الدخل الأول (I1)`;
+        if (lx2) lx2.textContent = `الدخل الثاني (I2)`;
+        if (lq1) lq1.textContent = `الكمية المطلوبة الأولى (Q1)`;
+        if (lq2) lq2.textContent = `الكمية المطلوبة الثانية (Q2)`;
+      } else if (mode === 'cross') {
+        if (lx1) lx1.textContent = `سعر السلعة الأخرى الأول (Py1)`;
+        if (lx2) lx2.textContent = `سعر السلعة الأخرى الثاني (Py2)`;
+        if (lq1) lq1.textContent = `كمية السلعة X الأولى (Qx1)`;
+        if (lq2) lq2.textContent = `كمية السلعة X الثانية (Qx2)`;
+      } else if (mode === 'supply') {
+        if (lx1) lx1.textContent = `السعر الأول (P1)`;
+        if (lx2) lx2.textContent = `السعر الثاني (P2)`;
+        if (lq1) lq1.textContent = `الكمية المعروضة الأولى (Qs1)`;
+        if (lq2) lq2.textContent = `الكمية المعروضة الثانية (Qs2)`;
+      } else {
+        if (lx1) lx1.textContent = `السعر الأول (P1)`;
+        if (lx2) lx2.textContent = `السعر الثاني (P2)`;
+        if (lq1) lq1.textContent = `الكمية المطلوبة الأولى (Q1)`;
+        if (lq2) lq2.textContent = `الكمية المطلوبة الثانية (Q2)`;
+      }
+    }
+
+    function loadElasticityShoePreset() {
+      appState.elasticity = { mode: `price`, x1: 100, x2: 80, q1: 100, q2: 112 };
+      syncControlsFromState();
+      updateElasticityLabels();
+      computeElasticity();
+      saveState();
+    }
+
+    function computeElasticity() {
+      const x1El = document.getElementById('el-x1');
+      const x2El = document.getElementById('el-x2');
+      const q1El = document.getElementById('el-q1');
+      const q2El = document.getElementById('el-q2');
+      if (!x1El || !x2El || !q1El || !q2El) return;
+
+      const x1 = Number(x1El.value) || 0;
+      const x2 = Number(x2El.value) || 0;
+      const q1 = Number(q1El.value) || 0;
+      const q2 = Number(q2El.value) || 0;
+
+      appState.elasticity.x1 = x1;
+      appState.elasticity.x2 = x2;
+      appState.elasticity.q1 = q1;
+      appState.elasticity.q2 = q2;
+
+      const mode = appState.elasticity.mode;
+      const coefEl = document.getElementById('el-res-coef');
+      const typeEl = document.getElementById('el-res-type');
+      const dqEl = document.getElementById('el-res-dq');
+      const dxEl = document.getElementById('el-res-dx');
+      const stepsBox = document.getElementById('el-steps-box');
+
+      const dQ = q2 - q1;
+      const dX = x2 - x1;
+      let pctQ = 0, pctX = 0, valid = true, errMsg = '';
+
+      if (mode === 'arc') {
+        const avgQ = (q1 + q2) / 2;
+        const avgX = (x1 + x2) / 2;
+        if (avgQ === 0 || avgX === 0 || dX === 0) {
+          valid = false;
+          errMsg = `يرجى التأكد من أن متوسط الكمية ومتوسط السعر والفرق بين السعرين غير مساوٍ للصفر.`;
+        } else {
+          pctQ = (dQ / avgQ) * 100;
+          pctX = (dX / avgX) * 100;
+        }
+      } else {
+        if (q1 <= 0 || x1 <= 0 || dX === 0) {
+          valid = false;
+          errMsg = `يرجى إدخال قيم موجبة للبداية (Q1 > 0, X1 > 0) وتغير غير صفري في المتغير المستقل.`;
+        } else {
+          pctQ = (dQ / q1) * 100;
+          pctX = (dX / x1) * 100;
+        }
+      }
+
+      if (!valid) {
+        if (coefEl) coefEl.textContent = `—`;
+        if (typeEl) typeEl.textContent = `بيانات غير مكتملة`;
+        if (dqEl) dqEl.textContent = `—`;
+        if (dxEl) dxEl.textContent = `—`;
+        if (stepsBox) stepsBox.innerHTML = `<p style="margin:0; color: var(--error); font-weight:600;">${errMsg}</p>`;
+        return;
+      }
+
+      const coef = pctQ / pctX;
+      const absC = Math.abs(coef);
+
+      let category = '';
+      let revenueNote = '';
+      if (mode === 'price' || mode === 'arc') {
+        if (absC === 0) category = `طلب عديم المرونة`;
+        else if (absC < 1) category = `طلب غير مرن (|Ed| < 1)`;
+        else if (Math.abs(absC - 1) < 0.001) category = `متكافئ المرونة (|Ed| = 1)`;
+        else category = `طلب مرن (|Ed| > 1)`;
+
+        const tr1 = x1 * q1;
+        const tr2 = x2 * q2;
+        revenueNote = `<strong>اختبار الإيراد الكلي (<bdi dir="ltr">TR = P × Q</bdi>):</strong> تغيّر الإيراد من <span class="mono-num">${tr1.toFixed(1)}</span> إلى <span class="mono-num">${tr2.toFixed(1)}</span> (فرق <span class="mono-num">${(tr2 - tr1 >= 0 ? '+' : '') + (tr2 - tr1).toFixed(1)}</span>).`;
+      } else if (mode === 'income') {
+        if (coef < 0) category = `سلعة دنيا / رديئة (EI < 0)`;
+        else if (coef <= 1) category = `سلعة عادية ضرورية (0 ≤ EI ≤ 1)`;
+        else category = `سلعة عادية كمالية (EI > 1)`;
+      } else if (mode === 'cross') {
+        if (Math.abs(coef) < 0.001) category = `سلعتان مستقلتان (Exy = 0)`;
+        else if (coef > 0) category = `سلعتان بديلتان (Exy > 0)`;
+        else category = `سلعتان مكملتان (Exy < 0)`;
+      } else if (mode === 'supply') {
+        if (absC === 0) category = `عرض عديم المرونة`;
+        else if (absC < 1) category = `عرض غير مرن (Es < 1)`;
+        else if (Math.abs(absC - 1) < 0.001) category = `عرض متكافئ المرونة (Es = 1)`;
+        else category = `عرض مرن (Es > 1)`;
+      }
+
+      if (coefEl) coefEl.textContent = coef.toFixed(2);
+      if (typeEl) typeEl.textContent = category;
+      if (dqEl) dqEl.textContent = `${pctQ >= 0 ? '+' : ''}${pctQ.toFixed(2)}%`;
+      if (dxEl) dxEl.textContent = `${pctX >= 0 ? '+' : ''}${pctX.toFixed(2)}%`;
+
+      if (stepsBox) {
+        stepsBox.innerHTML = `
+          <div><strong>الخطوة 1 — حساب التغير النسبي في الكمية:</strong> <span class="mono-num"><bdi dir="ltr">%ΔQ = (${dQ.toFixed(2)} ÷ ${mode === 'arc' ? ((q1 + q2) / 2).toFixed(2) : q1.toFixed(2)}) × 100 = ${pctQ.toFixed(2)}%</bdi></span></div>
+          <div><strong>الخطوة 2 — حساب التغير النسبي في المتغير المستقل:</strong> <span class="mono-num"><bdi dir="ltr">%ΔX = (${dX.toFixed(2)} ÷ ${mode === 'arc' ? ((x1 + x2) / 2).toFixed(2) : x1.toFixed(2)}) × 100 = ${pctX.toFixed(2)}%</bdi></span></div>
+          <div><strong>الخطوة 3 — قسمة النسبتين:</strong> <span class="mono-num"><bdi dir="ltr">E = (${pctQ.toFixed(2)}%) ÷ (${pctX.toFixed(2)}%) = ${coef.toFixed(3)}</bdi></span> ← <strong>${category}</strong></div>
+          ${revenueNote ? `<div>${revenueNote}</div>` : ''}
+        `;
+      }
+      saveState();
+    }
+
+    /* =====================================================
+       TOOL 3: COST & PROFIT CALCULATOR
+    ===================================================== */
+    function resetCostCalculator() {
+      appState.costs = { tfc: 100, k: 1.0, q: 6, p: 45 };
+      syncControlsFromState();
+      computeCosts();
+      saveState();
+    }
+
+    function computeCosts() {
+      const tfcEl = document.getElementById('cost-tfc');
+      const kEl = document.getElementById('cost-k');
+      const qEl = document.getElementById('cost-q');
+      const pEl = document.getElementById('cost-p');
+      if (!tfcEl || !kEl || !qEl || !pEl) return;
+
+      const tfc = Math.max(1, Number(tfcEl.value) || 100);
+      const k = Math.max(0.1, Number(kEl.value) || 1.0);
+      const qSel = Math.max(1, Math.min(10, Math.round(Number(qEl.value) || 6)));
+      const p = Math.max(0, Number(pEl.value) || 45);
+
+      appState.costs = { tfc: tfc, k: k, q: qSel, p: p };
+
+      const lTfc = document.getElementById('lbl-cost-tfc');
+      const lK = document.getElementById('lbl-cost-k');
+      const lQ = document.getElementById('lbl-cost-q');
+      const lP = document.getElementById('lbl-cost-p');
+      if (lTfc) lTfc.textContent = String(tfc);
+      if (lK) lK.textContent = k.toFixed(1);
+      if (lQ) lQ.textContent = String(qSel);
+      if (lP) lP.textContent = String(p);
+
+      const rows = [];
+      let prevTc = tfc;
+      for (let q = 1; q <= 10; q++) {
+        const tvc = k * (30 * q - 5 * q * q + 0.6 * q * q * q);
+        const tc = tfc + tvc;
+        const mc = tc - prevTc;
+        prevTc = tc;
+        const afc = tfc / q;
+        const avc = tvc / q;
+        const atc = tc / q;
+        const tr = p * q;
+        const profit = tr - tc;
+        rows.push({ q: q, tfc: tfc, tvc: tvc, tc: tc, mc: mc, afc: afc, avc: avc, atc: atc, tr: tr, profit: profit });
+      }
+
+      const sel = rows[qSel - 1] || rows[0];
+      if (!sel) return;
+      const kTc = document.getElementById('kpi-cost-tc');
+      const kMc = document.getElementById('kpi-cost-mc');
+      const kAtc = document.getElementById('kpi-cost-atc');
+      const kPr = document.getElementById('kpi-cost-profit');
+      if (kTc) kTc.textContent = sel.tc.toFixed(1);
+      if (kMc) kMc.textContent = sel.mc.toFixed(1);
+      if (kAtc) kAtc.textContent = sel.atc.toFixed(1);
+      if (kPr) kPr.textContent = `${sel.profit >= 0 ? '+' : ''}${sel.profit.toFixed(1)}`;
+
+      const banner = document.getElementById('cost-profit-banner');
+      if (banner) {
+        banner.className = 'status-banner';
+        if (sel.profit > 0.05) {
+          banner.textContent = `عند Q = ${sel.q} وسعر P = ${p}: تحقق المنشأة ربحاً اقتصادياً غير عادي (+${sel.profit.toFixed(1)}) لأن السعر أكبر من متوسط التكلفة الكلية (${sel.atc.toFixed(1)}).`;
+        } else if (Math.abs(sel.profit) <= 0.05) {
+          banner.textContent = `نقطة التعادل (Break-even): الإيراد الكلي يساوي التكلفة الكلية (الربح الاقتصادي = 0، تحقق المنشأة الربح العادي فقط).`;
+        } else if (p >= sel.avc) {
+          banner.classList.add('status-banner--shortage');
+          banner.textContent = `خسارة اقتصادية (${sel.profit.toFixed(1)})، لكن السعر (${p}) يغطي متوسط التكلفة المتغيرة (${sel.avc.toFixed(1)}) وجزءاً من الثابتة، فتستمر المنشأة في الأجل القصير.`;
+        } else {
+          banner.classList.add('status-banner--surplus');
+          banner.textContent = `خسارة جسيمة (${sel.profit.toFixed(1)}) لأن السعر (${p}) أقل من متوسط التكلفة المتغيرة (${sel.avc.toFixed(1)}) — يجب الإغلاق في الأجل القصير.`;
+        }
+      }
+
+      const stepsBox = document.getElementById('cost-steps-box');
+      if (stepsBox) {
+        stepsBox.innerHTML = `
+          <div><strong>1. التكلفة الكلية:</strong> <span class="mono-num"><bdi dir="ltr">TC = TFC + TVC = ${sel.tfc} + ${sel.tvc.toFixed(1)} = ${sel.tc.toFixed(1)}</bdi></span></div>
+          <div><strong>2. متوسط التكلفة الكلية:</strong> <span class="mono-num"><bdi dir="ltr">ATC = AFC + AVC = ${sel.afc.toFixed(1)} + ${sel.avc.toFixed(1)} = ${sel.atc.toFixed(1)}</bdi></span></div>
+          <div><strong>3. الإيراد والربح الاقتصادي:</strong> <span class="mono-num"><bdi dir="ltr">Π = (P × Q) − TC = (${p} × ${sel.q}) − ${sel.tc.toFixed(1)} = ${sel.profit.toFixed(1)}</bdi></span></div>
+        `;
+      }
+
+      const tbody = document.getElementById('cost-schedule-tbody');
+      if (tbody) {
+        tbody.innerHTML = rows.map(function(r) {
+          const cls = r.q === qSel ? 'row-selected' : '';
+          return `<tr class="${cls}">
+            <td class="mono-num">${r.q}</td>
+            <td class="mono-num">${r.tfc.toFixed(0)}</td>
+            <td class="mono-num">${r.tvc.toFixed(1)}</td>
+            <td class="mono-num">${r.tc.toFixed(1)}</td>
+            <td class="mono-num">${r.mc.toFixed(1)}</td>
+            <td class="mono-num">${r.avc.toFixed(1)}</td>
+            <td class="mono-num">${r.atc.toFixed(1)}</td>
+            <td class="mono-num">${r.profit >= 0 ? '+' : ''}${r.profit.toFixed(1)}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      // Render SVG Cost Curves
+      const svg = document.getElementById('cost-svg');
+      if (!svg) return;
+      const padL = 55, padR = 25, padT = 24, padB = 40;
+      const W = 600, H = 320;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxY = Math.max(120, Math.ceil(Math.max(rows[9].mc, rows[0].atc, p) / 20) * 20);
+
+      function xQ(q) { return padL + ((q - 0.5) / 10) * plotW; }
+      function yC(c) { return padT + plotH - (Math.min(c, maxY) / maxY) * plotH; }
+
+      let grid = '';
+      for (let g = 0; g <= 4; g++) {
+        const val = (maxY / 4) * g;
+        const yy = yC(val);
+        grid += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>`;
+        grid += `<text x="${padL - 8}" y="${yy + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11">${val.toFixed(0)}</text>`;
+      }
+      for (let q = 1; q <= 10; q++) {
+        const xx = xQ(q);
+        grid += `<text x="${xx}" y="${padT + plotH + 18}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11">${q}</text>`;
+      }
+
+      function buildPath(key) {
+        return rows.map(function(r, idx) {
+          return `${idx === 0 ? 'M' : 'L'} ${xQ(r.q).toFixed(1)} ${yC(r[key]).toFixed(1)}`;
+        }).join(' ');
+      }
+
+      const xSel = xQ(qSel);
+      const yP = yC(p);
+
+      svg.innerHTML = `
+        ${grid}
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <line x1="${padL}" y1="${yP}" x2="${W - padR}" y2="${yP}" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="${padL + 8}" y="${yP - 6}" fill="var(--data-3)" font-family="var(--font-mono)" font-size="11" font-weight="700">P = MR = ${p}</text>
+        <path d="${buildPath('afc')}" fill="none" stroke="var(--data-context)" stroke-width="1.8"/>
+        <path d="${buildPath('avc')}" fill="none" stroke="var(--data-2)" stroke-width="2.5"/>
+        <path d="${buildPath('atc')}" fill="none" stroke="var(--data-1)" stroke-width="3"/>
+        <path d="${buildPath('mc')}" fill="none" stroke="var(--data-4)" stroke-width="3"/>
+        <line x1="${xSel}" y1="${padT}" x2="${xSel}" y2="${padT + plotH}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <circle cx="${xSel}" cy="${yC(sel.mc)}" r="5" fill="var(--data-4)"/>
+        <circle cx="${xSel}" cy="${yC(sel.atc)}" r="5" fill="var(--data-1)"/>
+        <text x="${xQ(10) - 4}" y="${yC(rows[9].mc) - 8}" text-anchor="end" fill="var(--data-4)" font-family="var(--font-mono)" font-size="12" font-weight="700">MC</text>
+        <text x="${xQ(10) - 4}" y="${yC(rows[9].atc) - 8}" text-anchor="end" fill="var(--data-1)" font-family="var(--font-mono)" font-size="12" font-weight="700">ATC</text>
+        <text x="${xQ(10) - 4}" y="${yC(rows[9].avc) + 14}" text-anchor="end" fill="var(--tertiary)" font-family="var(--font-mono)" font-size="12" font-weight="700">AVC</text>
+        <text x="${W - padR}" y="${padT + plotH + 33}" text-anchor="end" fill="var(--on-surface)" font-family="var(--font-mono)" font-size="11">Q</text>
+      `;
+      saveState();
+    }
+
+    /* =====================================================
+       GAMIFIED QUIZ ENGINE
+    ===================================================== */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      const letters = ['أ', 'ب', 'ج', 'د'];
+      container.innerHTML = QUIZ_QUESTIONS.map(function(q, idx) {
+        const chosen = appState.quiz.answers[q.id];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = chosen === q.correct;
+
+        const optionsHtml = q.options.map(function(opt, oIdx) {
+          let cls = 'quiz-option-btn';
+          if (isAnswered) {
+            if (oIdx === q.correct) cls += ' is-correct';
+            else if (oIdx === chosen) cls += ' is-wrong';
+          }
+          return `<button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQuiz('${q.id}', ${oIdx})">
+            <span class="index-num">${letters[oIdx]}</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join('');
+
+        let fbCls = 'quiz-feedback';
+        if (isAnswered) {
+          fbCls += ' is-visible';
+          if (!isCorrect) fbCls += ' is-wrong';
+        }
+
+        return `<div class="quiz-question-card" id="quiz-card-${q.id}">
+          <div class="card-top-row">
+            <span class="index-num">السؤال ${idx + 1} من ${QUIZ_QUESTIONS.length}</span>
+            <span class="dossier-meta">${q.chapter}</span>
+          </div>
+          <h3 class="card-title" style="font-size: 1.15rem;">${q.prompt}</h3>
+          <div class="quiz-options">${optionsHtml}</div>
+          <div class="${fbCls}">
+            <strong>${isCorrect ? '✓ إجابة صحيحة!' : '✕ إجابة غير صحيحة — الإجابة الصحيحة: ' + letters[q.correct]}</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">${q.explanation}</p>
+          </div>
+        </div>`;
+      }).join('');
+
+      updateQuizKPIs();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      if (appState.quiz.answers[qId] !== undefined) return;
+      appState.quiz.answers[qId] = optIdx;
+      const qObj = QUIZ_QUESTIONS.find(function(q) { return q.id === qId; });
+      if (qObj && optIdx === qObj.correct) {
+        appState.quiz.streak = (appState.quiz.streak || 0) + 1;
+      } else {
+        appState.quiz.streak = 0;
+      }
+      renderQuiz();
+      updateHeaderProgress();
+      saveState();
+    }
+
+    function updateQuizKPIs() {
+      const answeredCount = Object.keys(appState.quiz.answers).length;
+      const correctCount = QUIZ_QUESTIONS.filter(function(q) {
+        return appState.quiz.answers[q.id] === q.correct;
+      }).length;
+      const acc = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      const sEl = document.getElementById('quiz-score-val');
+      const aEl = document.getElementById('quiz-answered-val');
+      const pEl = document.getElementById('quiz-accuracy-val');
+      const stEl = document.getElementById('quiz-streak-badge');
+
+      if (sEl) sEl.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+      if (aEl) aEl.textContent = `${answeredCount} / ${QUIZ_QUESTIONS.length}`;
+      if (pEl) pEl.textContent = `${acc}%`;
+      if (stEl) stEl.textContent = `السلسلة الصحيحة: ${appState.quiz.streak || 0}`;
+    }
+
+    function resetQuiz(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn--danger-armed');
+        btn.textContent = `تأكيد إعادة الاختبار؟`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn--danger-armed');
+            btn.textContent = `إعادة الاختبار من جديد`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn--danger-armed');
+      btn.textContent = `إعادة الاختبار من جديد`;
+
+      appState.quiz = { answers: {}, streak: 0 };
+      renderQuiz();
+      updateHeaderProgress();
+      saveState();
+    }
+
+    /* =====================================================
+       CONTROL SYNC & INITIALIZATION
+    ===================================================== */
+    function syncControlsFromState() {
+      const dEl = document.getElementById('slider-d-shift');
+      const sEl = document.getElementById('slider-s-shift');
+      const pEl = document.getElementById('slider-mkt-price');
+      if (dEl) dEl.value = String(appState.eqSim.dShift);
+      if (sEl) sEl.value = String(appState.eqSim.sShift);
+      if (pEl) pEl.value = String(appState.eqSim.mktPrice);
+
+      const ex1 = document.getElementById('el-x1');
+      const ex2 = document.getElementById('el-x2');
+      const eq1 = document.getElementById('el-q1');
+      const eq2 = document.getElementById('el-q2');
+      if (ex1) ex1.value = String(appState.elasticity.x1);
+      if (ex2) ex2.value = String(appState.elasticity.x2);
+      if (eq1) eq1.value = String(appState.elasticity.q1);
+      if (eq2) eq2.value = String(appState.elasticity.q2);
+
+      const cTfc = document.getElementById('cost-tfc');
+      const cK = document.getElementById('cost-k');
+      const cQ = document.getElementById('cost-q');
+      const cP = document.getElementById('cost-p');
+      if (cTfc) cTfc.value = String(appState.costs.tfc);
+      if (cK) cK.value = String(appState.costs.k);
+      if (cQ) cQ.value = String(appState.costs.q);
+      if (cP) cP.value = String(appState.costs.p);
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.expanded) appState.expanded = saved.expanded;
+            if (saved.mastered) appState.mastered = saved.mastered;
+            if (saved.eqSim) appState.eqSim = Object.assign({}, appState.eqSim, saved.eqSim);
+            if (saved.elasticity) appState.elasticity = Object.assign({}, appState.elasticity, saved.elasticity);
+            if (saved.costs) appState.costs = Object.assign({}, appState.costs, saved.costs);
+            if (saved.quiz) appState.quiz = Object.assign({}, appState.quiz, saved.quiz);
+          }
+        }
+      } catch (e) {}
+
+      syncControlsFromState();
+      applyExpandedVisuals();
+      applyMasteredVisuals();
+      updateElasticityLabels();
+      renderEqSimulator();
+      computeElasticity();
+      computeCosts();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

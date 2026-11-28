@@ -1,0 +1,3488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>أصول ومبادئ الإدارة — الدليل التفاعلي الشامل</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+      --surface-white: #ffffff;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Semantic */
+      --positive: #157a44;
+      --on-positive: #ffffff;
+      --positive-bg: #dff2e7;
+      --warning: #9a7300;
+      --warning-bg: #fff3c4;
+      --error-bg: #fde2e2;
+
+      /* Character illustration fills */
+      --skin-1: #f2c9a0;
+      --skin-2: #e5b386;
+      --skin-3: #d99f70;
+      --hair-dark: #1a1a1a;
+      --hair-gray: #6b6862;
+      --suit-navy: #1f3a60;
+      --suit-teal: #186461;
+      --suit-ochre: #b88400;
+
+      /* Focus ring */
+      --focus: #0055ff;
+
+      /* Fonts (Arabic first + Bauhaus sans/grotesk) */
+      --font-headline: 'Cairo', 'Space Grotesk', sans-serif;
+      --font-body: 'Cairo', 'Inter', sans-serif;
+      --font-label: 'Cairo', 'Space Grotesk', sans-serif;
+      --font-latin: 'Space Grotesk', 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 2.8vw, 3.6rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+    bdi {
+      font-family: var(--font-latin);
+      font-weight: 600;
+      unicode-bidi: isolate;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Masthead & Navigation */
+    .masthead {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-md);
+    }
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-pill {
+      border: var(--border-medium);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .progress-bar-wrap {
+      width: 150px;
+      height: 14px;
+      border: var(--border-medium);
+      background: var(--surface-white);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .nav-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: var(--label-size);
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-2px, -2px);
+    }
+    .nav-link.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Bauhaus Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-sm);
+      box-decoration-break: clone;
+    }
+    .standfirst {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .hero-figures {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+    }
+    .figure-tile {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .figure-tile.accent-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .figure-tile.accent-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .figure-tile.accent-blue .figure-caption {
+      color: var(--on-tertiary);
+    }
+    .figure-num {
+      font-family: var(--font-latin);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .figure-caption {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Teaching Trio Stage */
+    .trio-stage {
+      border: var(--border-thick);
+      background: var(--surface-container);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .trio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--border-medium);
+      padding-bottom: var(--space-sm);
+    }
+    .trio-stage-kicker {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .trio-characters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .char-btn {
+      border: var(--border-medium);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      padding: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      display: grid;
+      justify-items: center;
+      gap: var(--space-xs);
+      text-align: center;
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .char-btn:hover {
+      transform: translate(-2px, -2px);
+      background: var(--surface-container-high);
+    }
+    .char-btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(1px, 1px);
+    }
+    .char-name {
+      font-weight: 800;
+      font-size: var(--label-size);
+    }
+    .char-role {
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .speech-box {
+      border: var(--border-thick);
+      background: var(--surface-white);
+      padding: var(--space-md);
+      position: relative;
+    }
+    .speech-speaker {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 2px var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Animated SVG Characters */
+    .char-svg {
+      width: 78px;
+      height: 86px;
+      overflow: visible;
+    }
+    .char-svg-lg {
+      width: 96px;
+      height: 106px;
+      flex-shrink: 0;
+    }
+    @keyframes charBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes charWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
+    }
+    @keyframes charBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.15); }
+    }
+    .anim-bob {
+      animation: charBob 2.6s var(--ease-in-out) infinite;
+    }
+    .anim-arm {
+      transform-origin: 70% 65%;
+      animation: charWave 2.2s var(--ease-in-out) infinite;
+    }
+    .anim-eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: charBlink 4.2s ease-in-out infinite;
+    }
+
+    /* Section Openings (Bauhaus Treatment 3) */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--space-sm) solid var(--accent, var(--tertiary));
+    }
+    .chapter-section.accent-blue { --accent: var(--tertiary); }
+    .chapter-section.accent-red { --accent: var(--secondary); }
+    .chapter-section.accent-yellow { --accent: var(--primary-container); }
+    .chapter-section.accent-black { --accent: var(--primary); }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .accent-blue .kicker { background: var(--tertiary); color: var(--on-tertiary); }
+    .accent-yellow .kicker { background: var(--primary-container); color: var(--on-primary-container); border: var(--border-medium); }
+    .accent-red .kicker { background: var(--primary); color: var(--on-primary); }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .section-lede {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .study-check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--border-thick);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      box-shadow: var(--offset-shadow-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .study-check-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-2px, -2px);
+    }
+    .study-check-btn.done {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    /* Character Mentor Callout */
+    .mentor-callout {
+      border: var(--border-thick);
+      background: var(--surface-white);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+    .mentor-callout-body {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .mentor-badge {
+      display: inline-block;
+      width: fit-content;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+      padding: 2px var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+
+    /* Bauhaus Blocks & Cards */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block-white {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-white);
+      padding: var(--space-lg);
+    }
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asymmetric-grid-rev {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .summary-card {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .summary-card.highlight-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .summary-card.highlight-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .summary-card.highlight-blue p,
+    .summary-card.highlight-blue li,
+    .summary-card.highlight-blue .muted-text {
+      color: var(--on-tertiary);
+    }
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .term-badge {
+      display: inline-block;
+      border: var(--border-medium);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-latin);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .muted-text {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .clean-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Progressive Disclosure UI */
+    .disclosure-wrap {
+      border: var(--border-thick);
+      background: var(--surface-white);
+      box-shadow: var(--offset-shadow);
+    }
+    .disclosure-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      border: none;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 800;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: right;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .disclosure-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .disclosure-btn[aria-expanded="true"] {
+      border-bottom: var(--border-thick);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .disclosure-panel {
+      display: none;
+      padding: var(--space-lg);
+      background: var(--surface-white);
+      gap: var(--space-md);
+    }
+    .disclosure-panel.open {
+      display: grid;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .deep-subgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .deep-box {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .deep-box h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      font-weight: 800;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-white);
+      color: var(--on-surface);
+    }
+    .btn-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-2px, -2px);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn.active-tab {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Motion Graphic Frames */
+    .viz-frame {
+      border: var(--border-thick);
+      background: var(--surface-white);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .viz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-sm);
+    }
+    .viz-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .viz-svg-box {
+      width: 100%;
+      min-height: 250px;
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-md);
+      display: grid;
+      place-items: center;
+    }
+    .viz-svg-box svg {
+      width: 100%;
+      height: auto;
+      max-height: 340px;
+      display: block;
+    }
+
+    /* Tables (Bauhaus) */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--surface-white);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      border-bottom: var(--border-thick);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 800;
+      font-size: var(--label-size);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    /* Interactive 6M buttons & SWOT & Fayol 14 */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .swot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .swot-cell {
+      border: var(--border-thick);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .swot-cell:hover {
+      transform: translate(-2px, -2px);
+      background: var(--primary-container);
+    }
+    .swot-cell.active {
+      background: var(--primary-container);
+    }
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .principle-tile {
+      border: var(--border-medium);
+      background: var(--surface-white);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      text-align: right;
+      display: grid;
+      gap: 2px;
+      box-shadow: var(--offset-shadow-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .principle-tile:hover, .principle-tile.active {
+      background: var(--primary-container);
+      transform: translate(-2px, -2px);
+    }
+
+    /* Controls & Inputs */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-weight: 800;
+      font-size: var(--label-size);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .control-val {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-latin);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--tertiary);
+      height: 8px;
+      cursor: pointer;
+    }
+    select {
+      width: 100%;
+      min-height: 44px;
+      border: none;
+      border-bottom: var(--border-thick);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 2.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Simulator Metric Bars */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-meter {
+      height: 16px;
+      border: var(--border-medium);
+      background: var(--surface-white);
+      overflow: hidden;
+    }
+    .kpi-fill {
+      height: 100%;
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .kpi-fill.high { background: var(--positive); }
+    .kpi-fill.mid { background: var(--data-4); }
+    .kpi-fill.low { background: var(--secondary); }
+
+    /* Cases Stepper */
+    .case-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      border: var(--border-medium);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      min-height: 44px;
+      padding: var(--space-sm);
+      font-weight: 800;
+      font-size: var(--label-size);
+      cursor: pointer;
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .step-btn.active {
+      background: var(--primary-container);
+    }
+
+    /* Gamified Quiz */
+    .quiz-shell {
+      border: var(--border-thick);
+      background: var(--surface-white);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      width: 100%;
+      min-height: 50px;
+      padding: var(--space-md);
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: right;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      box-shadow: var(--offset-shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--primary-container);
+      transform: translate(-2px, -2px);
+    }
+    .quiz-opt.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .quiz-opt.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      border: var(--border-thick);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .quiz-feedback.ok { background: var(--positive-bg); }
+    .quiz-feedback.bad { background: var(--error-bg); }
+
+    /* Animated Blueprint / Gauge CSS hooks */
+    @keyframes dashMove {
+      to { stroke-dashoffset: -40; }
+    }
+    .flow-dash {
+      stroke-dasharray: 8 6;
+      animation: dashMove 1.8s linear infinite;
+    }
+    .scale-beam {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .gauge-needle {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-heavy);
+      padding: var(--space-xl) 0 var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .asymmetric-grid,
+      .asymmetric-grid-rev {
+        grid-template-columns: 1fr;
+      }
+      .hero-figures {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .hero-figures,
+      .trio-characters,
+      .swot-grid,
+      .kpi-grid,
+      .case-steps {
+        grid-template-columns: 1fr;
+      }
+      .mentor-callout,
+      .quiz-feedback {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Masthead & Quick Navigation -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="brand-tag">
+          <i data-lucide="layers" aria-hidden="true" width="18" height="18"></i>
+          <span>أصول ومبادئ الإدارة — <bdi dir="ltr">Principles of Management</bdi></span>
+        </div>
+        <div class="progress-strip">
+          <div class="progress-pill">
+            <i data-lucide="check-square" aria-hidden="true" width="16" height="16"></i>
+            <span id="study-progress-label">الفصول المنجزة: 0 / 7</span>
+          </div>
+          <div class="progress-bar-wrap" aria-label="نسبة التقدم في المنهج">
+            <div class="progress-bar-fill" id="study-progress-bar"></div>
+          </div>
+          <div class="progress-pill">
+            <i data-lucide="award" aria-hidden="true" width="16" height="16"></i>
+            <span id="top-quiz-score">نقاط الاختبار: 0 / 12</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-rail" aria-label="التنقل السريع بين فصول المنهج">
+        <a class="nav-link" href="#ch1">1. المدخل و <bdi dir="ltr">6M's</bdi></a>
+        <a class="nav-link" href="#ch2">2. المهارات والوظائف</a>
+        <a class="nav-link" href="#ch3">3. المدارس والاتجاهات</a>
+        <a class="nav-link" href="#ch4">4. التخطيط والقرارات</a>
+        <a class="nav-link" href="#ch5">5. التنظيم ونطاق الإشراف</a>
+        <a class="nav-link" href="#ch6">6. التوجيه والتحفيز</a>
+        <a class="nav-link" href="#ch7">7. الرقابة و <bdi dir="ltr">KPIs</bdi></a>
+        <a class="nav-link active" href="#sim-functions">المحاكي الشامل</a>
+        <a class="nav-link" href="#cases-section">حالات عملية</a>
+        <a class="nav-link" href="#quiz-section">اختبار التحدي</a>
+      </nav>
+    </header>
+
+    <!-- Hero & Interactive Teaching Trio -->
+    <section class="hero-grid" aria-labelledby="hero-title">
+      <div>
+        <h1 class="title" id="hero-title">
+          أصول <mark>الإدارة</mark> الحديثة: كيف تقود الموارد نحو الإنجاز؟
+        </h1>
+        <p class="standfirst">
+          رحلة تعليمية تفاعلية متكاملة باللغة العربية ومصطلحاتها الإنجليزية الأصيلة، تشرح مبادئ الإدارة من تعريفات الرواد وعناصر الإنتاج الستة (<bdi dir="ltr">6M’s</bdi>)، مروراً بالمدارس الكلاسيكية والكمية وإدارة الجودة الشاملة (<bdi dir="ltr">TQM</bdi>)، وصولاً إلى التخطيط والتنظيم والتوجيه والرقابة عبر محاكيات حية وشخصيات تعليمية ناطقة بالرسم.
+        </p>
+
+        <div class="hero-figures">
+          <div class="figure-tile accent-yellow">
+            <span class="figure-num">6M’s</span>
+            <span class="figure-caption">عناصر الإنتاج والموارد الأساسية</span>
+          </div>
+          <div class="figure-tile">
+            <span class="figure-num">4</span>
+            <span class="figure-caption">وظائف المدير: تخطيط، تنظيم، توجيه، رقابة</span>
+          </div>
+          <div class="figure-tile accent-blue">
+            <span class="figure-num">14</span>
+            <span class="figure-caption">مبدأً إدارياً صاغها هنري فايول</span>
+          </div>
+          <div class="figure-tile">
+            <span class="figure-num">3</span>
+            <span class="figure-caption">مهارات إدارية عبر مستويات الهرم</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Teaching Trio Stage -->
+      <aside class="trio-stage" aria-label="فريق الشخصيات التعليمية">
+        <div class="trio-header">
+          <span class="trio-stage-kicker">فريق الشرح التفاعلي</span>
+          <span class="muted-text" style="font-size: var(--label-size); font-weight: 700;">اضغط على الشخصية للتعرّف على دورها</span>
+        </div>
+
+        <div class="trio-characters">
+          <!-- Character 1: Dr. Karim (CEO / Mentor) -->
+          <button type="button" class="char-btn active" id="trio-btn-ceo" onclick="selectHeroCharacter('ceo')">
+            <svg class="char-svg" viewBox="0 0 100 110" aria-hidden="true">
+              <g class="anim-bob">
+                <rect x="24" y="62" width="52" height="42" rx="4" fill="var(--suit-navy)" stroke="var(--outline)" stroke-width="3"/>
+                <polygon points="50,64 40,84 50,96 60,84" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+                <circle cx="50" cy="36" r="22" fill="var(--skin-1)" stroke="var(--outline)" stroke-width="3"/>
+                <path d="M28,32 C30,14 70,14 72,32 C64,22 36,22 28,32 Z" fill="var(--hair-gray)" stroke="var(--outline)" stroke-width="2.5"/>
+                <rect x="33" y="30" width="14" height="10" rx="2" fill="none" stroke="var(--outline)" stroke-width="2.5"/>
+                <rect x="53" y="30" width="14" height="10" rx="2" fill="none" stroke="var(--outline)" stroke-width="2.5"/>
+                <line x1="47" y1="35" x2="53" y2="35" stroke="var(--outline)" stroke-width="2.5"/>
+                <circle class="anim-eye" cx="40" cy="35" r="2.2" fill="var(--on-surface)"/>
+                <circle class="anim-eye" cx="60" cy="35" r="2.2" fill="var(--on-surface)"/>
+                <path d="M42,47 Q50,53 58,47" fill="none" stroke="var(--outline)" stroke-width="2.5" stroke-linecap="round"/>
+                <g class="anim-arm">
+                  <rect x="74" y="54" width="14" height="24" rx="3" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                  <line x1="78" y1="62" x2="84" y2="62" stroke="var(--outline)" stroke-width="2"/>
+                  <line x1="78" y1="68" x2="84" y2="68" stroke="var(--outline)" stroke-width="2"/>
+                </g>
+              </g>
+            </svg>
+            <span class="char-name">د. كريم</span>
+            <span class="char-role">المدير التنفيذي والموجّه</span>
+          </button>
+
+          <!-- Character 2: Ms. Salma (Department Manager) -->
+          <button type="button" class="char-btn" id="trio-btn-mgr" onclick="selectHeroCharacter('mgr')">
+            <svg class="char-svg" viewBox="0 0 100 110" aria-hidden="true">
+              <g class="anim-bob">
+                <rect x="24" y="62" width="52" height="42" rx="4" fill="var(--suit-teal)" stroke="var(--outline)" stroke-width="3"/>
+                <path d="M24,34 C24,10 76,10 76,34 L78,56 L22,56 Z" fill="var(--hair-dark)" stroke="var(--outline)" stroke-width="2.5"/>
+                <circle cx="50" cy="37" r="20" fill="var(--skin-2)" stroke="var(--outline)" stroke-width="3"/>
+                <circle class="anim-eye" cx="42" cy="36" r="2.3" fill="var(--on-surface)"/>
+                <circle class="anim-eye" cx="58" cy="36" r="2.3" fill="var(--on-surface)"/>
+                <path d="M43,46 Q50,52 57,46" fill="none" stroke="var(--outline)" stroke-width="2.5" stroke-linecap="round"/>
+                <g class="anim-arm">
+                  <rect x="10" y="60" width="18" height="22" rx="2" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>
+                  <line x1="14" y1="67" x2="24" y2="67" stroke="var(--on-tertiary)" stroke-width="2"/>
+                  <line x1="14" y1="73" x2="22" y2="73" stroke="var(--on-tertiary)" stroke-width="2"/>
+                </g>
+              </g>
+            </svg>
+            <span class="char-name">أ. سلمى</span>
+            <span class="char-role">مديرة القسم والتنظيم</span>
+          </button>
+
+          <!-- Character 3: Eng. Tarek (Operations / Team Member) -->
+          <button type="button" class="char-btn" id="trio-btn-ops" onclick="selectHeroCharacter('ops')">
+            <svg class="char-svg" viewBox="0 0 100 110" aria-hidden="true">
+              <g class="anim-bob">
+                <rect x="24" y="62" width="52" height="42" rx="4" fill="var(--suit-ochre)" stroke="var(--outline)" stroke-width="3"/>
+                <circle cx="50" cy="37" r="21" fill="var(--skin-3)" stroke="var(--outline)" stroke-width="3"/>
+                <path d="M28,28 C34,14 66,14 72,28 Z" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>
+                <rect x="26" y="25" width="48" height="6" rx="2" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <circle class="anim-eye" cx="42" cy="38" r="2.3" fill="var(--on-surface)"/>
+                <circle class="anim-eye" cx="58" cy="38" r="2.3" fill="var(--on-surface)"/>
+                <path d="M42,48 Q50,54 58,48" fill="none" stroke="var(--outline)" stroke-width="2.5" stroke-linecap="round"/>
+                <g class="anim-arm">
+                  <circle cx="82" cy="64" r="8" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2.5"/>
+                  <circle cx="82" cy="64" r="3" fill="var(--surface-white)"/>
+                </g>
+              </g>
+            </svg>
+            <span class="char-name">م. طارق</span>
+            <span class="char-role">عضو الفريق والعمليات</span>
+          </button>
+        </div>
+
+        <div class="speech-box" aria-live="polite">
+          <span class="speech-speaker" id="hero-speaker-name">د. كريم — المدير التنفيذي والموجّه</span>
+          <p id="hero-speaker-text" style="margin: 0;">
+            أهلاً بك في رحلة أصول الإدارة! دوري في الإدارة العليا (<bdi dir="ltr">Top Management</bdi>) هو رسم الرؤية والسياسات العامة، واستخدام المهارات الفكرية لاتخاذ القرارات الاستراتيجية التي توازن بين الكفاءة والفاعلية.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- CHAPTER 1: Foundations, 6M's, Efficiency & Effectiveness   -->
+    <!-- ========================================================== -->
+    <section class="chapter-section accent-blue" id="ch1" aria-labelledby="ch1-title">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">الفصل الأول — الأساس النظري</span>
+          <h2 class="section-title" id="ch1-title">تعريف الإدارة، عناصر الإنتاج (<bdi dir="ltr">6M’s</bdi>)، والكفاءة مقابل الفاعلية</h2>
+          <p class="section-lede">
+            الإدارة هي المحرك الذي ينسّق الموارد المحدودة عبر الجهد البشري للوصول إلى أهداف المنظمة بأعلى كفاءة وفاعلية ممكنة.
+          </p>
+        </div>
+        <button type="button" class="study-check-btn" id="done-btn-ch1" onclick="toggleChapterDone('ch1')">
+          <i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i>
+          <span>تمت دراسة الفصل</span>
+        </button>
+      </div>
+
+      <!-- Character Insight -->
+      <div class="mentor-callout">
+        <svg class="char-svg-lg" viewBox="0 0 100 110" aria-hidden="true">
+          <g class="anim-bob">
+            <rect x="24" y="62" width="52" height="42" rx="4" fill="var(--suit-navy)" stroke="var(--outline)" stroke-width="3"/>
+            <polygon points="50,64 40,84 50,96 60,84" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+            <circle cx="50" cy="36" r="22" fill="var(--skin-1)" stroke="var(--outline)" stroke-width="3"/>
+            <path d="M28,32 C30,14 70,14 72,32 C64,22 36,22 28,32 Z" fill="var(--hair-gray)" stroke="var(--outline)" stroke-width="2.5"/>
+            <rect x="33" y="30" width="14" height="10" rx="2" fill="none" stroke="var(--outline)" stroke-width="2.5"/>
+            <rect x="53" y="30" width="14" height="10" rx="2" fill="none" stroke="var(--outline)" stroke-width="2.5"/>
+            <circle class="anim-eye" cx="40" cy="35" r="2.2" fill="var(--on-surface)"/>
+            <circle class="anim-eye" cx="60" cy="35" r="2.2" fill="var(--on-surface)"/>
+            <path d="M42,47 Q50,53 58,47" fill="none" stroke="var(--outline)" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div class="mentor-callout-body">
+          <span class="mentor-badge">توضيح د. كريم — الإدارة والفاعلية والكفاءة</span>
+          <p style="margin: 0;">
+            تذكّر القاعدة الذهبية في أصول الإدارة: <strong>الفاعلية (<bdi dir="ltr">Effectiveness</bdi>)</strong> تعني «مدى تحقيق أهداف المنظمة»، أما <strong>الكفاءة (<bdi dir="ltr">Efficiency</bdi>)</strong> فتعني «الاستخدام الأمثل للموارد والاقتصاد فيها واستغلالها بأقصى درجة ممكنة». والمنظمة الناجحة تحقق الاثنين معاً عبر <strong>العنصر البشري</strong> الذي يُعد أهم عناصر الإنتاج الستة!
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive 6M's Explorer + Visual Diagram -->
+      <div class="asymmetric-grid">
+        <div class="viz-frame">
+          <div class="viz-header">
+            <h3 class="viz-title">منظومة الموارد الستة (<bdi dir="ltr">6M’s</bdi>) وتحويلها لنتائج</h3>
+            <span class="term-badge">اضغط على أي مورد</span>
+          </div>
+          <div class="pill-row" id="m6-buttons">
+            <button type="button" class="btn btn-primary" onclick="select6M('manpower', this)">العنصر البشري (<bdi dir="ltr">Man Power</bdi>)</button>
+            <button type="button" class="btn btn-secondary" onclick="select6M('money', this)">المال (<bdi dir="ltr">Money</bdi>)</button>
+            <button type="button" class="btn btn-secondary" onclick="select6M('market', this)">السوق (<bdi dir="ltr">Market</bdi>)</button>
+            <button type="button" class="btn btn-secondary" onclick="select6M('materials', this)">المواد (<bdi dir="ltr">Materials</bdi>)</button>
+            <button type="button" class="btn btn-secondary" onclick="select6M('means', this)">الأدوات والوسائل (<bdi dir="ltr">Means</bdi>)</button>
+            <button type="button" class="btn btn-secondary" onclick="select6M('management', this)">الإدارة (<bdi dir="ltr">Management</bdi>)</button>
+          </div>
+          <div class="viz-svg-box">
+            <svg viewBox="0 0 640 230" aria-label="رسم تفاعلي لعناصر الإنتاج الستة">
+              <!-- Input Boxes -->
+              <rect id="m6-node-manpower" x="20" y="18" width="150" height="36" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+              <text x="95" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">العنصر البشري Man Power</text>
+
+              <rect id="m6-node-money" x="20" y="64" width="150" height="36" fill="var(--surface-white)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="95" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">المال Money</text>
+
+              <rect id="m6-node-materials" x="20" y="110" width="150" height="36" fill="var(--surface-white)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="95" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">المواد Materials</text>
+
+              <rect id="m6-node-means" x="20" y="156" width="150" height="36" fill="var(--surface-white)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="95" y="179" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">الأدوات والوسائل Means</text>
+
+              <!-- Animated flow lines -->
+              <path class="flow-dash" d="M170,36 L245,105" stroke="var(--tertiary)" stroke-width="3" fill="none"/>
+              <path class="flow-dash" d="M170,82 L245,112" stroke="var(--outline)" stroke-width="3" fill="none"/>
+              <path class="flow-dash" d="M170,128 L245,120" stroke="var(--outline)" stroke-width="3" fill="none"/>
+              <path class="flow-dash" d="M170,174 L245,128" stroke="var(--outline)" stroke-width="3" fill="none"/>
+
+              <!-- Management Hub -->
+              <rect id="m6-node-management" x="245" y="68" width="155" height="96" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+              <text x="322" y="106" text-anchor="middle" font-size="16" font-weight="800" fill="var(--on-tertiary)">الإدارة</text>
+              <text x="322" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-tertiary)">Management</text>
+              <text x="322" y="148" text-anchor="middle" font-size="11" fill="var(--on-tertiary)">تخطيط • تنظيم • توجيه • رقابة</text>
+
+              <!-- Output Arrow to Market & Goals -->
+              <path class="flow-dash" d="M400,116 L460,116" stroke="var(--secondary)" stroke-width="4" fill="none"/>
+              <polygon points="455,108 470,116 455,124" fill="var(--secondary)"/>
+
+              <rect id="m6-node-market" x="470" y="45" width="150" height="142" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+              <text x="545" y="78" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-surface)">تحقيق الأهداف</text>
+              <text x="545" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tertiary)">السوق Market</text>
+              <rect x="486" y="114" width="118" height="24" fill="var(--positive)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="545" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-positive)">الفاعلية Effectiveness</text>
+              <rect x="486" y="146" width="118" height="24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="545" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">الكفاءة Efficiency</text>
+            </svg>
+          </div>
+          <div class="block" id="m6-detail-box" style="padding: var(--space-md);">
+            <strong id="m6-detail-title">العنصر البشري (<bdi dir="ltr">Man Power</bdi>):</strong>
+            <p id="m6-detail-text" style="margin: var(--space-xs) 0 0 0;">
+              يُعد العنصر البشري أهم عوامل الإنتاج الستة؛ لذا تتركز الوظيفة الأساسية للإدارة في توجيه نشاط مجموعة من الأفراد نحو هدف مشترك وتنظيم جهودهم وتنسيقها لتحقيق الهدف.
+            </p>
+          </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="card-grid" style="grid-template-columns: 1fr;">
+          <article class="summary-card highlight-yellow">
+            <h3 class="card-title">
+              <span>الكفاءة مقابل الفاعلية</span>
+              <span class="term-badge"><bdi dir="ltr">Efficiency vs. Effectiveness</bdi></span>
+            </h3>
+            <ul class="clean-list">
+              <li><strong>الفاعلية (<bdi dir="ltr">Effectiveness</bdi>):</strong> مدى تحقيق أهداف المنظمة (التركيز على النتائج والغايات).</li>
+              <li><strong>الكفاءة (<bdi dir="ltr">Efficiency</bdi>):</strong> الاستخدام الأمثل للموارد والاقتصاد في استهلاكها لتحقيق أكبر قدر من الإنتاج بأقل تكلفة.</li>
+            </ul>
+          </article>
+
+          <article class="summary-card">
+            <h3 class="card-title">
+              <span>الإدارة: علم وفن</span>
+              <span class="term-badge"><bdi dir="ltr">Science & Art</bdi></span>
+            </h3>
+            <p class="muted-text">
+              الإدارة <strong>علم</strong> يرتكز على علم الاجتماع، والأسس والقوانين الاقتصادية، وعلم إدارة المورد البشري، والمنطق والتحليل المالي والتسويقي؛ وهي <strong>فن</strong> يتطلب مهارة تطبيقية وقيادية للتعامل مع البشر وتوجيههم.
+            </p>
+          </article>
+
+          <article class="summary-card highlight-blue">
+            <h3 class="card-title">
+              <span>أبرز تعريفات الرواد</span>
+              <span class="term-badge"><bdi dir="ltr">Pioneers</bdi></span>
+            </h3>
+            <ul class="clean-list">
+              <li><strong>تايلور:</strong> معرفة ما يمارسه الأفراد بدقة وضمان التطبيق بأفضل الطرق وأقل التكاليف.</li>
+              <li><strong>فايول:</strong> التنبؤ والتخطيط والتنظيم وإصدار الأوامر والتنسيق والرقابة.</li>
+              <li><strong>كونتز:</strong> تنفيذ الأشياء عن طريق الأشخاص.</li>
+              <li><strong>جون مي:</strong> فن الحصول على أقصى النتائج بأقل جهد لخدمة المجتمع وصاحب العمل والعاملين.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <!-- Progressive Disclosure Full Explanation -->
+      <div class="disclosure-wrap">
+        <button type="button" class="disclosure-btn" id="disc-btn-ch1" aria-expanded="false" aria-controls="disc-panel-ch1" onclick="toggleDisclosure('ch1')">
+          <span>عرض الشرح المفصل الكامل — الفصل الأول: المفهوم والعناصر والعلمية</span>
+          <i data-lucide="chevron-down" aria-hidden="true" width="20" height="20"></i>
+        </button>
+        <div class="disclosure-panel" id="disc-panel-ch1">
+          <div class="deep-subgrid">
+            <div class="deep-box">
+              <h4>1. التعريف الشامل للإدارة وعناصرها (<bdi dir="ltr">6M’s</bdi>)</h4>
+              <p>
+                الإدارة هي نشاط متميز يهدف إلى تحقيق نتائج محددة (الحصول على الأهداف بأقل تكلفة وأكبر قدر من الإنتاج) من خلال استغلال الموارد المتوفرة بأعلى درجة من الكفاءة الممكنة. وتُعرف عناصر الإنتاج الستة بـ <bdi dir="ltr">6M’s</bdi>: العنصر البشري (<bdi dir="ltr">Man Power</bdi>)، المال (<bdi dir="ltr">Money</bdi>)، السوق (<bdi dir="ltr">Market</bdi>)، المواد (<bdi dir="ltr">Materials</bdi>)، الأدوات والوسائل (<bdi dir="ltr">Means</bdi>)، والإدارة (<bdi dir="ltr">Management</bdi>). ولأن العامل الإنساني هو الأهم، فإن جوهر الإدارة هو توجيه نشاط مجموعة من الأفراد نحو هدف مشترك وتنظيم جهودهم وتنسيقها وجعل الآخرين ينفذون الأعمال المؤدية لتحقيق الأهداف.
+              </p>
+            </div>
+            <div class="deep-box">
+              <h4>2. مؤشرات تأكيد أن الإدارة علم (<bdi dir="ltr">Management as a Science</bdi>)</h4>
+              <ul class="clean-list">
+                <li><strong>الارتكاز على علم الاجتماع:</strong> لأن الإدارة تقوم أساساً على التعامل مع المورد البشري ودراسة دوافع الأفراد وقيمهم وسلوكهم الجماعي.</li>
+                <li><strong>العمل وفق أسس اقتصادية:</strong> تحكمها قوانين وقواعد اقتصادية في مختلف مجالات الإنتاج والتسعير وتخصيص الموارد.</li>
+                <li><strong>التعامل عبر إدارة المورد البشري:</strong> حيث يجب أن تكون الإدارة على علم دقيق بخصائص وصفات وقدرات من سيعملون في المنظمة.</li>
+                <li><strong>المنطق والتحليل العلمي:</strong> دراسة المشكلات واتخاذ القرارات والاعتماد على المنطق والتحليل عند إدارة الأموال وتسويق المنتجات.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الباحث / الرائد</th>
+                  <th>تعريف الإدارة كما ورد في المرجع</th>
+                  <th>التركيز الجوهري</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>فريدريك تايلور (<bdi dir="ltr">Taylor</bdi>)</strong></td>
+                  <td>معرفة ما يجب أن يمارسه الأفراد بدقة، والتأكد من تطبيقهم لذلك بأفضل الطرق وأقل التكاليف.</td>
+                  <td>الدقة العلمية وتقليل التكلفة</td>
+                </tr>
+                <tr>
+                  <td><strong>هنري فايول (<bdi dir="ltr">Fayol</bdi>)</strong></td>
+                  <td>الجهود المتعلقة بالتنبؤ والتخطيط والتنظيم وإصدار الأوامر والتنسيق والرقابة.</td>
+                  <td>العملية الإدارية ووظائفها</td>
+                </tr>
+                <tr>
+                  <td><strong>هارولد كونتز (<bdi dir="ltr">Koontz</bdi>)</strong></td>
+                  <td>تنفيذ الأشياء عن طريق الأشخاص.</td>
+                  <td>إنجاز الأعمال بواسطة الآخرين</td>
+                </tr>
+                <tr>
+                  <td><strong>جون مي (<bdi dir="ltr">John Mee</bdi>)</strong></td>
+                  <td>فن الحصول على أقصى النتائج بأقل جهد لتحقيق أقصى رواج وسعادة لصاحب العمل والعاملين وتقديم أفضل خدمة للمجتمع.</td>
+                  <td>توازن العائد والرضا وخدمة المجتمع</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- CHAPTER 2: Managerial Levels, Katz Skills & Functions      -->
+    <!-- ========================================================== -->
+    <section class="chapter-section accent-red" id="ch2" aria-labelledby="ch2-title">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">الفصل الثاني — المدير والمهارات والمنظمة</span>
+          <h2 class="section-title" id="ch2-title">المهارات الإدارية الثلاث (شكل 1)، وظائف المدير، ووظائف المنظمة</h2>
+          <p class="section-lede">
+            المدير هو الفرد الذي ينجز العمل من خلال مرؤوسيه، وتتبدل الأهمية النسبية لمهاراته الفكرية والإنسانية والفنية تبعاً لمستواه الإداري.
+          </p>
+        </div>
+        <button type="button" class="study-check-btn" id="done-btn-ch2" onclick="toggleChapterDone('ch2')">
+          <i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i>
+          <span>تمت دراسة الفصل</span>
+        </button>
+      </div>
+
+      <!-- Interactive Katz Skills Chart (Figure 1 from Textbook) -->
+      <div class="asymmetric-grid-rev">
+        <div class="card-grid" style="grid-template-columns: 1fr;">
+          <article class="summary-card">
+            <h3 class="card-title">
+              <span>المهارة الفكرية</span>
+              <span class="term-badge"><bdi dir="ltr">Conceptual Skill</bdi></span>
+            </h3>
+            <p class="muted-text">
+              القدرة على رؤية المنظمة ككل، وفهم العلاقات المتبادلة بين أجزائها، واتخاذ القرارات المتعلقة بالسياسات العامة والرئيسية. <strong>تبلغ ذروتها في الإدارة العليا</strong>.
+            </p>
+          </article>
+          <article class="summary-card highlight-yellow">
+            <h3 class="card-title">
+              <span>المهارة الإنسانية</span>
+              <span class="term-badge"><bdi dir="ltr">Human Skill</bdi></span>
+            </h3>
+            <p style="margin: 0;">
+              القدرة على التفاعل والعمل مع المرؤوسين والرؤساء والزملاء، وتكوين جماعات عمل فعالة، والاتصال الإقناعي، واكتشاف الدوافع الظاهرية والباطنية. <strong>مطلوبة بشكل متساوٍ في جميع المستويات</strong>.
+            </p>
+          </article>
+          <article class="summary-card">
+            <h3 class="card-title">
+              <span>المهارة الفنية (التقنية)</span>
+              <span class="term-badge"><bdi dir="ltr">Technical Skill</bdi></span>
+            </h3>
+            <p class="muted-text">
+              فهم طبيعة العمل واستعمال الأدوات والأساليب الفنية وحل المشكلات التنفيذية وتحديد الاختصاصات ومعايير الأداء. <strong>تزداد الحاجة إليها في الإدارة الدنيا</strong>.
+            </p>
+          </article>
+        </div>
+
+        <div class="viz-frame">
+          <div class="viz-header">
+            <h3 class="viz-title">شكل (1): الأهمية النسبية للمهارات وفقاً للمستويات الإدارية</h3>
+            <span class="term-badge">محاكاة تفاعلية</span>
+          </div>
+          <div class="pill-row">
+            <button type="button" class="btn btn-primary" id="lvl-btn-top" onclick="selectMgmtLevel('top')">الإدارة العليا (<bdi dir="ltr">Top</bdi>)</button>
+            <button type="button" class="btn btn-secondary" id="lvl-btn-mid" onclick="selectMgmtLevel('mid')">الإدارة الوسطى (<bdi dir="ltr">Middle</bdi>)</button>
+            <button type="button" class="btn btn-secondary" id="lvl-btn-low" onclick="selectMgmtLevel('low')">الإدارة الدنيا (<bdi dir="ltr">Lower</bdi>)</button>
+          </div>
+          <div class="viz-svg-box">
+            <svg viewBox="0 0 560 260" aria-label="الأهمية النسبية للمهارات الإدارية">
+              <!-- Axes -->
+              <line x1="60" y1="20" x2="60" y2="210" stroke="var(--outline)" stroke-width="2.5"/>
+              <line x1="60" y1="210" x2="530" y2="210" stroke="var(--outline)" stroke-width="2.5"/>
+              <line x1="60" y1="145" x2="530" y2="145" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="60" y1="80" x2="530" y2="80" stroke="var(--outline-variant)" stroke-width="1"/>
+
+              <!-- Conceptual Bar -->
+              <rect id="skill-bar-con" x="105" y="45" width="95" height="165" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text id="skill-val-con" x="152" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-surface)">55%</text>
+              <text x="152" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">المهارة الفكرية</text>
+
+              <!-- Human Bar -->
+              <rect id="skill-bar-hum" x="245" y="105" width="95" height="105" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text id="skill-val-hum" x="292" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-surface)">35%</text>
+              <text x="292" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">المهارة الإنسانية</text>
+
+              <!-- Technical Bar -->
+              <rect id="skill-bar-tec" x="385" y="180" width="95" height="30" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text id="skill-val-tec" x="432" y="171" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-surface)">10%</text>
+              <text x="432" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">المهارة الفنية</text>
+            </svg>
+          </div>
+          <div class="block" style="padding: var(--space-md);">
+            <strong id="lvl-desc-title">الإدارة العليا (<bdi dir="ltr">Top Management</bdi>):</strong>
+            <p id="lvl-desc-text" style="margin: var(--space-xs) 0 0 0;">
+              تكون المهارة الفكرية هي الأكثر ضرورة؛ حيث تتركز الحاجة إلى اتخاذ القرارات المتعلقة بالسياسات العامة والرئيسية للمنظمة، مع بقاء المهارة الإنسانية ضرورية للتنسيق والقيادة.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manager Functions vs Organization Functions -->
+      <div class="card-grid">
+        <article class="summary-card">
+          <h3 class="card-title">
+            <span>وظائف المدير الأربع</span>
+            <span class="term-badge"><bdi dir="ltr">Manager Functions</bdi></span>
+          </h3>
+          <ul class="clean-list">
+            <li><strong>التخطيط (<bdi dir="ltr">Planning</bdi>):</strong> الوظيفة الأساس (الأهداف، السياسات، الميزانيات التقديرية، برامج العمل الزمنية).</li>
+            <li><strong>التنظيم (<bdi dir="ltr">Organizing</bdi>):</strong> تحديد الوحدات، السلطات والمسئوليات، المركزية واللامركزية، ووضع الشخص المناسب في المكان المناسب.</li>
+            <li><strong>التوجيه (<bdi dir="ltr">Leading</bdi>):</strong> توجيه جهود الآخرين وتقديم النصح والإرشاد والمشورة لتحقيق الأداء المناسب.</li>
+            <li><strong>الرقابة (<bdi dir="ltr">Controlling</bdi>):</strong> التأكد من تنفيذ الموضوع، واتخاذ الإجراءات التصحيحية عند حدوث انحرافات مع التقييم المستمر.</li>
+          </ul>
+        </article>
+
+        <article class="summary-card">
+          <h3 class="card-title">
+            <span>المنظمة ووظائفها المتخصصة</span>
+            <span class="term-badge"><bdi dir="ltr">Organization Functions</bdi></span>
+          </h3>
+          <p class="muted-text">
+            المنظمة كيان تنظيمي يمثل نظاماً جزئياً (<bdi dir="ltr">Subsystem</bdi>) من البيئة المحيطة، وتمارس وظائف متخصصة لتحقيق أهدافها، أبرزها: <strong>وظيفة الإنتاج والعمليات (<bdi dir="ltr">Production & Operations</bdi>)</strong>، والتسويق (<bdi dir="ltr">Marketing</bdi>)، والتمويل (<bdi dir="ltr">Finance</bdi>)، والموارد البشرية (<bdi dir="ltr">HR</bdi>).
+          </p>
+        </article>
+      </div>
+
+      <!-- Progressive Disclosure -->
+      <div class="disclosure-wrap">
+        <button type="button" class="disclosure-btn" id="disc-btn-ch2" aria-expanded="false" aria-controls="disc-panel-ch2" onclick="toggleDisclosure('ch2')">
+          <span>عرض الشرح المفصل الكامل — الفصل الثاني: تفصيل المهارات ووظائف المدير والمنظمة</span>
+          <i data-lucide="chevron-down" aria-hidden="true" width="20" height="20"></i>
+        </button>
+        <div class="disclosure-panel" id="disc-panel-ch2">
+          <div class="deep-subgrid">
+            <div class="deep-box">
+              <h4>تفصيل المهارة الإنسانية (<bdi dir="ltr">Human Skill</bdi>)</h4>
+              <p>تتضمن القدرة على العمل والتفاعل مع المرؤوسين والرؤساء والزملاء وتكوين جماعات عمل فعالة والتوفيق بين أهداف التنظيم وأهداف العاملين، وتظهر في:</p>
+              <ul class="clean-list">
+                <li>مهارات التعامل مع الآخرين وبناء الثقة.</li>
+                <li>مهارات الاتصال الإقناعي للتوفيق بين الآراء المتعارضة.</li>
+                <li>مهارات البحث عن الدوافع الظاهرية والباطنية للعاملين.</li>
+              </ul>
+            </div>
+            <div class="deep-box">
+              <h4>تفصيل المهارة الفنية (<bdi dir="ltr">Technical Skill</bdi>)</h4>
+              <p>تتضح لدى المدير في المستويات الإشرافية والدنيا من خلال:</p>
+              <ul class="clean-list">
+                <li>تحديد الاختصاصات الخاصة بكل فرد بدقة.</li>
+                <li>تحديد الأسلوب الأمثل الواجب ممارسته في التنفيذ.</li>
+                <li>اختيار معايير الأداء المناسبة لمجازاة الأفراد وإثابتهم.</li>
+                <li>تحديد أهداف العمل التشغيلية بدقة وحل مشكلات التنفيذ الفعلي.</li>
+              </ul>
+            </div>
+            <div class="deep-box">
+              <h4>عناصر وظيفة التخطيط والتنظيم داخل وظائف المدير</h4>
+              <p><strong>التخطيط:</strong> تحديد الأهداف والإجراءات في ضوء الموارد البشرية والمادية والمعلوماتية، رسم السياسات، تحديد الميزانيات التقديرية، وتحديد برامج العمل الزمنية. ولا يمكن أن يتم تنظيم أو توجيه أو رقابة بدون خطة مسبقة.</p>
+              <p><strong>التنظيم:</strong> تحديد الوحدات والأقسام وتوضيح العلاقات بينها، تحديد السلطات والمسئوليات، تحديد درجة المركزية واللامركزية، ووضع الشخص المناسب في المكان المناسب.</p>
+            </div>
+            <div class="deep-box">
+              <h4>وظيفة الإنتاج والعمليات داخل وظائف المنظمة</h4>
+              <p>تعني كافة العمليات الفنية المتعلقة بإنتاج السلع بالمواصفات المطلوبة، بالكميات المحددة، في الوقت المناسب، وبالجودة المناسبة، باستخدام المواد والآلات والمهمات والعمالة وفق مستوى فني وتكنولوجي معين. ومن أنشطتها الفرعية: اختيار موقع المصنع، وإعداد التنظيم الداخلي للمصنع وأماكن وضع الآلات والمعدات وترتيبها.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- CHAPTER 3: Schools of Thought, Fayol's 14 & Modern Trends  -->
+    <!-- ========================================================== -->
+    <section class="chapter-section accent-yellow" id="ch3" aria-labelledby="ch3-title">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">الفصل الثالث — تطور الفكر الإداري</span>
+          <h2 class="section-title" id="ch3-title">المدارس الإدارية، مبادئ فايول الـ 14، والاتجاهات الحديثة (<bdi dir="ltr">TQM</bdi> والتغيير والتعلم)</h2>
+          <p class="section-lede">
+            من الإدارة العلمية وتقسيم العمل عند تايلور وفايول، إلى النماذج الرياضية للمدرسة الكمية، ثم إدارة الجودة الشاملة والتعلم التنظيمي.
+          </p>
+        </div>
+        <button type="button" class="study-check-btn" id="done-btn-ch3" onclick="toggleChapterDone('ch3')">
+          <i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i>
+          <span>تمت دراسة الفصل</span>
+        </button>
+      </div>
+
+      <!-- Interactive Fayol 14 Principles Explorer -->
+      <div class="viz-frame">
+        <div class="viz-header">
+          <h3 class="viz-title">مبادئ الإدارة الأربعة عشر عند هنري فايول (<bdi dir="ltr">Fayol’s 14 Principles</bdi>)</h3>
+          <span class="term-badge">اضغط على أي مبدأ لعرض شرحه</span>
+        </div>
+        <div class="principles-grid" id="fayol-grid"></div>
+        <div class="block" id="fayol-detail" style="padding: var(--space-md); background: var(--primary-container);">
+          <strong id="fayol-detail-title">1. تقسيم العمل (<bdi dir="ltr">Division of Work</bdi>):</strong>
+          <p id="fayol-detail-text" style="margin: var(--space-xs) 0 0 0;">
+            تجزئة العمل إلى عمليات جزئية من أجل التخصص في الأداء، وصولاً إلى زيادة مهارات الفرد العامل ورفع الكفاءة الإنتاجية.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Modern & Classical Pillars Cards -->
+      <div class="card-grid">
+        <article class="summary-card">
+          <h3 class="card-title">
+            <span>المدرسة الكمية</span>
+            <span class="term-badge"><bdi dir="ltr">Quantitative School</bdi></span>
+          </h3>
+          <p class="muted-text">
+            تعود جذورها للحرب العالمية الثانية وتضم ثلاثة فروع، أبرزها <strong>علم الإدارة (<bdi dir="ltr">Management Science</bdi>)</strong> الذي ينمي الأساليب والنماذج الرياضية والإحصائية لرفع كفاءة اتخاذ القرارات، وبحوث العمليات، وإدارة العمليات.
+          </p>
+        </article>
+
+        <article class="summary-card highlight-blue">
+          <h3 class="card-title">
+            <span>إدارة الجودة الشاملة</span>
+            <span class="term-badge"><bdi dir="ltr">TQM</bdi></span>
+          </h3>
+          <p style="margin: 0;">
+            التطوير المستمر للعمليات الإدارية بمراجعتها وتحليلها لرفع الأداء وتقليل الوقت بالاستغناء عن المهام غير الضرورية والاستجابة السريعة للعميل، مع الثقة والتفاعل الإيجابي والمكسب المشترك بين الإدارة والعاملين.
+          </p>
+        </article>
+
+        <article class="summary-card">
+          <h3 class="card-title">
+            <span>إدارة التغيير والتعلم التنظيمي</span>
+            <span class="term-badge"><bdi dir="ltr">Change & Learning</bdi></span>
+          </h3>
+          <p class="muted-text">
+            مواجهة التغيرات الاقتصادية والتكنولوجية والتشريعية والمنافسة الدولية بالاستجابة السريعة والتنبؤ واستغلال الفرص؛ مع <strong>التعلم من خلال العمل الفعلي</strong> و<strong>التعلم من خلال الإدارة</strong>.
+          </p>
+        </article>
+      </div>
+
+      <div class="disclosure-wrap">
+        <button type="button" class="disclosure-btn" id="disc-btn-ch3" aria-expanded="false" aria-controls="disc-panel-ch3" onclick="toggleDisclosure('ch3')">
+          <span>عرض الشرح المفصل الكامل — الفصل الثالث: فايول والمدرسة الكمية والاتجاهات الحديثة</span>
+          <i data-lucide="chevron-down" aria-hidden="true" width="20" height="20"></i>
+        </button>
+        <div class="disclosure-panel" id="disc-panel-ch3">
+          <div class="deep-subgrid">
+            <div class="deep-box">
+              <h4>السلطة والمسئولية ووظائف الإدارة عند فايول</h4>
+              <p><strong>السلطة (<bdi dir="ltr">Authority</bdi>):</strong> الحق في إصدار الأوامر، وتتكون من عنصرين: (1) <strong>السلطة الرسمية</strong> التي يستمدها المدير من وظيفته ومركزه الرسمي، (2) <strong>السلطة الشخصية</strong> التي يستمدها من ذكائه وخبرته وطريقة معاملته. أما <strong>المسئولية (<bdi dir="ltr">Responsibility</bdi>)</strong> فهي الالتزام بتنفيذ المهام والواجبات المحددة.</p>
+              <p>وحدد فايول خمس وظائف: التنبؤ والتخطيط، التنظيم، إصدار الأوامر (إلمام المدير بعمله وضمان التزام المرؤوسين)، التنسيق (إيجاد الترابط والتجانس نحو الأهداف)، والرقابة (تطابق الجهود والنشاطات مع الخطط).</p>
+            </div>
+            <div class="deep-box">
+              <h4>إدارة التغيير والتنافسية العالمية</h4>
+              <p>تواجه المنظمات تغيرات متلاحقة (اقتصادية، تكنولوجية، سياسية/تشريعية، وضغط الشركات الكبرى الأجنبية في الأسواق العالمية). ويتمثل دور المنظمة في 4 مهام: (1) القدرة على الاستجابة السريعة للتغييرات، (2) التنبؤ بالتغيرات البيئية المتوقعة، (3) الاستفادة من الفرص الحالية، (4) الإسهام في التغيرات المستقبلية في البيئة.</p>
+            </div>
+            <div class="deep-box">
+              <h4>التعلم التنظيمي وإدارة الجودة الشاملة (<bdi dir="ltr">TQM</bdi>)</h4>
+              <p>تقوم <bdi dir="ltr">TQM</bdi> على: الثقة والتفاعل الإيجابي المفتوح، وإدراك أن مكسب الإدارة أو العاملين مكسب للجميع، وتقييم من ينجز بمعايير الأداء والإنجاز. كما يرتكز التعلم التنظيمي على مسارين: <strong>التعلم من خلال العمل الفعلي أثناء التنفيذ</strong> (استخدام التقنيات الحالية في الإنتاج)، و<strong>التعلم من خلال الإدارة</strong> (تراكم المعرفة الفنية وغير الفنية لاتخاذ القرارات والمشاركة بين البحوث والتطوير والإنتاج والتسويق).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- CHAPTER 4: Planning, SWOT & Decision Making                -->
+    <!-- ========================================================== -->
+    <section class="chapter-section accent-black" id="ch4" aria-labelledby="ch4-title">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">الفصل الرابع — التخطيط وصناعة القرار</span>
+          <h2 class="section-title" id="ch4-title">التخطيط، تحليل البيئة (<bdi dir="ltr">SWOT</bdi>)، ونموذج اتخاذ القرارات</h2>
+          <p class="section-lede">
+            التخطيط هو العملية الواعية لتحديد الأهداف المستقبلية ودراسة العوامل الداخلية والخارجية واختيار أفضل طرق العمل لتحقيقها.
+          </p>
+        </div>
+        <button type="button" class="study-check-btn" id="done-btn-ch4" onclick="toggleChapterDone('ch4')">
+          <i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i>
+          <span>تمت دراسة الفصل</span>
+        </button>
+      </div>
+
+      <!-- Motion Graphics: Planning Blueprint + Decision Balance Scale -->
+      <div class="asymmetric-grid">
+        <div class="viz-frame">
+          <div class="viz-header">
+            <h3 class="viz-title">المخطط الهندسي للتخطيط (<bdi dir="ltr">Planning Roadmap Blueprint</bdi>)</h3>
+            <span class="term-badge">تحريك حي للمراحل</span>
+          </div>
+          <div class="viz-svg-box">
+            <svg viewBox="0 0 600 220" aria-label="خريطة طريق التخطيط الاستراتيجي">
+              <!-- Blueprint Grid -->
+              <rect x="10" y="10" width="580" height="200" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+              <line x1="10" y1="60" x2="590" y2="60" stroke="var(--on-tertiary)" stroke-opacity="0.25" stroke-width="1"/>
+              <line x1="10" y1="110" x2="590" y2="110" stroke="var(--on-tertiary)" stroke-opacity="0.25" stroke-width="1"/>
+              <line x1="10" y1="160" x2="590" y2="160" stroke="var(--on-tertiary)" stroke-opacity="0.25" stroke-width="1"/>
+              <line x1="150" y1="10" x2="150" y2="210" stroke="var(--on-tertiary)" stroke-opacity="0.25" stroke-width="1"/>
+              <line x1="300" y1="10" x2="300" y2="210" stroke="var(--on-tertiary)" stroke-opacity="0.25" stroke-width="1"/>
+              <line x1="450" y1="10" x2="450" y2="210" stroke="var(--on-tertiary)" stroke-opacity="0.25" stroke-width="1"/>
+
+              <!-- Animated Path -->
+              <path class="flow-dash" d="M85,115 L220,115 L360,115 L505,115" stroke="var(--primary-container)" stroke-width="4" fill="none"/>
+
+              <!-- Nodes -->
+              <rect x="30" y="75" width="115" height="80" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+              <text x="87" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-surface)">1. تحديد الأهداف</text>
+              <text x="87" y="130" text-anchor="middle" font-size="11" fill="var(--on-surface)">الأبعاد والموارد</text>
+
+              <rect x="170" y="75" width="115" height="80" fill="var(--surface-white)" stroke="var(--outline)" stroke-width="3"/>
+              <text x="227" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-surface)">2. رسم السياسات</text>
+              <text x="227" y="130" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">قواعد العمل</text>
+
+              <rect x="310" y="75" width="115" height="80" fill="var(--surface-white)" stroke="var(--outline)" stroke-width="3"/>
+              <text x="367" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-surface)">3. الميزانيات</text>
+              <text x="367" y="130" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">تقدير التكاليف</text>
+
+              <rect x="450" y="75" width="120" height="80" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+              <text x="510" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-surface)">4. الجداول الزمنية</text>
+              <text x="510" y="130" text-anchor="middle" font-size="11" fill="var(--on-surface)">برامج التنفيذ</text>
+            </svg>
+          </div>
+
+          <!-- Interactive SWOT Explorer -->
+          <div class="swot-grid">
+            <button type="button" class="swot-cell active" id="swot-s" onclick="selectSwot('s')">
+              <strong>S — نقاط القوة (<bdi dir="ltr">Strengths</bdi>)</strong>
+              <p class="muted-text" style="font-size: var(--label-size);">عوامل داخلية إيجابية</p>
+            </button>
+            <button type="button" class="swot-cell" id="swot-w" onclick="selectSwot('w')">
+              <strong>W — نقاط الضعف (<bdi dir="ltr">Weaknesses</bdi>)</strong>
+              <p class="muted-text" style="font-size: var(--label-size);">عوامل داخلية تحتاج معالجة</p>
+            </button>
+            <button type="button" class="swot-cell" id="swot-o" onclick="selectSwot('o')">
+              <strong>O — الفرص (<bdi dir="ltr">Opportunities</bdi>)</strong>
+              <p class="muted-text" style="font-size: var(--label-size);">عوامل خارجية مواتية</p>
+            </button>
+            <button type="button" class="swot-cell" id="swot-t" onclick="selectSwot('t')">
+              <strong>T — التهديدات (<bdi dir="ltr">Threats</bdi>)</strong>
+              <p class="muted-text" style="font-size: var(--label-size);">تحديات خارجية متوقعة</p>
+            </button>
+          </div>
+          <div class="block" style="padding: var(--space-md);">
+            <p id="swot-desc" style="margin: 0;">
+              <strong>نقاط القوة (البيئة الداخلية):</strong> مثل امتلاك كوادر بشرية مدربة، أو سمعة سوقية قوية، أو تقنية إنتاج متطورة تُستثمر عند وضع الخطة الاستراتيجية.
+            </p>
+          </div>
+        </div>
+
+        <!-- Decision Making Balance Scale -->
+        <div class="viz-frame">
+          <div class="viz-header">
+            <h3 class="viz-title">ميزان اتخاذ القرارات (<bdi dir="ltr">Decision Balance Scale</bdi>)</h3>
+            <span class="term-badge">اختبر البدائل</span>
+          </div>
+          <div class="viz-svg-box">
+            <svg viewBox="0 0 360 220" aria-label="ميزان اتخاذ القرار الإداري">
+              <!-- Base -->
+              <polygon points="150,200 210,200 185,95 175,95" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>
+              <rect x="120" y="198" width="120" height="12" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+              <!-- Tilting Beam -->
+              <g id="decision-scale-beam" class="scale-beam" style="transform: rotate(-8deg);">
+                <rect x="45" y="90" width="270" height="10" fill="var(--outline)"/>
+                <!-- Left Pan: Cost / Risk -->
+                <line x1="70" y1="100" x2="55" y2="145" stroke="var(--outline)" stroke-width="2.5"/>
+                <line x1="70" y1="100" x2="85" y2="145" stroke="var(--outline)" stroke-width="2.5"/>
+                <rect x="35" y="145" width="70" height="22" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2.5"/>
+                <text x="70" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="var(--surface-white)">المخاطر والتكلفة</text>
+                <!-- Right Pan: Expected Benefit -->
+                <line x1="290" y1="100" x2="275" y2="145" stroke="var(--outline)" stroke-width="2.5"/>
+                <line x1="290" y1="100" x2="305" y2="145" stroke="var(--outline)" stroke-width="2.5"/>
+                <rect x="255" y="145" width="70" height="22" fill="var(--positive)" stroke="var(--outline)" stroke-width="2.5"/>
+                <text x="290" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-positive)">العائد الاستراتيجي</text>
+              </g>
+              <circle cx="180" cy="95" r="8" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="dec-benefit-slider">
+              <span>وزن العائد والفرص المتوقعة</span>
+              <span class="control-val" id="dec-benefit-val">75%</span>
+            </label>
+            <input type="range" id="dec-benefit-slider" min="10" max="100" value="75" oninput="updateDecisionScale()">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="dec-risk-slider">
+              <span>وزن التكلفة والمخاطر المحتملة</span>
+              <span class="control-val" id="dec-risk-val">35%</span>
+            </label>
+            <input type="range" id="dec-risk-slider" min="10" max="100" value="35" oninput="updateDecisionScale()">
+          </div>
+          <div class="block" style="padding: var(--space-md);">
+            <strong id="dec-verdict-title">التوصية الإدارية:</strong>
+            <p id="dec-verdict-text" style="margin: var(--space-xs) 0 0 0;">
+              البديل مجدٍ بقوة؛ العائد المتوقع يفوق المخاطر بهامش واضح (+40 نقطة)، يُنصح باعتماد القرار مع وضع خطة رقابية.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclosure-wrap">
+        <button type="button" class="disclosure-btn" id="disc-btn-ch4" aria-expanded="false" aria-controls="disc-panel-ch4" onclick="toggleDisclosure('ch4')">
+          <span>عرض الشرح المفصل الكامل — الفصل الرابع: خصائص التخطيط الجيد وأنواعه واتخاذ القرار</span>
+          <i data-lucide="chevron-down" aria-hidden="true" width="20" height="20"></i>
+        </button>
+        <div class="disclosure-panel" id="disc-panel-ch4">
+          <div class="deep-subgrid">
+            <div class="deep-box">
+              <h4>مفهوم التخطيط وخصائص التخطيط الجيد</h4>
+              <p>التخطيط هو العملية الواعية التي يتم من خلالها تحديد الأهداف المطلوب تحقيقها مستقبلاً بدراسة العوامل الداخلية والخارجية المؤثرة فيه، واختيار أفضل طرق العمل المساعدة في تحقيق هذه الأهداف. ومن أبرز خصائصه:</p>
+              <ul class="clean-list">
+                <li><strong>نشاط ذهني:</strong> يتضمن التفكير الخلاق والتصور الواسع للمستقبل.</li>
+                <li><strong>الاهتمام بالمدخلات والمخرجات:</strong> لضمان التوازن بين الموارد والنتائج.</li>
+                <li><strong>استغلال الفرص وتذليل المعوقات:</strong> التعرف على الفرص المتاحة وتقليل أثر العقبات.</li>
+                <li><strong>توقع المشكلات المستقبلية:</strong> والسعي لاكتشاف الحلول المناسبة ومعالجتها ومنع تكرارها.</li>
+                <li><strong>تيسير العمليات الرقابية:</strong> إذ لا رقابة فعالة دون خطة مسبقة ومعايير للمتابعة المستمرة.</li>
+              </ul>
+            </div>
+            <div class="deep-box">
+              <h4>أنواع التخطيط والمشاركة فيه وخطوات اتخاذ القرار</h4>
+              <p>يُصنف التخطيط وفقاً للهدف إلى: <strong>التخطيط الاستراتيجي (<bdi dir="ltr">Strategic Planning</bdi>)</strong> الذي يهتم بالشئون العامة للمنظمة ككل وعلى المدى الطويل، و<strong>التخطيط التكتيكي (<bdi dir="ltr">Tactical</bdi>)</strong> للإدارة الوسطى، و<strong>التخطيط التشغيلي (<bdi dir="ltr">Operational</bdi>)</strong> للإدارة الدنيا. كما تعزز <strong>المشاركة في التخطيط</strong> التزام العاملين وتقلل مقاومة التغيير.</p>
+              <p><strong>مراحل اتخاذ القرار الرشيد (<bdi dir="ltr">Decision Making</bdi>):</strong> (1) تشخيص المشكلة وتحديدها، (2) جمع البيانات والمعلومات، (3) توليد البدائل الممكنة، (4) تقييم البدائل بالمنطق والنماذج الكمية، (5) اختيار البديل الأمثل، (6) التنفيذ والمتابعة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- CHAPTER 5: Organizing + Span of Control Explorer           -->
+    <!-- ========================================================== -->
+    <section class="chapter-section accent-blue" id="ch5" aria-labelledby="ch5-title">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">الفصل الخامس — التنظيم وبناء الهيكل</span>
+          <h2 class="section-title" id="ch5-title">التنظيم الإداري، مستكشف نطاق الإشراف (<bdi dir="ltr">Span of Control</bdi>)، والتفويض والمركزية</h2>
+          <p class="section-lede">
+            اكتشف عملياً كيف يؤثر نطاق الإشراف وحجم الفريق ودرجة التفويض على تحول الهيكل التنظيمي من هيكل طويل (<bdi dir="ltr">Tall</bdi>) إلى هيكل مسطح (<bdi dir="ltr">Flat</bdi>).
+          </p>
+        </div>
+        <button type="button" class="study-check-btn" id="done-btn-ch5" onclick="toggleChapterDone('ch5')">
+          <i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i>
+          <span>تمت دراسة الفصل</span>
+        </button>
+      </div>
+
+      <!-- Interactive Span of Control & Organizational Structure Explorer -->
+      <div class="asymmetric-grid-rev" id="span-explorer">
+        <div class="block-white" style="display: grid; gap: var(--space-md);">
+          <h3 class="viz-title" style="border-bottom: var(--border-thick); padding-bottom: var(--space-sm);">
+            ضوابط مستكشف الهيكل التنظيمي
+          </h3>
+
+          <div class="control-group">
+            <label class="control-label" for="org-team-slider">
+              <span>حجم القوى العاملة (<bdi dir="ltr">Team Size</bdi>)</span>
+              <span class="control-val" id="org-team-val">32 موظف</span>
+            </label>
+            <input type="range" id="org-team-slider" min="12" max="120" step="4" value="32" oninput="updateOrgStructure()">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="org-span-slider">
+              <span>نطاق الإشراف (<bdi dir="ltr">Span of Control</bdi>)</span>
+              <span class="control-val" id="org-span-val">4 مرؤوسين / مدير</span>
+            </label>
+            <input type="range" id="org-span-slider" min="2" max="10" step="1" value="4" oninput="updateOrgStructure()">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="org-cent-select">نمط السلطة (<bdi dir="ltr">Centralization vs. Decentralization</bdi>)</label>
+            <select id="org-cent-select" onchange="updateOrgStructure()">
+              <option value="centralized">مركزية عالية (تركز القرارات في القمة)</option>
+              <option value="balanced" selected>توازن بين المركزية والتفويض</option>
+              <option value="decentralized">لامركزية وتفويض واسع للسلطة (<bdi dir="ltr">Delegation</bdi>)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="org-dept-select">أساس التقسيم الإداري (<bdi dir="ltr">Departmentalization</bdi>)</label>
+            <select id="org-dept-select" onchange="updateOrgStructure()">
+              <option value="functional">التنظيم الرأسي الوظيفي والاستشاري (Line & Staff)</option>
+              <option value="process">التقسيم على أساس العمليات والتخصص</option>
+              <option value="customer">التقسيم على أساس العملاء (Customer-Based)</option>
+            </select>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="muted-text" style="font-size: var(--label-size); font-weight: 700;">المستويات الإدارية</span>
+              <strong style="font-size: 1.5rem;" id="org-layers-out">4 مستويات</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="muted-text" style="font-size: var(--label-size); font-weight: 700;">إجمالي المديرين</span>
+              <strong style="font-size: 1.5rem;" id="org-mgrs-out">11 مديراً</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="muted-text" style="font-size: var(--label-size); font-weight: 700;">شكل الهيكل</span>
+              <strong style="font-size: 1.15rem;" id="org-shape-out">متوازن / متوسط الطول</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="muted-text" style="font-size: var(--label-size); font-weight: 700;">سرعة القرار</span>
+              <strong style="font-size: 1.15rem;" id="org-speed-out">سريعة نسبياً</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-frame">
+          <div class="viz-header">
+            <h3 class="viz-title">الخريطة التنظيمية الحية (<bdi dir="ltr">Live Hierarchy Nodes</bdi>)</h3>
+            <span class="term-badge" id="org-structure-badge">هيكل متوسط</span>
+          </div>
+          <div class="viz-svg-box" style="min-height: 290px;">
+            <svg id="org-tree-svg" viewBox="0 0 600 280" aria-label="رسم تفاعلي للهيكل التنظيمي ونطاق الإشراف"></svg>
+          </div>
+          <div class="mentor-callout" style="box-shadow: none;">
+            <svg class="char-svg" viewBox="0 0 100 110" aria-hidden="true">
+              <g class="anim-bob">
+                <rect x="24" y="62" width="52" height="42" rx="4" fill="var(--suit-teal)" stroke="var(--outline)" stroke-width="3"/>
+                <path d="M24,34 C24,10 76,10 76,34 L78,56 L22,56 Z" fill="var(--hair-dark)" stroke="var(--outline)" stroke-width="2.5"/>
+                <circle cx="50" cy="37" r="20" fill="var(--skin-2)" stroke="var(--outline)" stroke-width="3"/>
+                <circle class="anim-eye" cx="42" cy="36" r="2.3" fill="var(--on-surface)"/>
+                <circle class="anim-eye" cx="58" cy="36" r="2.3" fill="var(--on-surface)"/>
+                <path d="M43,46 Q50,52 57,46" fill="none" stroke="var(--outline)" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <div class="mentor-callout-body">
+              <span class="mentor-badge">تحليل أ. سلمى الفوري</span>
+              <p id="org-salma-comment" style="margin: 0;">
+                نطاق الإشراف 4 مرؤوسين يحقق توازناً ممتازاً بين الرقابة الدقيقة والمرونة، ويدعم التخصص الوظيفي دون تضخم مفرط في عدد المستويات.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclosure-wrap">
+        <button type="button" class="disclosure-btn" id="disc-btn-ch5" aria-expanded="false" aria-controls="disc-panel-ch5" onclick="toggleDisclosure('ch5')">
+          <span>عرض الشرح المفصل الكامل — الفصل الخامس: التنظيم الرأسي الوظيفي، التقسيم، والمركزية</span>
+          <i data-lucide="chevron-down" aria-hidden="true" width="20" height="20"></i>
+        </button>
+        <div class="disclosure-panel" id="disc-panel-ch5">
+          <div class="deep-subgrid">
+            <div class="deep-box">
+              <h4>التنظيم الرأسي الوظيفي (الاستشاري <bdi dir="ltr">Line & Staff</bdi>)</h4>
+              <p><strong>مزاياه:</strong> (1) تفرغ المدير لعمله الإداري ملقياً عبء العمل الفني على مستشاره المختص (سلطة استشارية إرشادية بغير إلزام)، (2) عدم إضاعة وقت المدير في التفاصيل مما يتيح له إتقان العمل الإداري، (3) المرونة والسماح بالتوسع دون تعديل جذري في الهيكل.</p>
+              <p><strong>عيوبه:</strong> (1) ازدواج السلطة، (2) حدوث تضارب بين رأي الخبير الاستشاري وصاحب السلطة الرسمية.</p>
+            </div>
+            <div class="deep-box">
+              <h4>التقسيم على أساس العمليات وعلى أساس العملاء</h4>
+              <p><strong>تقسيم العمليات:</strong> يحقق مزايا التخصص وتقسيم العمل، والتوازن بين المراحل بما يضمن تدفق الإنتاج، لكنه قد يكشف عن صعوبة تنسيق علاقات العمل أو استخدام تقنيات عالية غير قابلة للتقسيم اقتصادياً، ويبرز الحاجة لتطوير المديرين.</p>
+              <p><strong>التقسيم على أساس العملاء (<bdi dir="ltr">Customer Departmentalization</bdi>):</strong> تجميع الأنشطة في وحدات تنظيمية متخصصة على أساس مجموعات العملاء الذين تتعامل معهم المنظمة.</p>
+            </div>
+            <div class="deep-box">
+              <h4>نطاق الإشراف، التفويض، والمركزية مقابل اللامركزية</h4>
+              <p>كلما ضاق نطاق الإشراف (<bdi dir="ltr">Narrow Span</bdi>) ارتفع عدد المستويات الإدارية وتشكل هيكل طويل (<bdi dir="ltr">Tall Structure</bdi>) يبطئ الاتصال ويزيد التكلفة الإدارية. وكلما اتسع نطاق الإشراف (<bdi dir="ltr">Wide Span</bdi>) أصبح الهيكل مسطحاً (<bdi dir="ltr">Flat Structure</bdi>) أسرع في اتخاذ القرار لكنه يتطلب <strong>تفويضاً (<bdi dir="ltr">Delegation</bdi>)</strong> واضحاً وكفاءة عالية من المرؤوسين، مع موازنة <strong>المركزية (<bdi dir="ltr">Centralization</bdi>)</strong> و<strong>اللامركزية (<bdi dir="ltr">Decentralization</bdi>)</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- CHAPTER 6: Leading, Communication & Motivation             -->
+    <!-- ========================================================== -->
+    <section class="chapter-section accent-red" id="ch6" aria-labelledby="ch6-title">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">الفصل السادس — العنصر البشري والتوجيه</span>
+          <h2 class="section-title" id="ch6-title">التوجيه (<bdi dir="ltr">Leading</bdi>)، الاتصال الإداري، ونظام التحفيز الفعّال</h2>
+          <p class="section-lede">
+            توجيه جهود الآخرين وتقديم النصح والإرشاد والمشورة عبر قنوات اتصال واضحة ونظام حوافز مرن يجمع بين المادي والمعنوي.
+          </p>
+        </div>
+        <button type="button" class="study-check-btn" id="done-btn-ch6" onclick="toggleChapterDone('ch6')">
+          <i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i>
+          <span>تمت دراسة الفصل</span>
+        </button>
+      </div>
+
+      <!-- Motion Graphic: Guiding Arrows & Motivation Alignment -->
+      <div class="asymmetric-grid">
+        <div class="viz-frame">
+          <div class="viz-header">
+            <h3 class="viz-title">أسهم التوجيه وتوحيد الجهود (<bdi dir="ltr">Leading & Alignment</bdi>)</h3>
+            <div class="pill-row">
+              <button type="button" class="btn btn-primary" id="lead-btn-aligned" onclick="setLeadingState('aligned')">توجيه واتصال فعّال</button>
+              <button type="button" class="btn btn-secondary" id="lead-btn-scattered" onclick="setLeadingState('scattered')">غياب التوجيه والتحفيز</button>
+            </div>
+          </div>
+          <div class="viz-svg-box">
+            <svg viewBox="0 0 580 210" aria-label="أسهم التوجيه وتوحيد جهود الفريق">
+              <!-- Target Goal -->
+              <circle cx="510" cy="105" r="46" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+              <circle cx="510" cy="105" r="24" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="510" y="170" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-surface)">هدف المنظمة</text>
+
+              <!-- Team Arrows Group -->
+              <g id="lead-arrows-group">
+                <path class="flow-dash" d="M60,45 L440,95" stroke="var(--tertiary)" stroke-width="4" fill="none"/>
+                <polygon points="434,86 452,97 432,102" fill="var(--tertiary)"/>
+                <path class="flow-dash" d="M60,105 L440,105" stroke="var(--positive)" stroke-width="4" fill="none"/>
+                <polygon points="434,97 452,105 434,113" fill="var(--positive)"/>
+                <path class="flow-dash" d="M60,165 L440,115" stroke="var(--tertiary)" stroke-width="4" fill="none"/>
+                <polygon points="432,108 452,113 434,124" fill="var(--tertiary)"/>
+              </g>
+              <rect x="20" y="30" width="90" height="30" fill="var(--surface-white)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="65" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">الإنتاج</text>
+              <rect x="20" y="90" width="90" height="30" fill="var(--surface-white)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="65" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">التسويق</text>
+              <rect x="20" y="150" width="90" height="30" fill="var(--surface-white)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="65" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">العمليات</text>
+            </svg>
+          </div>
+          <p id="lead-state-caption" class="muted-text" style="font-weight: 700;">
+            عندما يتوافر التوجيه السليم والاتصال الإقناعي ونظام التحفيز المرن، تتجه جهود جميع الأفراد والوحدات في مسار واحد نحو تحقيق الهدف المشترك.
+          </p>
+        </div>
+
+        <div class="card-grid" style="grid-template-columns: 1fr;">
+          <article class="summary-card">
+            <h3 class="card-title">
+              <span>أدوار الاتصال الإداري</span>
+              <span class="term-badge"><bdi dir="ltr">Communication</bdi></span>
+            </h3>
+            <ul class="clean-list">
+              <li>مساعدة الأفراد على فهم طبيعة المهام وتحديد دور ومكانة كل فرد وإجراءات العمل.</li>
+              <li>تحديد معوقات العمل: هل مصدرها التنظيم نفسه أم الأفراد، لإيجاد الحلول المناسبة.</li>
+              <li>تزويد القائد الإداري بقنوات تضمن إصدار ووصول القرار السليم في الوقت المناسب ومتابعة تنفيذه.</li>
+            </ul>
+          </article>
+          <article class="summary-card highlight-yellow">
+            <h3 class="card-title">
+              <span>مقومات نظام التحفيز الجيد</span>
+              <span class="term-badge"><bdi dir="ltr">Motivation</bdi></span>
+            </h3>
+            <ul class="clean-list">
+              <li><strong>عدم ثبات نظام الحوافز:</strong> مراجعته بصورة دورية ومستمرة لضمان مرونته وجدواه وتأثيره في الأفراد.</li>
+              <li><strong>التركيز على الحوافز المادية والمعنوية معاً:</strong> مع الموازنة بين الحوافز الفردية والجماعية، والإيجابية والسلبية (كالحرمان من المزايا).</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="disclosure-wrap">
+        <button type="button" class="disclosure-btn" id="disc-btn-ch6" aria-expanded="false" aria-controls="disc-panel-ch6" onclick="toggleDisclosure('ch6')">
+          <span>عرض الشرح المفصل الكامل — الفصل السادس: التوجيه، الاتصال، وتصنيفات الحوافز</span>
+          <i data-lucide="chevron-down" aria-hidden="true" width="20" height="20"></i>
+        </button>
+        <div class="disclosure-panel" id="disc-panel-ch6">
+          <div class="deep-subgrid">
+            <div class="deep-box">
+              <h4>ماهية وظيفة التوجيه (<bdi dir="ltr">Leading / Directing</bdi>)</h4>
+              <p>تعني وظيفة التوجيه توجيه جهود الآخرين التي يمارسها المدير كواحدة من مسئولياته الأساسية، كما تعني تقديم النصح والإرشاد والمشورة للمرؤوسين بما يحقق التوجيه الصحيح ويرشد جهودهم تجاه الأداء المناسب في المواقف المختلفة.</p>
+            </div>
+            <div class="deep-box">
+              <h4>تصنيف الحوافز (<bdi dir="ltr">Incentives Classification</bdi>)</h4>
+              <ul class="clean-list">
+                <li><strong>من حيث الطبيعة:</strong> حوافز مادية (أجور، مكافآت)، وحوافز معنوية أو عينية (تقدير، ترقية، إشادة).</li>
+                <li><strong>من حيث النطاق:</strong> حوافز فردية موجهة للفرد المتميز، وحوافز جماعية لتعزيز روح الفريق.</li>
+                <li><strong>من حيث الأثر:</strong> حوافز إيجابية (تشجيع ومنح مزايا)، وحوافز سلبية (الحرمان من المزايا العينية أو المعنوية عند التقصير).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- CHAPTER 7: Controlling & KPIs                              -->
+    <!-- ========================================================== -->
+    <section class="chapter-section accent-yellow" id="ch7" aria-labelledby="ch7-title">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">الفصل السابع — المتابعة والتصحيح</span>
+          <h2 class="section-title" id="ch7-title">الرقابة الإدارية (<bdi dir="ltr">Controlling</bdi>)، مؤشرات الأداء (<bdi dir="ltr">KPIs</bdi>)، وتصحيح المسار</h2>
+          <p class="section-lede">
+            الرقابة لا تعني تصحيح الأخطاء فحسب، وإنما تعني على وجه الدقة «تصحيح مسار العمل لرفع الكفاءة والفعالية» عبر مقارنة الأداء الفعلي بالأهداف الموضوعة.
+          </p>
+        </div>
+        <button type="button" class="study-check-btn" id="done-btn-ch7" onclick="toggleChapterDone('ch7')">
+          <i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i>
+          <span>تمت دراسة الفصل</span>
+        </button>
+      </div>
+
+      <!-- Motion Graphic: Target vs Actual Gauge -->
+      <div class="asymmetric-grid-rev">
+        <div class="card-grid" style="grid-template-columns: 1fr;">
+          <article class="summary-card">
+            <h3 class="card-title">
+              <span>أهداف الرقابة الإدارية</span>
+              <span class="term-badge"><bdi dir="ltr">Control Objectives</bdi></span>
+            </h3>
+            <ul class="clean-list">
+              <li>تحديد مكان وقوع الانحراف، وتحديد المسئولية، وكيفية تصحيحه في الوقت المناسب.</li>
+              <li>التحقق من الاستخدام الاقتصادي الأمثل للموارد المادية والبشرية في المجالات المحددة لها.</li>
+              <li>التأكد من أن نظم وأساليب العمل والإجراءات تساعد على تحقيق الأهداف بأكبر كفاءة وفي أسرع وقت.</li>
+            </ul>
+          </article>
+          <article class="summary-card highlight-blue">
+            <h3 class="card-title">
+              <span>أنواع الرقابة الثلاثة</span>
+              <span class="term-badge"><bdi dir="ltr">Types of Control</bdi></span>
+            </h3>
+            <ul class="clean-list">
+              <li><strong>رقابة وقائية / مسبقة (<bdi dir="ltr">Feedforward</bdi>):</strong> قبل التنفيذ لضمان جودة المدخلات.</li>
+              <li><strong>رقابة متزامنة (<bdi dir="ltr">Concurrent</bdi>):</strong> أثناء التنفيذ لتعديل الأداء فورياً.</li>
+              <li><strong>رقابة لاحقة / بعدية (<bdi dir="ltr">Feedback</bdi>):</strong> بعد التنفيذ لمقارنة النتائج النهائية بالخطط.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="viz-frame">
+          <div class="viz-header">
+            <h3 class="viz-title">عداد مقارنة الأداء الفعلي بالمستهدف (<bdi dir="ltr">Target vs. Actual KPI Gauge</bdi>)</h3>
+            <span class="term-badge">حرّك مؤشر الأداء</span>
+          </div>
+          <div class="viz-svg-box">
+            <svg viewBox="0 0 380 210" aria-label="مؤشر قياس الأداء الفعلي مقابل المخطط">
+              <!-- Gauge Arc Segments -->
+              <path d="M50,170 A140,140 0 0,1 120,49" fill="none" stroke="var(--secondary)" stroke-width="26"/>
+              <path d="M120,49 A140,140 0 0,1 260,49" fill="none" stroke="var(--primary-container)" stroke-width="26"/>
+              <path d="M260,49 A140,140 0 0,1 330,170" fill="none" stroke="var(--positive)" stroke-width="26"/>
+              <!-- Labels -->
+              <text x="55" y="195" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface)">انحراف حرج</text>
+              <text x="190" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface)">تحذير / متابعة</text>
+              <text x="325" y="195" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface)">تحقق الهدف</text>
+              <!-- Target Marker at 100% (right side) -->
+              <line x1="295" y1="68" x2="318" y2="50" stroke="var(--outline)" stroke-width="4"/>
+              <text x="335" y="45" font-size="11" font-weight="800" fill="var(--tertiary)">المستهدف 100%</text>
+              <!-- Needle -->
+              <g id="kpi-gauge-needle" class="gauge-needle" style="transform: rotate(35deg);">
+                <polygon points="186,170 194,170 190,62" fill="var(--outline)"/>
+              </g>
+              <circle cx="190" cy="170" r="14" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+              <text id="kpi-gauge-readout" x="190" y="135" text-anchor="middle" font-size="20" font-weight="800" fill="var(--on-surface)">82%</text>
+            </svg>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="ctrl-actual-slider">
+              <span>نسبة الأداء الفعلي المحقق (<bdi dir="ltr">Actual KPI</bdi>)</span>
+              <span class="control-val" id="ctrl-actual-val">82%</span>
+            </label>
+            <input type="range" id="ctrl-actual-slider" min="20" max="110" value="82" oninput="updateControlGauge()">
+          </div>
+          <div class="block" style="padding: var(--space-md);">
+            <strong id="ctrl-status-title">تقييم الرقابة:</strong>
+            <p id="ctrl-status-text" style="margin: var(--space-xs) 0 0 0;">
+              يوجد انحراف بسيط (-18%) عن الخطة الموضوعة؛ يستدعي تحديد سبب التأخير واتخاذ إجراء تصحيحي فوري لرفع الكفاءة والفعالية.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclosure-wrap">
+        <button type="button" class="disclosure-btn" id="disc-btn-ch7" aria-expanded="false" aria-controls="disc-panel-ch7" onclick="toggleDisclosure('ch7')">
+          <span>عرض الشرح المفصل الكامل — الفصل السابع: خطوات العملية الرقابية وتصحيح المسار</span>
+          <i data-lucide="chevron-down" aria-hidden="true" width="20" height="20"></i>
+        </button>
+        <div class="disclosure-panel" id="disc-panel-ch7">
+          <div class="deep-subgrid">
+            <div class="deep-box">
+              <h4>منطق العملية الرقابية ومقارنة الأداء</h4>
+              <p>تطرح الرقابة أسئلة محورية: هل تم تنفيذ العمل بكفاءة أم لا؟ وهل تم في الوقت المناسب؟ وبناءً على ذلك تتم <strong>مقارنة ما تم تحقيقه بالأهداف الموضوعة مسبقاً</strong> للتعرف على حجم الإنجاز المحقق فعلاً. وإذا وجد خطأ ما يجب تصحيحه في الوقت المناسب؛ لذا فالرقابة هي الوظيفة المعنية بمتابعة كافة وظائف المنظمة لتقييم أدائها تجاه تحقيق أهدافها.</p>
+            </div>
+            <div class="deep-box">
+              <h4>لماذا لا تقتصر الرقابة على تصيد الأخطاء؟</h4>
+              <p>تؤكد أصول الإدارة أن الرقابة ليست تصحيحاً شكلياً للأخطاء بعد فوات الأوان، بل هي <strong>تصحيح مسار العمل</strong> لضمان الاستخدام الاقتصادي الأمثل للموارد المادية والبشرية، وضمان التزام النظم والإجراءات بتحقيق الأهداف بأكبر كفاءة وأسرع وقت.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- INTEGRATED SIMULATOR: Management Functions & Decision Lab  -->
+    <!-- ========================================================== -->
+    <section class="chapter-section accent-black" id="sim-functions" aria-labelledby="sim-title">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">المختبر التفاعلي — تطبيق شامل</span>
+          <h2 class="section-title" id="sim-title">محاكي وظائف الإدارة واتخاذ القرارات (<bdi dir="ltr">Management Simulator</bdi>)</h2>
+          <p class="section-lede">
+            اختر سيناريو إدارياً حقيقياً أو اضبط أذرع الإدارة الأربع لتشاهد فوراً كيف يتأثر ميزان القرار، الكفاءة (<bdi dir="ltr">Efficiency</bdi>)، والفاعلية (<bdi dir="ltr">Effectiveness</bdi>)، مع تعليق الشخصيات.
+          </p>
+        </div>
+      </div>
+
+      <!-- Scenario Presets -->
+      <div class="pill-row">
+        <button type="button" class="btn btn-primary" onclick="applySimPreset('balanced', this)">سيناريو التوازن الاستراتيجي</button>
+        <button type="button" class="btn btn-secondary" onclick="applySimPreset('crisis_quality', this)">أزمة انخفاض الجودة (<bdi dir="ltr">TQM</bdi>)</button>
+        <button type="button" class="btn btn-secondary" onclick="applySimPreset('low_morale', this)">تراجع الدافعية والاتصال</button>
+        <button type="button" class="btn btn-secondary" onclick="applySimPreset('no_plan', this)">التشغيل بدون تخطيط مسبق</button>
+      </div>
+
+      <div class="asymmetric-grid">
+        <!-- Levers Panel -->
+        <div class="block-white" style="display: grid; gap: var(--space-md);">
+          <h3 class="viz-title" style="border-bottom: var(--border-thick); padding-bottom: var(--space-sm);">
+            أذرع الإدارة الأربع (<bdi dir="ltr">4 Functions Levers</bdi>)
+          </h3>
+
+          <div class="control-group">
+            <label class="control-label" for="sim-plan">
+              <span>1. جودة التخطيط وتحليل <bdi dir="ltr">SWOT</bdi> (<bdi dir="ltr">Planning</bdi>)</span>
+              <span class="control-val" id="sim-plan-val">80%</span>
+            </label>
+            <input type="range" id="sim-plan" min="10" max="100" value="80" oninput="runManagementSim()">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="sim-org">
+              <span>2. وضوح التنظيم والتفويض (<bdi dir="ltr">Organizing</bdi>)</span>
+              <span class="control-val" id="sim-org-val">75%</span>
+            </label>
+            <input type="range" id="sim-org" min="10" max="100" value="75" oninput="runManagementSim()">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="sim-lead">
+              <span>3. التوجيه والاتصال والتحفيز (<bdi dir="ltr">Leading</bdi>)</span>
+              <span class="control-val" id="sim-lead-val">80%</span>
+            </label>
+            <input type="range" id="sim-lead" min="10" max="100" value="80" oninput="runManagementSim()">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="sim-ctrl">
+              <span>4. دقة الرقابة ومؤشرات <bdi dir="ltr">KPIs</bdi> (<bdi dir="ltr">Controlling</bdi>)</span>
+              <span class="control-val" id="sim-ctrl-val">75%</span>
+            </label>
+            <input type="range" id="sim-ctrl" min="10" max="100" value="75" oninput="runManagementSim()">
+          </div>
+        </div>
+
+        <!-- Live Outputs & Character Feedback -->
+        <div class="viz-frame">
+          <div class="viz-header">
+            <h3 class="viz-title">مخرجات الأداء المؤسسي والقرار</h3>
+            <span class="term-badge" id="sim-grade-badge">أداء متوازن</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="control-label">
+                <span>الفاعلية (<bdi dir="ltr">Effectiveness</bdi>)</span>
+                <strong id="sim-eff-pct">79%</strong>
+              </div>
+              <div class="kpi-meter"><div class="kpi-fill high" id="sim-eff-bar" style="width: 79%;"></div></div>
+            </div>
+            <div class="kpi-card">
+              <div class="control-label">
+                <span>الكفاءة (<bdi dir="ltr">Efficiency</bdi>)</span>
+                <strong id="sim-efc-pct">77%</strong>
+              </div>
+              <div class="kpi-meter"><div class="kpi-fill high" id="sim-efc-bar" style="width: 77%;"></div></div>
+            </div>
+            <div class="kpi-card">
+              <div class="control-label">
+                <span>روح الفريق (<bdi dir="ltr">Morale</bdi>)</span>
+                <strong id="sim-mor-pct">78%</strong>
+              </div>
+              <div class="kpi-meter"><div class="kpi-fill high" id="sim-mor-bar" style="width: 78%;"></div></div>
+            </div>
+            <div class="kpi-card">
+              <div class="control-label">
+                <span>الجودة الشاملة (<bdi dir="ltr">TQM</bdi>)</span>
+                <strong id="sim-tqm-pct">78%</strong>
+              </div>
+              <div class="kpi-meter"><div class="kpi-fill high" id="sim-tqm-bar" style="width: 78%;"></div></div>
+            </div>
+          </div>
+
+          <div class="mentor-callout" style="box-shadow: none;">
+            <svg class="char-svg" viewBox="0 0 100 110" aria-hidden="true">
+              <g class="anim-bob">
+                <rect x="24" y="62" width="52" height="42" rx="4" fill="var(--suit-ochre)" stroke="var(--outline)" stroke-width="3"/>
+                <circle cx="50" cy="37" r="21" fill="var(--skin-3)" stroke="var(--outline)" stroke-width="3"/>
+                <path d="M28,28 C34,14 66,14 72,28 Z" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>
+                <rect x="26" y="25" width="48" height="6" rx="2" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <circle class="anim-eye" cx="42" cy="38" r="2.3" fill="var(--on-surface)"/>
+                <circle class="anim-eye" cx="58" cy="38" r="2.3" fill="var(--on-surface)"/>
+                <path d="M42,48 Q50,54 58,48" fill="none" stroke="var(--outline)" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <div class="mentor-callout-body">
+              <span class="mentor-badge">تشخيص د. كريم وم. طارق</span>
+              <p id="sim-diagnosis-text" style="margin: 0;">
+                الأداء التنظيمي متوازن! وضوح الخطة مع التفويض والرقابة الدورية يدفع الكفاءة والفاعلية للارتفاع معاً.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- WORKED MANAGERIAL CASES (Step-by-Step)                     -->
+    <!-- ========================================================== -->
+    <section class="chapter-section accent-blue" id="cases-section" aria-labelledby="cases-title">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">التطبيق العملي — حالات محلولة</span>
+          <h2 class="section-title" id="cases-title">حالات إدارية تطبيقية محلولة خطوة بخطوة</h2>
+          <p class="section-lede">
+            اختر حالة إدارية وتدرّج عبر الخطوات الأربع لفهم كيفية تطبيق النظريات والمبادئ العلمية على مشكلات الإدارة الواقعية.
+          </p>
+        </div>
+      </div>
+
+      <div class="pill-row" id="case-selector-row">
+        <button type="button" class="btn btn-primary" onclick="selectCase(0, this)">حالة 1: مصنع الدلتا (الجودة والرقابة)</button>
+        <button type="button" class="btn btn-secondary" onclick="selectCase(1, this)">حالة 2: شركة النيل (تضارب التنظيم الاستشاري)</button>
+        <button type="button" class="btn btn-secondary" onclick="selectCase(2, this)">حالة 3: متاجر الكوثر (التحفيز والاتصال)</button>
+        <button type="button" class="btn btn-secondary" onclick="selectCase(3, this)">حالة 4: شركة سينا (التخطيط الاستراتيجي)</button>
+      </div>
+
+      <div class="block-white" style="display: grid; gap: var(--space-md);">
+        <div class="viz-header">
+          <h3 class="viz-title" id="case-heading">حالة 1: مصنع الدلتا للصناعات الغذائية — أزمة الهدر والجودة</h3>
+          <span class="term-badge" id="case-tag">Controlling & TQM</span>
+        </div>
+
+        <div class="case-steps">
+          <button type="button" class="step-btn active" id="case-step-0" onclick="setCaseStep(0)">1. الموقف والمشكلة</button>
+          <button type="button" class="step-btn" id="case-step-1" onclick="setCaseStep(1)">2. التشخيص العلمي</button>
+          <button type="button" class="step-btn" id="case-step-2" onclick="setCaseStep(2)">3. خطوات الحل الإداري</button>
+          <button type="button" class="step-btn" id="case-step-3" onclick="setCaseStep(3)">4. النتيجة ومؤشر <bdi dir="ltr">KPI</bdi></button>
+        </div>
+
+        <div class="block" style="background: var(--surface-container-low);" id="case-step-body">
+          <strong id="case-step-label">الخطوة 1: الموقف والمشكلة</strong>
+          <p id="case-step-content" style="margin: var(--space-xs) 0 0 0;">
+            واجه مصنع الدلتا ارتفاعاً في نسبة المرتجعات بنسبة 14% وهدر المواد الخام رغم توفر آلات حديثة، بسبب غياب المعايير المسبقة وتأخر اكتشاف العيوب لما بعد التعبئة النهائية.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- GAMIFIED MULTIPLE-CHOICE QUIZ                              -->
+    <!-- ========================================================== -->
+    <section class="chapter-section accent-yellow" id="quiz-section" aria-labelledby="quiz-title">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">التقييم الذاتي — تحدي المعرفة</span>
+          <h2 class="section-title" id="quiz-title">اختبار التحدي التفاعلي في أصول الإدارة (12 سؤالاً)</h2>
+          <p class="section-lede">
+            اختبر استيعابك لجميع فصول المنهج والمصطلحات الإنجليزية؛ مع تفاعل فوري من شخصيات الفريق وشرح علمي مفصل لكل إجابة.
+          </p>
+        </div>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="quiz-stats">
+          <div class="pill-row">
+            <span class="progress-pill" id="quiz-q-counter">السؤال 1 من 12</span>
+            <span class="progress-pill" id="quiz-score-pill">النتيجة: 0 / 12</span>
+            <span class="progress-pill" id="quiz-streak-pill">سلسلة النجاح: 0</span>
+          </div>
+          <div class="pill-row">
+            <button type="button" class="btn btn-secondary" id="export-btn" onclick="exportProgressReport()">
+              <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
+              <span>تصدير ملخص التقدم</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-quiz-btn" onclick="handleResetProgress(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+              <span>إعادة تعيين التقدم</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <span class="term-badge" id="quiz-topic-badge" style="margin-bottom: var(--space-sm);">الفصل الأول</span>
+          <h3 class="section-title" id="quiz-question-text" style="font-size: var(--subhead-size); margin-bottom: var(--space-md);">
+            جاري تحميل السؤال...
+          </h3>
+          <div class="quiz-options" id="quiz-options-container"></div>
+        </div>
+
+        <!-- Character Feedback Box -->
+        <div class="quiz-feedback" id="quiz-feedback-box" style="display: none;" aria-live="polite">
+          <svg class="char-svg-lg" id="quiz-char-svg" viewBox="0 0 100 110" aria-hidden="true">
+            <g class="anim-bob">
+              <rect x="24" y="62" width="52" height="42" rx="4" fill="var(--suit-navy)" stroke="var(--outline)" stroke-width="3"/>
+              <polygon points="50,64 40,84 50,96 60,84" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <circle cx="50" cy="36" r="22" fill="var(--skin-1)" stroke="var(--outline)" stroke-width="3"/>
+              <path d="M28,32 C30,14 70,14 72,32 C64,22 36,22 28,32 Z" fill="var(--hair-gray)" stroke="var(--outline)" stroke-width="2.5"/>
+              <circle cx="40" cy="35" r="2.5" fill="var(--on-surface)"/>
+              <circle cx="60" cy="35" r="2.5" fill="var(--on-surface)"/>
+              <path id="quiz-char-mouth" d="M40,46 Q50,56 60,46" fill="none" stroke="var(--outline)" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <div style="display: grid; gap: var(--space-xs);">
+            <strong id="quiz-feedback-title">إجابة صحيحة!</strong>
+            <p id="quiz-feedback-explain" style="margin: 0;"></p>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md);">
+          <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="moveQuiz(-1)">السؤال السابق</button>
+          <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="moveQuiz(1)">السؤال التالي</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>المرجع العلمي:</strong> مبني على محتوى مقرر «أصول الإدارة — الاتجاهات الحديثة في الإدارة» وكافة فصول العملية الإدارية ونظرياتها.
+      </div>
+      <div class="muted-text" style="font-size: var(--label-size);">
+        جميع التفاعلات والمحاكيات تحفظ تقدمك تلقائياً.
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings in backtick template literals)
+    // =========================================================================
+    const HERO_CHARACTERS = {
+      ceo: {
+        name: `د. كريم — المدير التنفيذي والموجّه`,
+        text: `أهلاً بك في رحلة أصول الإدارة! دوري في الإدارة العليا (<bdi dir="ltr">Top Management</bdi>) هو رسم الرؤية والسياسات العامة، واستخدام المهارات الفكرية لاتخاذ القرارات الاستراتيجية التي توازن بين الكفاءة والفاعلية.`
+      },
+      mgr: {
+        name: `أ. سلمى — مديرة القسم والتنظيم`,
+        text: `دوري في الإدارة الوسطى (<bdi dir="ltr">Middle Management</bdi>) هو ترجمة الخطط إلى أقسام ومسئوليات واضحة، وتحديد نطاق الإشراف المناسب، والتوفيق بين أهداف المنظمة وأهداف العاملين عبر المهارات الإنسانية.`
+      },
+      ops: {
+        name: `م. طارق — عضو الفريق والعمليات`,
+        text: `أعمل في مستوى التنفيذ والعمليات (<bdi dir="ltr">Operations</bdi>) حيث تبرز المهارات الفنية، وتتحول الخطط والحوافز والاتصال السليم ومؤشرات الرقابة (<bdi dir="ltr">KPIs</bdi>) إلى جودة حقيقية في المنتج والخدمة.`
+      }
+    };
+
+    const M6_DATA = {
+      manpower: {
+        title: `العنصر البشري (<bdi dir="ltr">Man Power</bdi>):`,
+        text: `يُعد العنصر البشري أهم عوامل الإنتاج الستة؛ لذا تتركز الوظيفة الأساسية للإدارة في توجيه نشاط مجموعة من الأفراد نحو هدف مشترك وتنظيم جهودهم وتنسيقها لتحقيق الهدف.`
+      },
+      money: {
+        title: `المال (<bdi dir="ltr">Money</bdi>):`,
+        text: `رأس المال والميزانيات التقديرية اللازمة لتمويل العمليات، وتعتمد الإدارة على المنطق والتحليل الاقتصادي عند إدارة أموالها وتحقيق أقصى عائد بأقل تكلفة.`
+      },
+      market: {
+        title: `السوق (<bdi dir="ltr">Market</bdi>):`,
+        text: `البيئة التنافسية والعملاء المستهدفون؛ وتلتزم الإدارة بدراسة السوق وتحليل الفرص والتهديدات والاستجابة السريعة لمتطلبات العميل.`
+      },
+      materials: {
+        title: `المواد (<bdi dir="ltr">Materials</bdi>):`,
+        text: `المواد الخام ومستلزمات الإنتاج التي تعالجها وظيفة الإنتاج والعمليات لإخراج السلع بالمواصفات والكميات والجودة المطلوبة وفي الوقت المناسب.`
+      },
+      means: {
+        title: `الأدوات والوسائل (<bdi dir="ltr">Means</bdi>):`,
+        text: `الآلات والمعدات والتكنولوجيا وأساليب العمل التي يتطلب تشغيلها مهارات فنية وتخطيطاً دقيقاً لترتيب المصنع وتدفق الإنتاج.`
+      },
+      management: {
+        title: `الإدارة (<bdi dir="ltr">Management</bdi>):`,
+        text: `العنصر المنسّق الذي يربط العناصر الخمسة السابقة عبر التخطيط والتنظيم والتوجيه والرقابة لتحقيق الأهداف بأعلى درجة من الكفاءة والفاعلية.`
+      }
+    };
+
+    const MGMT_LEVELS = {
+      top: {
+        con: 55, hum: 35, tec: 10,
+        title: `الإدارة العليا (<bdi dir="ltr">Top Management</bdi>):`,
+        text: `تكون المهارة الفكرية هي الأكثر ضرورة؛ حيث تتركز الحاجة إلى اتخاذ القرارات المتعلقة بالسياسات العامة والرئيسية للمنظمة، مع بقاء المهارة الإنسانية ضرورية للتنسيق والقيادة.`
+      },
+      mid: {
+        con: 35, hum: 35, tec: 30,
+        title: `الإدارة الوسطى (<bdi dir="ltr">Middle Management</bdi>):`,
+        text: `تقل الأهمية النسبية للمهارة الفنية مقارنة بالإدارة الدنيا، وتزداد الأهمية النسبية للمهارة الفكرية لربط السياسات العامة بالتنفيذ، بينما تظل المهارة الإنسانية ثابتة ومطلوبة.`
+      },
+      low: {
+        con: 15, hum: 35, tec: 50,
+        title: `الإدارة الدنيا (<bdi dir="ltr">Lower Management</bdi>):`,
+        text: `تزداد الحاجة إلى المهارة الفنية (التقنية) بشكل ملحوظ لأن المدير يكون أكثر اتصالاً بمشاكل التنفيذ الفعلي، مع استمرار أهمية المهارة الإنسانية في توجيه العاملين.`
+      }
+    };
+
+    const FAYOL_14 = [
+      { n: 1, ar: `تقسيم العمل`, en: `Division of Work`, d: `تجزئة العمل إلى عمليات جزئية من أجل التخصص في الأداء، وصولاً إلى زيادة مهارات الفرد العامل والكفاءة الإنتاجية.` },
+      { n: 2, ar: `السلطة والمسئولية`, en: `Authority & Responsibility`, d: `السلطة هي الحق في إصدار الأوامر (سلطة رسمية من الوظيفة وسلطة شخصية من الخبرة والذكاء)، والمسئولية هي الالتزام بتنفيذ الواجبات.` },
+      { n: 3, ar: `الانضباط`, en: `Discipline`, d: `احترام القواعد والاتفاقيات المنظمة للعمل داخل المنظمة والالتزام بها من جميع المستويات.` },
+      { n: 4, ar: `وحدة الأمر`, en: `Unity of Command`, d: `أن يتلقى الموظف أوامره من رئيس مباشر واحد فقط منعاً لتضارب التعليمات وازدواج السلطة.` },
+      { n: 5, ar: `وحدة التوجيه`, en: `Unity of Direction`, d: `توحيد كل مجموعة من الأنشطة التي تسعى لهدف واحد تحت خطة واحدة ومدير واحد.` },
+      { n: 6, ar: `خضوع المصلحة الفردية للعامة`, en: `Subordination of Interest`, d: `تغليب مصلحة المنظمة والأهداف العامة على المصالح الشخصية الضيقة عند التعارض.` },
+      { n: 7, ar: `التعويض والمكافأة`, en: `Remuneration`, d: `منح أجور وحوافز عادلة ومجزية تحقق الرضا لكل من العاملين وصاحب العمل.` },
+      { n: 8, ar: `المركزية`, en: `Centralization`, d: `تحديد الدرجة المثلى لتركيز السلطة أو تفويضها تبعاً لظروف المنظمة وحجمها.` },
+      { n: 9, ar: `التدرج الهرمي`, en: `Scalar Chain`, d: `تسلسل خط السلطة من أعلى مستوى إداري إلى أدنى مستوى بما يضمن وضوح المساءلة.` },
+      { n: 10, ar: `النظام والترتيب`, en: `Order`, d: `وضع كل شيء مادي في مكانه الصحيح وكل شخص مناسب في وظيفته المناسبة.` },
+      { n: 11, ar: `العدالة والمساواة`, en: `Equity`, d: `معاملة المديرين للمرؤوسين بالعدل واللطف لكسب ولائهم وانتمائهم.` },
+      { n: 12, ar: `استقرار العاملين`, en: `Stability of Tenure`, d: `تقليل دوران العمل ومنح الموظف الاستقرار اللازم لاكتساب الخبرة وإتقان الأداء.` },
+      { n: 13, ar: `روح المبادرة`, en: `Initiative`, d: `تشجيع العاملين على المشاركة في التخطيط واحترام أفكارهم المبتكرة بما يحقق الرضا.` },
+      { n: 14, ar: `روح الفريق`, en: `Esprit de Corps`, d: `تنمية الروح الجماعية والتعاون داخل الفريق لرفع كفاءة العمل وزيادة الإنتاج.` }
+    ];
+
+    const SWOT_TEXTS = {
+      s: `<strong>نقاط القوة (البيئة الداخلية):</strong> مثل امتلاك كوادر بشرية مدربة، أو سمعة سوقية قوية، أو تقنية إنتاج متطورة تُستثمر عند وضع الخطة الاستراتيجية.`,
+      w: `<strong>نقاط الضعف (البيئة الداخلية):</strong> مثل ارتفاع تكلفة التشغيل أو نقص المهارات الفنية أو بطء نظم المعلومات، وتعمل الخطة على معالجتها وتذليل معوقاتها.`,
+      o: `<strong>الفرص (البيئة الخارجية):</strong> مثل اتساع السوق أو تغيرات تشريعية داعمة أو تطورات تكنولوجية حديثة تسعى المنظمة لاستغلالها قبل المنافسين.`,
+      t: `<strong>التهديدات (البيئة الخارجية):</strong> مثل دخول شركات أجنبية كبرى ذات إمكانات مالية متقدمة أو تقلبات اقتصادية، وتتطلب تنبؤاً مبكراً واستجابة سريعة.`
+    };
+
+    const CASES_DATA = [
+      {
+        title: `حالة 1: مصنع الدلتا للصناعات الغذائية — أزمة الهدر والجودة`,
+        tag: `Controlling & TQM`,
+        steps: [
+          {
+            label: `الخطوة 1: الموقف والمشكلة`,
+            content: `واجه مصنع الدلتا ارتفاعاً في نسبة المرتجعات بنسبة 14% وهدر المواد الخام رغم توفر آلات حديثة، بسبب غياب المعايير المسبقة وتأخر اكتشاف العيوب لما بعد التعبئة النهائية.`
+          },
+          {
+            label: `الخطوة 2: التشخيص العلمي`,
+            content: `الاعتماد الحصري على الرقابة اللاحقة (<bdi dir="ltr">Feedback Control</bdi>) أدى لاكتشاف الانحراف بعد استهلاك الموارد، مما أضعف الكفاءة، كما غابت مبادئ إدارة الجودة الشاملة (<bdi dir="ltr">TQM</bdi>) في التطوير المستمر للعمليات.`
+          },
+          {
+            label: `الخطوة 3: خطوات الحل الإداري`,
+            content: `تطبيق الرقابة الوقائية (<bdi dir="ltr">Feedforward</bdi>) بفحص المواد الخام قبل التشغيل، والرقابة المتزامنة (<bdi dir="ltr">Concurrent</bdi>) أثناء خط الإنتاج، وإلغاء المهام الروتينية غير الضرورية وتدريب العمال على معايير الجودة.`
+          },
+          {
+            label: `الخطوة 4: النتيجة ومؤشر <bdi dir="ltr">KPI</bdi>`,
+            content: `انخفضت نسبة المرتجعات من 14% إلى 2.5% خلال ربع سنة، وارتفع مؤشر كفاءة استغلال المواد بنسبة 18%، وتحققت الرقابة كأداة لتصحيح مسار العمل.`
+          }
+        ]
+      },
+      {
+        title: `حالة 2: شركة النيل للبرمجيات — تضارب التنظيم الاستشاري`,
+        tag: `Line & Staff / Unity of Command`,
+        steps: [
+          {
+            label: `الخطوة 1: الموقف والمشكلة`,
+            content: `عيّنت الشركة مستشارين فنيين لتطوير جودة الأنظمة، لكن مديري المشاريع والمستشارين بدأوا يصدرون تعليمات متعارضة للمبرمجين، مما أدى لتأخر التسليم وإرباك الفريق.`
+          },
+          {
+            label: `الخطوة 2: التشخيص العلمي`,
+            content: `وقع خلل في عيوب التنظيم الرأسي الوظيفي (الاستشاري <bdi dir="ltr">Line & Staff</bdi>): وهو <strong>ازدواج السلطة</strong> و<strong>تضارب الرأي بين الخبير الاستشاري وصاحب السلطة الرسمية</strong>، وهو ما يخالف مبدأ «وحدة الأمر» لفايول.`
+          },
+          {
+            label: `الخطوة 3: خطوات الحل الإداري`,
+            content: `تحديد السلطات والمسئوليات بوضوح: قصر دور المستشار على تقديم النصح والإرشاد الفني لمدير المشروع دون إصدار أوامر مباشرة للفريق، وتوضيح خطوط الاتصال وقنوات إصدار القرار.`
+          },
+          {
+            label: `الخطوة 4: النتيجة ومؤشر <bdi dir="ltr">KPI</bdi>`,
+            content: `اختفى تضارب التعليمات، وتفرغ مديرو المشاريع للإدارة مع الاستفادة الكاملة من الخبرة الفنية للمستشارين، وارتفع الالتزام بمواعيد التسليم إلى 94%.`
+          }
+        ]
+      },
+      {
+        title: `حالة 3: سلسلة متاجر الكوثر — تراجع الحماس ودوران العمالة`,
+        tag: `Motivation & Communication`,
+        steps: [
+          {
+            label: `الخطوة 1: الموقف والمشكلة`,
+            content: `لاحظت الإدارة ارتفاع معدل ترك العمل بين موظفي المبيعات رغم ثبات الرواتب، وشكا الموظفون من عدم وضوح أهدافهم اليومية وغياب التقدير عند الإجادة.`
+          },
+          {
+            label: `الخطوة 2: التشخيص العلمي`,
+            content: `افتقد نظام الحوافز أهم مقوماته: <strong>التركيز على الحوافز المادية والمعنوية معاً</strong> و<strong>عدم ثبات النظام ومراجعته دورياً</strong>؛ كما ظهر ضعف في وظيفة الاتصال الإداري لتحديد الدور والمكانة ومعوقات العمل.`
+          },
+          {
+            label: `الخطوة 3: خطوات الحل الإداري`,
+            content: `تصميم نظام حوافز مرن يجمع بين المكافآت المادية والتكريم المعنوي الجماعي والفردي، وعقد جلسات اتصال مفتوح أسبوعية لتوضيح المهام واكتشاف الدوافع الظاهرية والباطنية للعاملين.`
+          },
+          {
+            label: `الخطوة 4: النتيجة ومؤشر <bdi dir="ltr">KPI</bdi>`,
+            content: `تراجع معدل دوران العمل بنسبة 40%، وارتفع مؤشر رضا العملاء وتحققت روح الفريق (<bdi dir="ltr">Esprit de Corps</bdi>).`
+          }
+        ]
+      },
+      {
+        title: `حالة 4: شركة سينا للطاقة — التخطيط الاستراتيجي أمام المنافسة العالمية`,
+        tag: `Planning & Quantitative Decision`,
+        steps: [
+          {
+            label: `الخطوة 1: الموقف والمشكلة`,
+            content: `مع دخول شركات أجنبية كبرى ذات إمكانات تكنولوجية ومالية متقدمة، احتاجت الشركة لاتخاذ قرار استراتيجي بين خفض الأسعار أو الاستثمار في خدمة عملاء متخصصة.`
+          },
+          {
+            label: `الخطوة 2: التشخيص العلمي`,
+            content: `تتطلب مواجهة التغيرات البيئية والمنافسة الدولية ممارسة التخطيط الاستراتيجي بدراسة العوامل الداخلية والخارجية (<bdi dir="ltr">SWOT</bdi>)، وتوظيف نماذج المدرسة الكمية وعلم الإدارة لرفع كفاءة القرار.`
+          },
+          {
+            label: `الخطوة 3: خطوات الحل الإداري`,
+            content: `إجراء تحليل <bdi dir="ltr">SWOT</bdi> شامل، وتقسيم وحدات الشركة على أساس العملاء (<bdi dir="ltr">Customer Departmentalization</bdi>) لخدمة كل شريحة بعمق، وبناء نموذج كمي لمقارنة عائد وتكلفة البديلين.`
+          },
+          {
+            label: `الخطوة 4: النتيجة ومؤشر <bdi dir="ltr">KPI</bdi>`,
+            content: `اختيار بديل التخصص في خدمة العملاء مما حافظ على الحصة السوقية بنسبة 88% وحقق نمواً في العائد الصافي بنسبة 16%.`
+          }
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        topic: `الفصل الأول — الموارد والمفاهيم`,
+        q: `أي من المفاهيم التالية يعبر بدقة عن «الاستخدام الأمثل للموارد والاقتصاد فيها واستغلالها بأقصى درجة ممكنة»؟`,
+        opts: [
+          `الفاعلية (<bdi dir="ltr">Effectiveness</bdi>)`,
+          `الكفاءة (<bdi dir="ltr">Efficiency</bdi>)`,
+          `التفويض (<bdi dir="ltr">Delegation</bdi>)`,
+          `المركزية (<bdi dir="ltr">Centralization</bdi>)`
+        ],
+        ans: 1,
+        explain: `الكفاءة (<bdi dir="ltr">Efficiency</bdi>) تعني الاستخدام الأمثل للموارد وأداء العمل بأقل تكلفة ممكنة، بينما تشير الفاعلية (<bdi dir="ltr">Effectiveness</bdi>) إلى مدى تحقيق أهداف المنظمة.`
+      },
+      {
+        topic: `الفصل الأول — عناصر الإنتاج 6M's`,
+        q: `يُعد أهم عوامل الإنتاج في منظومة العناصر الستة (<bdi dir="ltr">6M’s</bdi>) والذي تتركز فيه الوظيفة الأساسية للإدارة:`,
+        opts: [
+          `المال (<bdi dir="ltr">Money</bdi>)`,
+          `المواد الخام (<bdi dir="ltr">Materials</bdi>)`,
+          `العنصر البشري (<bdi dir="ltr">Man Power</bdi>)`,
+          `الأدوات والوسائل (<bdi dir="ltr">Means</bdi>)`
+        ],
+        ans: 2,
+        explain: `يُعتبر العنصر البشري (<bdi dir="ltr">Man Power</bdi>) أهم عوامل الإنتاج، ولذلك تُعرف الإدارة بأنها توجيه نشاط مجموعة من الأفراد نحو هدف مشترك وتنسيق جهودهم.`
+      },
+      {
+        topic: `الفصل الثاني — المهارات الإدارية`,
+        q: `وفقاً لشكل الأهمية النسبية للمهارات الإدارية، أي مهارة تكون مطلوبة بشكل متساوٍ في جميع المستويات الإدارية؟`,
+        opts: [
+          `المهارة الفكرية (<bdi dir="ltr">Conceptual Skill</bdi>)`,
+          `المهارة الفنية (<bdi dir="ltr">Technical Skill</bdi>)`,
+          `المهارة الإنسانية (<bdi dir="ltr">Human Skill</bdi>)`,
+          `مهارة بحوث العمليات فقط`
+        ],
+        ans: 2,
+        explain: `المهارة الإنسانية مطلوبة بشكل متساوٍ في الإدارة العليا والوسطى والدنيا لأن كل مدير يتعامل مع البشر ويتواصل ويحفز ويبني جماعات العمل.`
+      },
+      {
+        topic: `الفصل الثاني — المستويات الإدارية`,
+        q: `في المستويات الإدارية العليا (<bdi dir="ltr">Top Management</bdi>)، تزداد الحاجة بشكل رئيسي إلى:`,
+        opts: [
+          `المهارة الفكرية لاتخاذ القرارات والسياسات العامة`,
+          `المهارة الفنية لحل أعطال التشغيل اليومي`,
+          `تقليص التخطيط الاستراتيجي`,
+          `إلغاء دور الاتصال الإقناعي`
+        ],
+        ans: 0,
+        explain: `في الإدارة العليا تكون المهارة الفكرية (<bdi dir="ltr">Conceptual Skill</bdi>) هي الأكثر ضرورة لأن المدير يتعامل مع السياسات العامة والرئيسية للمنظمة ككل.`
+      },
+      {
+        topic: `الفصل الثالث — مبادئ فايول`,
+        q: `قسم هنري فايول «السلطة» إلى عنصرين أساسيين هما:`,
+        opts: [
+          `السلطة المالية والسلطة التسويقية`,
+          `السلطة الرسمية (الوظيفية) والسلطة الشخصية (الخبرة والذكاء)`,
+          `السلطة الوقائية والسلطة اللاحقة`,
+          `السلطة الفردية والجماعية`
+        ],
+        ans: 1,
+        explain: `السلطة الرسمية يستمدها المدير من مركزه الرسمي، بينما السلطة الشخصية يستمدها من ذكائه وخبرته وطريقة معاملته مع الآخرين.`
+      },
+      {
+        topic: `الفصل الثالث — المدرسة الكمية`,
+        q: `يركز «علم الإدارة» (<bdi dir="ltr">Management Science</bdi>) كأحد فروع المدرسة الكمية على:`,
+        opts: [
+          `استبدال التخطيط بالعفوية`,
+          `تنمية الأساليب والنماذج الرياضية والإحصائية لرفع كفاءة اتخاذ القرارات`,
+          `الاقتصار على الحوافز المعنوية فقط`,
+          `إلغاء تقسيم العمل`
+        ],
+        ans: 1,
+        explain: `نشأت المدرسة الكمية في الحرب العالمية الثانية، ويهتم علم الإدارة بتطوير النماذج الرياضية والإحصائية لرفع كفاءة القرار الإداري.`
+      },
+      {
+        topic: `الفصل الثالث — إدارة الجودة الشاملة`,
+        q: `أي من العبارات التالية تصف بدقة جوهر إدارة الجودة الشاملة (<bdi dir="ltr">TQM</bdi>)؟`,
+        opts: [
+          `التطوير المستمر للعمليات الإدارية وتقليل الوقت بالاستغناء عن المهام غير الضرورية للاستجابة للعميل`,
+          `تثبيت نظم العمل دون تغيير لعقود`,
+          `التركيز على مصلحة الإدارة دون العاملين`,
+          `تجاهل معايير الإنجاز في التقييم`
+        ],
+        ans: 0,
+        explain: `تقوم <bdi dir="ltr">TQM</bdi> على التطوير المستمر بمراجعة العمليات وتحليلها لرفع الأداء، وتقليل الوقت، والاستجابة السريعة لمتطلبات العميل، والمكسب المشترك.`
+      },
+      {
+        topic: `الفصل الرابع — التخطيط`,
+        q: `تُعتبر وظيفة «التخطيط» الوظيفة الأساس في العملية الإدارية لأن:`,
+        opts: [
+          `الرقابة والتوجيه والتنظيم لا يمكن أن تتم بدون خطة مسبقة`,
+          `التخطيط يُغني عن وجود العنصر البشري`,
+          `التخطيط يقتصر على الإدارة الدنيا فقط`,
+          `التخطيط يمنع دراسة البيئة الخارجية`
+        ],
+        ans: 0,
+        explain: `تعتمد بقية وظائف الإدارة على التخطيط؛ إذ لا يمكن تنظيم عمل أو توجيه أدائه أو الرقابة عليه بدون خطة وأهداف موضوعة مسبقاً.`
+      },
+      {
+        topic: `الفصل الخامس — التنظيم الرأسي الوظيفي`,
+        q: `من أبرز عيوب التنظيم الرأسي الوظيفي (الاستشاري <bdi dir="ltr">Line & Staff</bdi>) كما ورد في المنهج:`,
+        opts: [
+          `تفرغ المدير للعمل الإداري`,
+          `المرونة وإمكانية التوسع`,
+          `ازدواج السلطة وتضارب الرأي بين الخبير الاستشاري وصاحب السلطة الرسمية`,
+          `تخفيف العبء الفني عن المدير`
+        ],
+        ans: 2,
+        explain: `رغم مزاياه الكبيرة في التفرغ الإداري والمرونة، يُعاب على التنظيم الرأسي الوظيفي احتمال ازدواج السلطة وتضارب الآراء بين المستشار المختص وصاحب السلطة الرسمية.`
+      },
+      {
+        topic: `الفصل الخامس — نطاق الإشراف والهيكل`,
+        q: `عندما يتسع نطاق الإشراف (<bdi dir="ltr">Wide Span of Control</bdi>) لعدد أكبر من المرؤوسين لكل مدير، يميل الهيكل التنظيمي إلى أن يكون:`,
+        opts: [
+          `هيكلاً طويلاً (<bdi dir="ltr">Tall Structure</bdi>) متعدد الطبقات`,
+          `هيكلاً مسطحاً (<bdi dir="ltr">Flat Structure</bdi>) بمستويات إدارية أقل`,
+          `هيكلاً بلا تفويض أو اتصال`,
+          `هيكلاً يتجاهل الأهداف`
+        ],
+        ans: 1,
+        explain: `اتساع نطاق الإشراف يقلل عدد المستويات الإدارية اللازمة لإدارة نفس العدد من الموظفين، مما ينتج عنه هيكل مسطح أسرع في الاتصال واتخاذ القرار.`
+      },
+      {
+        topic: `الفصل السادس — التحفيز والاتصال`,
+        q: `من مقومات نظام التحفيز الجيد التي يجب مراعاتها عند تصميمه:`,
+        opts: [
+          `ثبات نظام الحوافز للأبد دون تعديل`,
+          `الاقتصار على الحوافز السلبية فقط`,
+          `عدم ثبات نظام الحوافز ومراجعته دورياً، والجمع بين الحوافز المادية والمعنوية`,
+          `إهمال الحوافز الفردية`
+        ],
+        ans: 2,
+        explain: `يتصف نظام التحفيز الجيد بالمرونة وعدم الثبات (إعادة النظر فيه دورياً لضمان جدواه) والجمع بين الحوافز المادية والمعنوية معاً.`
+      },
+      {
+        topic: `الفصل السابع — مفهوم الرقابة`,
+        q: `الهدف الدقيق لوظيفة الرقابة (<bdi dir="ltr">Controlling</bdi>) وفق أصول الإدارة هو:`,
+        opts: [
+          `تصيّد الأخطاء ومعاقبة العاملين فقط`,
+          `تصحيح مسار العمل لرفع الكفاءة والفعالية وضمان الاستخدام الأمثل للموارد`,
+          `إيقاف الإنتاج عند أول خطأ`,
+          `استبدال التخطيط بالكامل`
+        ],
+        ans: 1,
+        explain: `الرقابة لا تعني مجرد تصحيح الأخطاء، وإنما تعني تصحيح مسار العمل لرفع الكفاءة والفعالية والتحقق من الاستخدام الاقتصادي الأمثل للموارد.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE (Persisted via notebookAppApi)
+    // =========================================================================
+    let appState = {
+      completedChapters: [],
+      quizAnswers: {},
+      currentQuizIdx: 0,
+      streak: 0,
+      currentCaseIdx: 0,
+      currentCaseStep: 0,
+      orgTeam: 32,
+      orgSpan: 4,
+      orgCent: `balanced`,
+      orgDept: `functional`,
+      simPlan: 80,
+      simOrg: 75,
+      simLead: 80,
+      simCtrl: 75
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore non-fatal persistence errors in standalone preview
+      }
+    }
+
+    // =========================================================================
+    // HERO CHARACTERS & 6M's & LEVELS & FAYOL & SWOT
+    // =========================================================================
+    function selectHeroCharacter(key) {
+      const data = HERO_CHARACTERS[key];
+      if (!data) return;
+      const speaker = document.getElementById('hero-speaker-name');
+      const text = document.getElementById('hero-speaker-text');
+      if (speaker) speaker.textContent = data.name;
+      if (text) text.innerHTML = data.text;
+
+      ['ceo', 'mgr', 'ops'].forEach(function(id) {
+        const btn = document.getElementById('trio-btn-' + id);
+        if (btn) btn.classList.toggle('active', id === key);
+      });
+    }
+
+    function select6M(key, btnEl) {
+      const item = M6_DATA[key];
+      if (!item) return;
+      const titleEl = document.getElementById('m6-detail-title');
+      const textEl = document.getElementById('m6-detail-text');
+      if (titleEl) titleEl.innerHTML = item.title;
+      if (textEl) textEl.innerHTML = item.text;
+
+      const wrap = document.getElementById('m6-buttons');
+      if (wrap) {
+        wrap.querySelectorAll('button').forEach(function(b) {
+          b.className = 'btn btn-secondary';
+        });
+      }
+      if (btnEl) btnEl.className = 'btn btn-primary';
+
+      Object.keys(M6_DATA).forEach(function(k) {
+        const rect = document.getElementById('m6-node-' + k);
+        if (!rect) return;
+        if (k === key) {
+          rect.setAttribute('fill', k === 'management' ? 'var(--primary-container)' : 'var(--primary-container)');
+        } else {
+          rect.setAttribute('fill', k === 'management' ? 'var(--tertiary)' : (k === 'market' ? 'var(--surface-container-low)' : 'var(--surface-white)'));
+        }
+      });
+    }
+
+    function selectMgmtLevel(lvl) {
+      const info = MGMT_LEVELS[lvl];
+      if (!info) return;
+      const mapHeight = function(pct) { return Math.round((pct / 60) * 165); };
+      const updateBar = function(barId, valId, pct) {
+        const h = mapHeight(pct);
+        const y = 210 - h;
+        const bar = document.getElementById(barId);
+        const val = document.getElementById(valId);
+        if (bar) {
+          bar.setAttribute('y', String(y));
+          bar.setAttribute('height', String(h));
+        }
+        if (val) {
+          val.setAttribute('y', String(y - 9));
+          val.textContent = pct + '%';
+        }
+      };
+      updateBar('skill-bar-con', 'skill-val-con', info.con);
+      updateBar('skill-bar-hum', 'skill-val-hum', info.hum);
+      updateBar('skill-bar-tec', 'skill-val-tec', info.tec);
+
+      const titleEl = document.getElementById('lvl-desc-title');
+      const textEl = document.getElementById('lvl-desc-text');
+      if (titleEl) titleEl.innerHTML = info.title;
+      if (textEl) textEl.innerHTML = info.text;
+
+      ['top', 'mid', 'low'].forEach(function(id) {
+        const b = document.getElementById('lvl-btn-' + id);
+        if (b) b.className = id === lvl ? 'btn btn-primary' : 'btn btn-secondary';
+      });
+    }
+
+    function renderFayolPrinciples() {
+      const grid = document.getElementById('fayol-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      FAYOL_14.forEach(function(item, idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'principle-tile' + (idx === 0 ? ' active' : '');
+        btn.innerHTML = `<strong>${item.n}. ${item.ar}</strong><span style="font-size:0.75rem;color:var(--on-surface-variant);"><bdi dir="ltr">${item.en}</bdi></span>`;
+        btn.onclick = function() {
+          grid.querySelectorAll('.principle-tile').forEach(function(el) { el.classList.remove('active'); });
+          btn.classList.add('active');
+          const dt = document.getElementById('fayol-detail-title');
+          const dx = document.getElementById('fayol-detail-text');
+          if (dt) dt.innerHTML = `${item.n}. ${item.ar} (<bdi dir="ltr">${item.en}</bdi>):`;
+          if (dx) dx.textContent = item.d;
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectSwot(key) {
+      const desc = document.getElementById('swot-desc');
+      if (desc && SWOT_TEXTS[key]) desc.innerHTML = SWOT_TEXTS[key];
+      ['s', 'w', 'o', 't'].forEach(function(k) {
+        const cell = document.getElementById('swot-' + k);
+        if (cell) cell.classList.toggle('active', k === key);
+      });
+    }
+
+    function updateDecisionScale() {
+      const bEl = document.getElementById('dec-benefit-slider');
+      const rEl = document.getElementById('dec-risk-slider');
+      if (!bEl || !rEl) return;
+      const benefit = Number(bEl.value);
+      const risk = Number(rEl.value);
+
+      const bv = document.getElementById('dec-benefit-val');
+      const rv = document.getElementById('dec-risk-val');
+      if (bv) bv.textContent = benefit + '%';
+      if (rv) rv.textContent = risk + '%';
+
+      const diff = benefit - risk;
+      const tilt = Math.max(-18, Math.min(18, Math.round(diff * -0.22)));
+      const beam = document.getElementById('decision-scale-beam');
+      if (beam) beam.style.transform = `rotate(${tilt}deg)`;
+
+      const verdict = document.getElementById('dec-verdict-text');
+      if (verdict) {
+        if (diff >= 20) {
+          verdict.textContent = `البديل مجدٍ بقوة؛ العائد المتوقع يفوق المخاطر بهامش واضح (+${diff} نقطة)، يُنصح باعتماد القرار مع وضع خطة رقابية.`;
+        } else if (diff >= 0) {
+          verdict.textContent = `القرار متقارب الكفتين (+${diff} نقطة)؛ يُفضّل جمع بيانات كمية إضافية وتطوير بديل ثالث قبل الاعتماد النهائي.`;
+        } else {
+          verdict.textContent = `المخاطر والتكاليف تفوق العائد المتوقع (${diff} نقطة)؛ يجب رفض البديل أو تعديله جذرياً قبل التنفيذ.`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // PROGRESSIVE DISCLOSURE & CHAPTER PROGRESS
+    // =========================================================================
+    function toggleDisclosure(chId) {
+      const btn = document.getElementById('disc-btn-' + chId);
+      const panel = document.getElementById('disc-panel-' + chId);
+      if (!btn || !panel) return;
+      const isOpen = panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      const span = btn.querySelector('span');
+      if (span) {
+        if (isOpen) {
+          span.dataset.origText = span.dataset.origText || span.textContent;
+          span.textContent = 'إخفاء الشرح المفصل';
+        } else if (span.dataset.origText) {
+          span.textContent = span.dataset.origText;
+        }
+      }
+    }
+
+    function toggleChapterDone(chId) {
+      const idx = appState.completedChapters.indexOf(chId);
+      if (idx === -1) {
+        appState.completedChapters.push(chId);
+      } else {
+        appState.completedChapters.splice(idx, 1);
+      }
+      renderProgressUI();
+      persistState();
+    }
+
+    function renderProgressUI() {
+      const total = 7;
+      const count = appState.completedChapters.length;
+      const pct = Math.round((count / total) * 100);
+      const label = document.getElementById('study-progress-label');
+      const bar = document.getElementById('study-progress-bar');
+      if (label) label.textContent = `الفصول المنجزة: ${count} / ${total}`;
+      if (bar) bar.style.width = pct + '%';
+
+      ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7'].forEach(function(id) {
+        const btn = document.getElementById('done-btn-' + id);
+        if (!btn) return;
+        const done = appState.completedChapters.indexOf(id) !== -1;
+        btn.classList.toggle('done', done);
+        const span = btn.querySelector('span');
+        if (span) span.textContent = done ? 'فصل مكتمل' : 'تمت دراسة الفصل';
+      });
+    }
+
+    // =========================================================================
+    // SPAN OF CONTROL & ORG STRUCTURE EXPLORER
+    // =========================================================================
+    function updateOrgStructure() {
+      const tEl = document.getElementById('org-team-slider');
+      const sEl = document.getElementById('org-span-slider');
+      const cEl = document.getElementById('org-cent-select');
+      const dEl = document.getElementById('org-dept-select');
+      if (!tEl || !sEl || !cEl || !dEl) return;
+
+      const team = Number(tEl.value);
+      const span = Number(sEl.value);
+      const cent = cEl.value;
+      const dept = dEl.value;
+
+      appState.orgTeam = team;
+      appState.orgSpan = span;
+      appState.orgCent = cent;
+      appState.orgDept = dept;
+
+      const tv = document.getElementById('org-team-val');
+      const sv = document.getElementById('org-span-val');
+      if (tv) tv.textContent = team + ' موظف';
+      if (sv) sv.textContent = span + ' مرؤوسين / مدير';
+
+      // Calculate management layers and managers count
+      let layers = 2;
+      let current = Math.ceil(team / span);
+      let totalManagers = current;
+      while (current > 1 && layers < 6) {
+        current = Math.ceil(current / span);
+        totalManagers += current;
+        layers += 1;
+      }
+
+      const layersOut = document.getElementById('org-layers-out');
+      const mgrsOut = document.getElementById('org-mgrs-out');
+      const shapeOut = document.getElementById('org-shape-out');
+      const speedOut = document.getElementById('org-speed-out');
+      const badgeOut = document.getElementById('org-structure-badge');
+      const salmaOut = document.getElementById('org-salma-comment');
+
+      if (layersOut) layersOut.textContent = layers + ' مستويات';
+      if (mgrsOut) mgrsOut.textContent = totalManagers + ' مديراً';
+
+      let shapeLabel = 'متوسط الطول';
+      let speedLabel = 'متوازنة';
+      if (layers >= 5 || span <= 3) {
+        shapeLabel = 'هيكل طويل (Tall)';
+        speedLabel = cent === 'centralized' ? 'بطيئة جداً' : 'بطيئة نسبياً';
+      } else if (layers <= 3 && span >= 6) {
+        shapeLabel = 'هيكل مسطح (Flat)';
+        speedLabel = cent === 'decentralized' ? 'سريعة جداً' : 'سريعة';
+      } else {
+        shapeLabel = 'هيكل متوازن';
+        speedLabel = cent === 'decentralized' ? 'سريعة' : 'متوسطة';
+      }
+
+      if (shapeOut) shapeOut.textContent = shapeLabel;
+      if (speedOut) speedOut.textContent = speedLabel;
+      if (badgeOut) badgeOut.textContent = shapeLabel;
+
+      if (salmaOut) {
+        let msg = '';
+        if (span <= 3) {
+          msg = `نطاق الإشراف الضيق (${span}) يرفع عدد المستويات إلى ${layers} طبقات (هيكل طويل) ويزيد التكلفة الإدارية، لكنه يمنح رقابة لصيقة.`;
+        } else if (span >= 7) {
+          msg = `نطاق الإشراف الواسع (${span}) يقلص الطبقات إلى ${layers} مستويات (هيكل مسطح)، وهذا يتطلب تفويضاً واضحاً وثقة في كفاءة الفريق.`;
+        } else {
+          msg = `نطاق الإشراف (${span}) يحقق توازناً عملياً مع ${layers} مستويات إدارية.`;
+        }
+        if (dept === 'functional') msg += ` في التنظيم الرأسي الاستشاري يجب الحذر من ازدواج السلطة.`;
+        if (dept === 'customer') msg += ` التقسيم حسب العملاء يقرّب الوحدات من احتياجات كل شريحة سوقية.`;
+        if (dept === 'process') msg += ` التقسيم حسب العمليات يدعم التخصص وتدفق الإنتاج.`;
+        salmaOut.textContent = msg;
+      }
+
+      drawOrgSvg(layers, span, dept);
+      persistState();
+    }
+
+    function drawOrgSvg(layers, span, dept) {
+      const svg = document.getElementById('org-tree-svg');
+      if (!svg) return;
+      const w = 600;
+      const levelCount = Math.min(layers, 5);
+      const yStep = 220 / Math.max(1, levelCount - 1);
+      let html = '';
+
+      // Show representative branching (capped per row so SVG stays crisp and readable)
+      const nodesPerLayer = [1];
+      for (let i = 1; i < levelCount; i++) {
+        const prev = nodesPerLayer[i - 1];
+        const next = Math.min(12, prev * Math.min(span, 3));
+        nodesPerLayer.push(next);
+      }
+
+      const positions = [];
+      for (let r = 0; r < levelCount; r++) {
+        const count = nodesPerLayer[r];
+        const y = 30 + r * yStep;
+        const rowPos = [];
+        const gap = w / (count + 1);
+        for (let c = 0; c < count; c++) {
+          rowPos.push({ x: gap * (c + 1), y: y });
+        }
+        positions.push(rowPos);
+      }
+
+      // Connector lines
+      for (let r = 0; r < levelCount - 1; r++) {
+        const parents = positions[r];
+        const children = positions[r + 1];
+        children.forEach(function(ch, idx) {
+          const pIdx = Math.min(parents.length - 1, Math.floor((idx * parents.length) / children.length));
+          const p = parents[pIdx];
+          html += `<line x1="${p.x}" y1="${p.y + 12}" x2="${ch.x}" y2="${ch.y - 12}" stroke="var(--outline)" stroke-width="2"/>`;
+        });
+      }
+
+      // Optional Staff Node for Line & Staff
+      if (dept === 'functional' && positions[0] && positions[0][0]) {
+        const top = positions[0][0];
+        html += `<line x1="${top.x}" y1="${top.y}" x2="${top.x + 115}" y2="${top.y}" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+        html += `<rect x="${top.x + 115}" y="${top.y - 13}" width="108" height="26" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>`;
+        html += `<text x="${top.x + 169}" y="${top.y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface)">مستشار فني (Staff)</text>`;
+      }
+
+      // Draw Nodes
+      positions.forEach(function(row, r) {
+        row.forEach(function(pt) {
+          const fill = r === 0 ? 'var(--tertiary)' : (r === levelCount - 1 ? 'var(--primary-container)' : 'var(--surface-white)');
+          const txtFill = r === 0 ? 'var(--on-tertiary)' : 'var(--on-surface)';
+          const boxW = r === 0 ? 110 : (row.length > 8 ? 34 : 58);
+          const lbl = r === 0 ? 'الإدارة العليا' : (r === levelCount - 1 ? 'تنفيذ' : 'إدارة');
+          html += `<rect x="${pt.x - boxW / 2}" y="${pt.y - 12}" width="${boxW}" height="24" fill="${fill}" stroke="var(--outline)" stroke-width="2.5"/>`;
+          html += `<text x="${pt.x}" y="${pt.y + 4}" text-anchor="middle" font-size="10" font-weight="800" fill="${txtFill}">${lbl}</text>`;
+        });
+      });
+
+      svg.innerHTML = html;
+    }
+
+    // =========================================================================
+    // CHAPTER 6 & 7 MOTION INTERACTIONS
+    // =========================================================================
+    function setLeadingState(state) {
+      const grp = document.getElementById('lead-arrows-group');
+      const cap = document.getElementById('lead-state-caption');
+      const b1 = document.getElementById('lead-btn-aligned');
+      const b2 = document.getElementById('lead-btn-scattered');
+      if (!grp || !cap) return;
+
+      if (state === 'aligned') {
+        grp.innerHTML = `
+          <path class="flow-dash" d="M110,45 L440,95" stroke="var(--tertiary)" stroke-width="4" fill="none"/>
+          <polygon points="434,86 452,97 432,102" fill="var(--tertiary)"/>
+          <path class="flow-dash" d="M110,105 L440,105" stroke="var(--positive)" stroke-width="4" fill="none"/>
+          <polygon points="434,97 452,105 434,113" fill="var(--positive)"/>
+          <path class="flow-dash" d="M110,165 L440,115" stroke="var(--tertiary)" stroke-width="4" fill="none"/>
+          <polygon points="432,108 452,113 434,124" fill="var(--tertiary)"/>
+        `;
+        cap.textContent = `عندما يتوافر التوجيه السليم والاتصال الإقناعي ونظام التحفيز المرن، تتجه جهود جميع الأفراد والوحدات في مسار واحد نحو تحقيق الهدف المشترك.`;
+        if (b1) b1.className = 'btn btn-primary';
+        if (b2) b2.className = 'btn btn-secondary';
+      } else {
+        grp.innerHTML = `
+          <path class="flow-dash" d="M110,45 L310,22" stroke="var(--secondary)" stroke-width="4" fill="none"/>
+          <polygon points="304,15 322,20 306,29" fill="var(--secondary)"/>
+          <path class="flow-dash" d="M110,105 L280,145" stroke="var(--secondary)" stroke-width="4" fill="none"/>
+          <polygon points="274,137 292,148 271,152" fill="var(--secondary)"/>
+          <path class="flow-dash" d="M110,165 L330,192" stroke="var(--secondary)" stroke-width="4" fill="none"/>
+          <polygon points="324,184 342,193 322,199" fill="var(--secondary)"/>
+        `;
+        cap.textContent = `عند غياب التوجيه والاتصال الواضح وثبات نظام الحوافز، تتشتت جهود الأقسام وتبتعد عن هدف المنظمة فتضعف الفاعلية وترتفع التكلفة.`;
+        if (b1) b1.className = 'btn btn-secondary';
+        if (b2) b2.className = 'btn btn-primary';
+      }
+    }
+
+    function updateControlGauge() {
+      const sl = document.getElementById('ctrl-actual-slider');
+      if (!sl) return;
+      const val = Number(sl.value);
+      const valEl = document.getElementById('ctrl-actual-val');
+      const readEl = document.getElementById('kpi-gauge-readout');
+      const needle = document.getElementById('kpi-gauge-needle');
+      const statusEl = document.getElementById('ctrl-status-text');
+
+      if (valEl) valEl.textContent = val + '%';
+      if (readEl) readEl.textContent = val + '%';
+
+      // Map 20..110 to -75..75 deg
+      const angle = Math.round(((val - 20) / 90) * 150 - 75);
+      if (needle) needle.style.transform = `rotate(${angle}deg)`;
+
+      if (statusEl) {
+        if (val >= 90) {
+          statusEl.textContent = `أداء متميز (${val}%)! الأداء الفعلي يطابق أو يفوق المستهدف، ويُوصى بتوثيق الممارسات الناجحة ومكافأة الفريق.`;
+        } else if (val >= 65) {
+          statusEl.textContent = `يوجد انحراف متوسط (${val - 100}%) عن الخطة الموضوعة؛ يستدعي تحديد موقع الانحراف ومعالجة سببه لتصحيح مسار العمل.`;
+        } else {
+          statusEl.textContent = `انحراف حرج (${val - 100}%)! يتطلب تدخلاً رقابياً فورياً وإجراءات تصحيحية في المدخلات أو إجراءات التنفيذ لحماية الموارد.`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // INTEGRATED MANAGEMENT FUNCTIONS & DECISION SIMULATOR
+    // =========================================================================
+    function applySimPreset(preset, btnEl) {
+      const presets = {
+        balanced: { plan: 85, org: 82, lead: 84, ctrl: 80 },
+        crisis_quality: { plan: 70, org: 65, lead: 60, ctrl: 30 },
+        low_morale: { plan: 75, org: 70, lead: 28, ctrl: 68 },
+        no_plan: { plan: 22, org: 55, lead: 60, ctrl: 45 }
+      };
+      const p = presets[preset];
+      if (!p) return;
+      const setVal = function(id, v) {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      setVal('sim-plan', p.plan);
+      setVal('sim-org', p.org);
+      setVal('sim-lead', p.lead);
+      setVal('sim-ctrl', p.ctrl);
+
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll('button').forEach(function(b) {
+          b.className = 'btn btn-secondary';
+        });
+        btnEl.className = 'btn btn-primary';
+      }
+      runManagementSim();
+    }
+
+    function runManagementSim() {
+      const pEl = document.getElementById('sim-plan');
+      const oEl = document.getElementById('sim-org');
+      const lEl = document.getElementById('sim-lead');
+      const cEl = document.getElementById('sim-ctrl');
+      if (!pEl || !oEl || !lEl || !cEl) return;
+
+      const plan = Number(pEl.value);
+      const org = Number(oEl.value);
+      const lead = Number(lEl.value);
+      const ctrl = Number(cEl.value);
+
+      appState.simPlan = plan;
+      appState.simOrg = org;
+      appState.simLead = lead;
+      appState.simCtrl = ctrl;
+
+      const setText = function(id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      setText('sim-plan-val', plan + '%');
+      setText('sim-org-val', org + '%');
+      setText('sim-lead-val', lead + '%');
+      setText('sim-ctrl-val', ctrl + '%');
+
+      // Grounded relationships: Planning drives Effectiveness; Organizing+Control drive Efficiency; Leading drives Morale
+      const effectiveness = Math.min(100, Math.round(plan * 0.45 + org * 0.2 + lead * 0.2 + ctrl * 0.15));
+      const efficiency = Math.min(100, Math.round(org * 0.35 + ctrl * 0.35 + plan * 0.2 + lead * 0.1));
+      const morale = Math.min(100, Math.round(lead * 0.6 + org * 0.25 + plan * 0.15));
+      const tqm = Math.min(100, Math.round((effectiveness + efficiency + morale) / 3));
+
+      const applyMetric = function(pctId, barId, val) {
+        const p = document.getElementById(pctId);
+        const b = document.getElementById(barId);
+        if (p) p.textContent = val + '%';
+        if (b) {
+          b.style.width = val + '%';
+          b.className = 'kpi-fill ' + (val >= 72 ? 'high' : (val >= 50 ? 'mid' : 'low'));
+        }
+      };
+      applyMetric('sim-eff-pct', 'sim-eff-bar', effectiveness);
+      applyMetric('sim-efc-pct', 'sim-efc-bar', efficiency);
+      applyMetric('sim-mor-pct', 'sim-mor-bar', morale);
+      applyMetric('sim-tqm-pct', 'sim-tqm-bar', tqm);
+
+      const badge = document.getElementById('sim-grade-badge');
+      const diag = document.getElementById('sim-diagnosis-text');
+      if (badge) {
+        badge.textContent = tqm >= 75 ? 'أداء متميز' : (tqm >= 55 ? 'يحتاج تحسيناً' : 'حالة حرجة');
+      }
+      if (diag) {
+        if (plan < 40) {
+          diag.textContent = `تحذير د. كريم: التخطيط ضعيف جداً (${plan}%)! تذكّر أن التنظيم والتوجيه والرقابة لا يمكن أن تنجح بدون خطة مسبقة، مما يهبط بالفاعلية إلى ${effectiveness}%.`;
+        } else if (ctrl < 45) {
+          diag.textContent = `تنبيه م. طارق: ضعف الرقابة (${ctrl}%) يؤدي إلى تراكم الانحرافات وهدر الموارد؛ نحتاج لتفعيل مؤشرات الأداء وتصحيح المسار لرفع الكفاءة (${efficiency}%).`;
+        } else if (lead < 45) {
+          diag.textContent = `ملاحظة أ. سلمى: تراجع التوجيه والتحفيز (${lead}%) يخفض روح الفريق إلى ${morale}%؛ راجع نظام الحوافز المادية والمعنوية وقنوات الاتصال.`;
+        } else if (org < 45) {
+          diag.textContent = `تنبيه التنظيم: غياب وضوح السلطات والمسئوليات (${org}%) يبطئ العمل ويربك التنفيذ؛ أعد توزيع المهام وضع الشخص المناسب في المكان المناسب.`;
+        } else {
+          diag.textContent = `توازن إداري رائع! التكامل بين التخطيط (${plan}%) والتنظيم (${org}%) والتوجيه (${lead}%) والرقابة (${ctrl}%) يحقق كفاءة ${efficiency}% وفاعلية ${effectiveness}%.`;
+        }
+      }
+
+      persistState();
+    }
+
+    // =========================================================================
+    // WORKED CASES STEPPER
+    // =========================================================================
+    function selectCase(idx, btnEl) {
+      appState.currentCaseIdx = idx;
+      appState.currentCaseStep = 0;
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll('button').forEach(function(b) { b.className = 'btn btn-secondary'; });
+        btnEl.className = 'btn btn-primary';
+      }
+      renderCase();
+      persistState();
+    }
+
+    function setCaseStep(stepIdx) {
+      appState.currentCaseStep = stepIdx;
+      renderCase();
+      persistState();
+    }
+
+    function renderCase() {
+      const c = CASES_DATA[appState.currentCaseIdx] || CASES_DATA[0];
+      const s = c.steps[appState.currentCaseStep] || c.steps[0];
+      const h = document.getElementById('case-heading');
+      const t = document.getElementById('case-tag');
+      const sl = document.getElementById('case-step-label');
+      const sc = document.getElementById('case-step-content');
+      if (h) h.textContent = c.title;
+      if (t) t.textContent = c.tag;
+      if (sl) sl.innerHTML = s.label;
+      if (sc) sc.innerHTML = s.content;
+
+      for (let i = 0; i < 4; i++) {
+        const sb = document.getElementById('case-step-' + i);
+        if (sb) sb.classList.toggle('active', i === appState.currentCaseStep);
+      }
+    }
+
+    // =========================================================================
+    // GAMIFIED QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      const idx = appState.currentQuizIdx;
+      const item = QUIZ_QUESTIONS[idx];
+      if (!item) return;
+
+      const qCount = document.getElementById('quiz-q-counter');
+      const topicEl = document.getElementById('quiz-topic-badge');
+      const qText = document.getElementById('quiz-question-text');
+      const optsWrap = document.getElementById('quiz-options-container');
+      const fbBox = document.getElementById('quiz-feedback-box');
+
+      if (qCount) qCount.textContent = `السؤال ${idx + 1} من ${QUIZ_QUESTIONS.length}`;
+      if (topicEl) topicEl.textContent = item.topic;
+      if (qText) qText.innerHTML = item.q;
+
+      const userChoice = appState.quizAnswers[idx];
+      const answered = typeof userChoice === 'number';
+
+      if (optsWrap) {
+        optsWrap.innerHTML = '';
+        item.opts.forEach(function(optHtml, oIdx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt';
+          if (answered) {
+            btn.disabled = true;
+            if (oIdx === item.ans) btn.classList.add('correct');
+            else if (oIdx === userChoice) btn.classList.add('wrong');
+          }
+          btn.innerHTML = `<span>${optHtml}</span><span class="term-badge">${['أ', 'ب', 'ج', 'د'][oIdx]}</span>`;
+          btn.onclick = function() { answerQuiz(oIdx); };
+          optsWrap.appendChild(btn);
+        });
+      }
+
+      if (fbBox) {
+        if (answered) {
+          const isOk = userChoice === item.ans;
+          fbBox.style.display = 'flex';
+          fbBox.className = 'quiz-feedback ' + (isOk ? 'ok' : 'bad');
+          const fbTitle = document.getElementById('quiz-feedback-title');
+          const fbExplain = document.getElementById('quiz-feedback-explain');
+          const mouth = document.getElementById('quiz-char-mouth');
+          if (fbTitle) fbTitle.textContent = isOk ? 'إجابة صحيحة! أحسنت يا بطل الإدارة' : 'إجابة غير دقيقة — راجع الشرح العلمي';
+          if (fbExplain) fbExplain.innerHTML = item.explain;
+          if (mouth) mouth.setAttribute('d', isOk ? 'M40,46 Q50,57 60,46' : 'M42,52 Q50,45 58,52');
+        } else {
+          fbBox.style.display = 'none';
+        }
+      }
+
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === QUIZ_QUESTIONS.length - 1;
+
+      updateQuizScoreUI();
+    }
+
+    function answerQuiz(choiceIdx) {
+      const idx = appState.currentQuizIdx;
+      if (typeof appState.quizAnswers[idx] === 'number') return;
+      appState.quizAnswers[idx] = choiceIdx;
+      const isOk = choiceIdx === QUIZ_QUESTIONS[idx].ans;
+      appState.streak = isOk ? appState.streak + 1 : 0;
+      renderQuiz();
+      persistState();
+    }
+
+    function moveQuiz(delta) {
+      const next = appState.currentQuizIdx + delta;
+      if (next < 0 || next >= QUIZ_QUESTIONS.length) return;
+      appState.currentQuizIdx = next;
+      renderQuiz();
+      persistState();
+    }
+
+    function updateQuizScoreUI() {
+      let score = 0;
+      Object.keys(appState.quizAnswers).forEach(function(k) {
+        const qIdx = Number(k);
+        if (QUIZ_QUESTIONS[qIdx] && appState.quizAnswers[k] === QUIZ_QUESTIONS[qIdx].ans) {
+          score += 1;
+        }
+      });
+      const pill = document.getElementById('quiz-score-pill');
+      const topPill = document.getElementById('top-quiz-score');
+      const streakPill = document.getElementById('quiz-streak-pill');
+      if (pill) pill.textContent = `النتيجة: ${score} / ${QUIZ_QUESTIONS.length}`;
+      if (topPill) topPill.textContent = `نقاط الاختبار: ${score} / ${QUIZ_QUESTIONS.length}`;
+      if (streakPill) streakPill.textContent = `سلسلة النجاح: ${appState.streak}`;
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        const sp = btn.querySelector('span');
+        if (sp) sp.textContent = 'اضغط مرة أخرى للتأكيد';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      const sp = btn.querySelector('span');
+      if (sp) sp.textContent = 'إعادة تعيين التقدم';
+
+      appState.completedChapters = [];
+      appState.quizAnswers = {};
+      appState.currentQuizIdx = 0;
+      appState.streak = 0;
+      renderProgressUI();
+      renderQuiz();
+      persistState();
+    }
+
+    function exportProgressReport() {
+      let score = 0;
+      Object.keys(appState.quizAnswers).forEach(function(k) {
+        const qIdx = Number(k);
+        if (QUIZ_QUESTIONS[qIdx] && appState.quizAnswers[k] === QUIZ_QUESTIONS[qIdx].ans) score += 1;
+      });
+      const csv = [
+        'البند,القيمة',
+        `الفصول المنجزة,${appState.completedChapters.length} من 7`,
+        `نتيجة الاختبار,${score} من ${QUIZ_QUESTIONS.length}`,
+        `نطاق الإشراف المختار,${appState.orgSpan}`,
+        `حجم الفريق المختار,${appState.orgTeam}`
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: '\uFEFF' + csv,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'principles-of-management-progress.csv'
+        });
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      renderFayolPrinciples();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.completedChapters)) appState.completedChapters = saved.completedChapters;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.currentQuizIdx === 'number') appState.currentQuizIdx = saved.currentQuizIdx;
+            if (typeof saved.streak === 'number') appState.streak = saved.streak;
+            if (typeof saved.currentCaseIdx === 'number') appState.currentCaseIdx = saved.currentCaseIdx;
+            if (typeof saved.currentCaseStep === 'number') appState.currentCaseStep = saved.currentCaseStep;
+            if (typeof saved.orgTeam === 'number') appState.orgTeam = saved.orgTeam;
+            if (typeof saved.orgSpan === 'number') appState.orgSpan = saved.orgSpan;
+            if (typeof saved.orgCent === 'string') appState.orgCent = saved.orgCent;
+            if (typeof saved.orgDept === 'string') appState.orgDept = saved.orgDept;
+            if (typeof saved.simPlan === 'number') appState.simPlan = saved.simPlan;
+            if (typeof saved.simOrg === 'number') appState.simOrg = saved.simOrg;
+            if (typeof saved.simLead === 'number') appState.simLead = saved.simLead;
+            if (typeof saved.simCtrl === 'number') appState.simCtrl = saved.simCtrl;
+          }
+        }
+      } catch (err) {
+        // Fallback safely to defaults
+      }
+
+      // Sync UI from state
+      const setInput = function(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+      setInput('org-team-slider', appState.orgTeam);
+      setInput('org-span-slider', appState.orgSpan);
+      setInput('org-cent-select', appState.orgCent);
+      setInput('org-dept-select', appState.orgDept);
+      setInput('sim-plan', appState.simPlan);
+      setInput('sim-org', appState.simOrg);
+      setInput('sim-lead', appState.simLead);
+      setInput('sim-ctrl', appState.simCtrl);
+
+      renderProgressUI();
+      updateDecisionScale();
+      updateOrgStructure();
+      updateControlGauge();
+      runManagementSim();
+      renderCase();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,3068 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>رياضيات الأعمال وتطبيقاتها الاقتصادية والتجارية — الدليل التفاعلي</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-subtle: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fdecec;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Noto Sans Arabic first for RTL Arabic + Briefing stack) */
+      --font-headline: 'Noto Sans Arabic', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'Geist Mono', monospace;
+      --font-mono-num: 'Geist Mono', 'Noto Sans Arabic', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KaTeX & BiDi RTL handling */
+    .katex, .katex-display, .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: var(--space-sm) var(--space-xs);
+      margin: var(--space-sm) 0;
+    }
+    .num-mono {
+      font-family: var(--font-mono-num);
+      font-variant-numeric: tabular-nums lining-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* Dossier Header & Section Bar (Briefing Treatments) */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .hero-header {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--card-border);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.18;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.55;
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 68ch;
+    }
+
+    /* Progress & Quick Navigation Strip */
+    .overview-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .index-num {
+      font-family: var(--font-mono-num);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+
+    /* Progress Meter */
+    .progress-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .progress-stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .progress-big-num {
+      font-family: var(--font-mono-num);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .progress-track {
+      height: 10px;
+      width: 100%;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Chapter Sections */
+    .chapter-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .chapter-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .chapter-deck {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-weight: 500;
+    }
+    .chapter-controls {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-subtle);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-accent {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-accent:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-gold:hover {
+      background: var(--tertiary-soft);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Concept Cards & Progressive Disclosure */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .concept-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .concept-card.is-expanded {
+      grid-column: 1 / -1;
+      border-color: var(--secondary);
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--on-surface) 6%, transparent);
+    }
+    .concept-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .concept-tags {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .en-tag {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-family: var(--font-mono-num);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.15rem var(--space-sm);
+      border-radius: var(--rounded);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .read-badge {
+      background: var(--positive-soft);
+      color: var(--positive);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.15rem var(--space-sm);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .concept-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+    .concept-summary {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.97rem;
+      line-height: 1.65;
+    }
+    .formula-preview {
+      background: var(--surface-container);
+      border-right: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 1rem;
+      overflow-x: auto;
+    }
+    .disclosure-trigger {
+      width: 100%;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+    .disclosure-trigger .chevron-icon {
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .concept-card.is-expanded .disclosure-trigger .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Smooth Progressive Disclosure Panel */
+    .disclosure-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--dur-long) var(--ease-in-out);
+    }
+    .concept-card.is-expanded .disclosure-panel {
+      grid-template-rows: 1fr;
+    }
+    .disclosure-inner {
+      overflow: hidden;
+    }
+    .disclosure-content {
+      padding-top: var(--space-md);
+      margin-top: var(--space-sm);
+      border-top: var(--section-rule);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Inside Expanded Details */
+    .detail-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .detail-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .detail-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .detail-list {
+      margin: 0;
+      padding-right: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .detail-list li {
+      line-height: 1.65;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .example-box {
+      background: var(--secondary-soft);
+      border: 1px solid var(--outline-variant);
+      border-right: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .example-title {
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0;
+      font-size: 1.02rem;
+    }
+    .step-list {
+      margin: 0;
+      padding-right: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.data-table th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.data-table td.num, table.data-table th.num {
+      font-family: var(--font-mono-num);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      text-align: center;
+    }
+
+    /* Interactive Lab Panels */
+    .lab-section {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .input-label-row label {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    .slider-number-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+    input[type="number"], select, input[type="text"] {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono-num);
+      font-weight: 600;
+      text-align: center;
+      direction: ltr;
+    }
+    select {
+      font-family: var(--font-body);
+      text-align: right;
+      direction: rtl;
+      padding-left: var(--space-lg);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-tile.is-positive { border-top-color: var(--positive); background: var(--positive-soft); }
+    .kpi-tile.is-negative { border-top-color: var(--error); background: var(--error-soft); }
+    .kpi-tile.is-gold { border-top-color: var(--primary-container); background: var(--tertiary-soft); }
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-mono-num);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .alert-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-right: 4px solid var(--warning);
+      background: var(--warning-soft);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .alert-banner.is-error {
+      border-right-color: var(--error);
+      background: var(--error-soft);
+      color: var(--error);
+    }
+    .alert-banner.is-positive {
+      border-right-color: var(--positive);
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    /* Mode Switcher inside Linear Algebra Explorer */
+    .mode-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+    .mode-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .matrix-grid {
+      display: grid;
+      gap: var(--space-sm);
+      direction: ltr;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-right: 3px solid var(--outline);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      max-width: 100%;
+    }
+    .matrix-grid.cols-2 { grid-template-columns: repeat(2, minmax(60px, 1fr)); }
+    .matrix-grid.cols-3 { grid-template-columns: repeat(3, minmax(56px, 1fr)); }
+    .matrix-grid.cols-4 { grid-template-columns: repeat(4, minmax(52px, 1fr)); }
+    .eq-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      direction: ltr;
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .eq-row input[type="number"] {
+      width: 68px;
+      min-height: 44px;
+    }
+    .eq-op {
+      font-family: var(--font-mono-num);
+      font-weight: 700;
+      color: var(--secondary);
+      padding: 0 2px;
+    }
+    .result-steps-box {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* SVG diagrams inside cards */
+    .diagram-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Quiz Section */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .quiz-question-box {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: right;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-subtle);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+    }
+    .quiz-option-btn.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-option-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-right: 4px solid var(--secondary);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.is-correct { border-right-color: var(--positive); }
+    .quiz-feedback.is-wrong { border-right-color: var(--error); }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .overview-strip, .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .figure-card, .concept-card, .lab-section, .quiz-card {
+        padding: var(--space-md);
+      }
+      .slider-number-row {
+        grid-template-columns: 1fr;
+      }
+      .chart-box {
+        min-height: 290px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero Dossier Header -->
+    <header class="hero-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">ملخص تفاعلي شامل</span>
+          <span class="dossier-meta">رياضيات الأعمال والتطبيقات الاقتصادية • 6 فصول</span>
+        </div>
+        <div class="dossier-bar-group">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="expandAllConcepts(true)">
+            <i data-lucide="chevrons-down" aria-hidden="true"></i>
+            توسيع جميع الشروحات
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="expandAllConcepts(false)">
+            <i data-lucide="chevrons-up" aria-hidden="true"></i>
+            طي جميع الشروحات
+          </button>
+        </div>
+      </div>
+
+      <h1 class="hero-title">رياضيات الأعمال وتطبيقاتها الاقتصادية والتجارية</h1>
+      <p class="standfirst">
+        دليل دراسي تفاعلي متدرج الكشف يجمع القوانين الرياضية الكاملة والأمثلة المحلولة من الكتاب المقرر مع محاكي نقطة التعادل والتسعير ومستكشف المحددات والمصفوفات واختبار فوري للمراجعة.
+      </p>
+
+      <div class="overview-strip">
+        <nav class="figure-card" aria-label="فهرس الفصول والمختبرات">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="dossier-meta">خريطة المنهج والمحاكيات</span>
+          </div>
+          <div class="toc-grid">
+            <a class="toc-link" href="#ch-1"><span class="index-num">01</span>معادلة الخط المستقيم</a>
+            <a class="toc-link" href="#lab-breakeven"><span class="index-num">م1</span>محاكي نقطة التعادل</a>
+            <a class="toc-link" href="#ch-2"><span class="index-num">02</span>المحددات وكرامر</a>
+            <a class="toc-link" href="#ch-3"><span class="index-num">03</span>المصفوفات وتطبيقاتها</a>
+            <a class="toc-link" href="#lab-linalg"><span class="index-num">م2</span>مستكشف المحددات والمصفوفات</a>
+            <a class="toc-link" href="#ch-4"><span class="index-num">04</span>المتواليات العددية والهندسية</a>
+            <a class="toc-link" href="#ch-5"><span class="index-num">05</span>النهايات وسلوك الدوال</a>
+            <a class="toc-link" href="#ch-6"><span class="index-num">06</span>التفاضل وتطبيقاته</a>
+            <a class="toc-link" href="#quiz-section"><span class="index-num">ت</span>الاختبار التفاعلي</a>
+          </div>
+        </nav>
+
+        <div class="figure-card progress-card">
+          <div>
+            <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+              <span class="dossier-meta">تقدم الدراسة التراكمي</span>
+              <span class="dossier-meta" id="progress-save-status">يحفظ تلقائياً</span>
+            </div>
+            <div class="progress-stats-row">
+              <span>المفاهيم المستعرضة والمستوعبة</span>
+              <span class="progress-big-num" id="progress-read-count">0 / 16</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progress-read-bar"></div>
+            </div>
+          </div>
+          <div class="progress-stats-row" style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm);">
+            <span>نتيجة الاختبار التفاعلي</span>
+            <span class="num-mono" style="font-weight: 700; color: var(--positive);" id="progress-quiz-score">0 / 12</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CHAPTER 1 -->
+    <section id="ch-1" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">الفصل الأول</span>
+          <span class="dossier-meta"><bdi dir="ltr">Equation of a Straight Line</bdi></span>
+        </div>
+        <span class="dossier-meta">الجزء الأول</span>
+      </div>
+      <div class="chapter-header-row">
+        <div>
+          <h2 class="chapter-title">معادلة الخط المستقيم ودالة التكاليف ونقطة التعادل</h2>
+          <p class="chapter-deck">تمثيل العلاقات الاقتصادية الخطية بين الإنتاج والتكلفة والإيراد، وتقدير معادلة الاتجاه بالمربعات الصغرى، وحساب التعادل والتوازن.</p>
+        </div>
+      </div>
+      <div class="concept-grid" id="grid-ch-1"></div>
+    </section>
+
+    <!-- INTERACTIVE LAB 1: BREAK-EVEN & PRICING SIMULATOR -->
+    <section id="lab-breakeven" class="lab-section" aria-labelledby="lab-be-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">المختبر التفاعلي الأول</span>
+          <span class="dossier-meta"><bdi dir="ltr">Break-Even &amp; Pricing Simulator</bdi></span>
+        </div>
+        <span class="dossier-meta">تحليل التعادل والتسعير الفوري</span>
+      </div>
+
+      <div>
+        <h2 id="lab-be-title" class="chapter-title">محاكي تحليل التعادل والتسعير والدراسة المالية</h2>
+        <p class="chapter-deck">عدّل التكاليف الثابتة والتكلفة المتغيرة للوحدة وسعر البيع وحجم الإنتاج لمتابعة نقطة التعادل وصافي الربح أو الخسارة لحظياً على الرسم البياني.</p>
+      </div>
+
+      <div>
+        <span class="dossier-meta" style="display: block; margin-bottom: var(--space-xs);">تحميل أمثلة جاهزة من الكتاب:</span>
+        <div class="preset-row">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadBreakEvenPreset(5000, 20, 50, 200)">مثال المصنع القياسي (200 وحدة)</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadBreakEvenPreset(100000, 500, 1200, 300)">ورشة الأثاث — مثال (8)</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadBreakEvenPreset(300, 2.5, 4, 250)">مشروع الكراسي (سعر 4 ج)</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadBreakEvenPreset(2000, 0.6, 0.9, 10000)">السلعة المنزلية — مثال (6)</button>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="controls-stack">
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="num-fc">التكاليف الثابتة (<bdi dir="ltr">FC</bdi>) — بالجنيه</label>
+              <span class="dossier-meta">إيجار، رواتب ثابتة، تراخيص</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="slider-fc" min="0" max="150000" step="100" value="5000" oninput="syncBeFromSlider('fc', this.value)" aria-label="شريط التكاليف الثابتة">
+              <input type="number" id="num-fc" min="0" max="1000000" step="50" value="5000" oninput="syncBeFromNumber('fc', this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="num-vc">التكلفة المتغيرة للوحدة (<bdi dir="ltr">v</bdi>) — بالجنيه</label>
+              <span class="dossier-meta">مواد خام وعمالة مباشرة</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="slider-vc" min="0" max="1000" step="0.5" value="20" oninput="syncBeFromSlider('vc', this.value)" aria-label="شريط التكلفة المتغيرة للوحدة">
+              <input type="number" id="num-vc" min="0" max="50000" step="0.1" value="20" oninput="syncBeFromNumber('vc', this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="num-price">سعر بيع الوحدة (<bdi dir="ltr">P</bdi>) — بالجنيه</label>
+              <span class="dossier-meta">سعر السوق المستهدف</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="slider-price" min="0.5" max="2000" step="0.5" value="50" oninput="syncBeFromSlider('price', this.value)" aria-label="شريط سعر بيع الوحدة">
+              <input type="number" id="num-price" min="0.1" max="100000" step="0.1" value="50" oninput="syncBeFromNumber('price', this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="num-qty">حجم الإنتاج والمبيعات (<bdi dir="ltr">Q</bdi>) — وحدة</label>
+              <span class="dossier-meta">الكمية المخططة</span>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="slider-qty" min="0" max="15000" step="10" value="200" oninput="syncBeFromSlider('qty', this.value)" aria-label="شريط حجم الإنتاج">
+              <input type="number" id="num-qty" min="0" max="100000" step="1" value="200" oninput="syncBeFromNumber('qty', this.value)">
+            </div>
+          </div>
+
+          <div id="be-alert-box" class="alert-banner is-positive" role="status"></div>
+        </div>
+
+        <div class="controls-stack">
+          <div class="kpi-grid">
+            <div class="kpi-tile is-gold">
+              <span class="kpi-label">نقطة التعادل (بالوحدات)</span>
+              <span class="kpi-value" id="kpi-be-units">166.7</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">قيمة التعادل (بالجنيه)</span>
+              <span class="kpi-value" id="kpi-be-rev">8,333.3</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">هامش المساهمة للوحدة</span>
+              <span class="kpi-value" id="kpi-margin">30.00</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">إجمالي التكاليف C(Q)</span>
+              <span class="kpi-value" id="kpi-tc">9,000</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">إجمالي الإيرادات R(Q)</span>
+              <span class="kpi-value" id="kpi-tr">10,000</span>
+            </div>
+            <div class="kpi-tile is-positive" id="kpi-profit-tile">
+              <span class="kpi-label">صافي الربح / الخسارة</span>
+              <span class="kpi-value" id="kpi-profit">+1,000</span>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="be-chart" aria-label="رسم بياني لتحليل نقطة التعادل بين الإيراد الكلي والتكلفة الكلية"></canvas>
+          </div>
+          <div class="aside-box" id="be-equations-summary" style="font-size: 0.92rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section id="ch-2" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">الفصل الثاني</span>
+          <span class="dossier-meta"><bdi dir="ltr">Determinants &amp; Cramer's Rule</bdi></span>
+        </div>
+        <span class="dossier-meta">الجزء الأول</span>
+      </div>
+      <div class="chapter-header-row">
+        <div>
+          <h2 class="chapter-title">المحددات وقاعدة كرامر ومساحة المثلث</h2>
+          <p class="chapter-deck">فك محددات الرتبة الثانية والثالثة بطريقة المرافقات وساروس، وحل المعادلات الخطية والتوازن الاقتصادي بقاعدة كرامر، وحساب مساحة المثلث.</p>
+        </div>
+      </div>
+      <div class="concept-grid" id="grid-ch-2"></div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section id="ch-3" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">الفصل الثالث</span>
+          <span class="dossier-meta"><bdi dir="ltr">Matrices &amp; Business Applications</bdi></span>
+        </div>
+        <span class="dossier-meta">الجزء الأول</span>
+      </div>
+      <div class="chapter-header-row">
+        <div>
+          <h2 class="chapter-title">المصفوفات والعمليات الجبرية ومقلوب المصفوفة</h2>
+          <p class="chapter-deck">جبر المصفوفات (الجمع والطرح والضرب والتدوير)، والمصفوفة المرتبطة والمقلوب، وتجزئة المصفوفات وتطبيقاتها التجارية.</p>
+        </div>
+      </div>
+      <div class="concept-grid" id="grid-ch-3"></div>
+    </section>
+
+    <!-- INTERACTIVE LAB 2: DETERMINANTS, CRAMER & MATRICES EXPLORER -->
+    <section id="lab-linalg" class="lab-section" aria-labelledby="lab-linalg-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">المختبر التفاعلي الثاني</span>
+          <span class="dossier-meta"><bdi dir="ltr">Determinants, Cramer &amp; Matrices Lab</bdi></span>
+        </div>
+        <span class="dossier-meta">حل خطوة بخطوة</span>
+      </div>
+
+      <div>
+        <h2 id="lab-linalg-title" class="chapter-title">حاسبة ومستكشف النظم الخطية والمحددات والمصفوفات</h2>
+        <p class="chapter-deck">اختر الأداة المطلوبة وأدخل القيم أو حمّل أمثلة الكتاب لمشاهدة المحددات، المصفوفة المرتبطة والمقلوب، حل كرامر، أو مساحة المثلث مع الخطوات التفصيلية.</p>
+      </div>
+
+      <div class="mode-switcher" role="group" aria-label="أوضاع مستكشف الجبر الخطي">
+        <button type="button" class="btn btn-secondary mode-btn is-active" id="mode-btn-cramer2" onclick="setLinalgMode('cramer2')">قاعدة كرامر (معادلتان 2×2)</button>
+        <button type="button" class="btn btn-secondary mode-btn" id="mode-btn-cramer3" onclick="setLinalgMode('cramer3')">قاعدة كرامر ومحددة (3×3)</button>
+        <button type="button" class="btn btn-secondary mode-btn" id="mode-btn-matrix" onclick="setLinalgMode('matrix')">جبر المصفوفات والمقلوب (3×3 / 2×2)</button>
+        <button type="button" class="btn btn-secondary mode-btn" id="mode-btn-triangle" onclick="setLinalgMode('triangle')">مساحة المثلث بالمحددات</button>
+      </div>
+
+      <!-- Mode 1: Cramer 2x2 -->
+      <div id="panel-cramer2" class="lab-grid">
+        <div class="controls-stack">
+          <div class="preset-row">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadCramer2Preset(2, 2, 200, 2, 3, 250)">تطبيق مصنع الساعات</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadCramer2Preset(3, -2, 8, -5, 4, -3)">مثال الكتاب (2-7)</button>
+          </div>
+          <div class="input-group">
+            <label>المعادلة الأولى: <bdi dir="ltr">a₁x + b₁y = c₁</bdi></label>
+            <div class="eq-row">
+              <input type="number" id="c2-a1" value="2" step="any" oninput="solveCramer2()" aria-label="معامل x في المعادلة الأولى">
+              <span class="eq-op">x +</span>
+              <input type="number" id="c2-b1" value="2" step="any" oninput="solveCramer2()" aria-label="معامل y في المعادلة الأولى">
+              <span class="eq-op">y =</span>
+              <input type="number" id="c2-c1" value="200" step="any" oninput="solveCramer2()" aria-label="الحد المطلق في المعادلة الأولى">
+            </div>
+          </div>
+          <div class="input-group">
+            <label>المعادلة الثانية: <bdi dir="ltr">a₂x + b₂y = c₂</bdi></label>
+            <div class="eq-row">
+              <input type="number" id="c2-a2" value="2" step="any" oninput="solveCramer2()" aria-label="معامل x في المعادلة الثانية">
+              <span class="eq-op">x +</span>
+              <input type="number" id="c2-b2" value="3" step="any" oninput="solveCramer2()" aria-label="معامل y في المعادلة الثانية">
+              <span class="eq-op">y =</span>
+              <input type="number" id="c2-c2" value="250" step="any" oninput="solveCramer2()" aria-label="الحد المطلق في المعادلة الثانية">
+            </div>
+          </div>
+        </div>
+        <div class="result-steps-box" id="out-cramer2"></div>
+      </div>
+
+      <!-- Mode 2: Cramer 3x3 -->
+      <div id="panel-cramer3" class="lab-grid" style="display: none;">
+        <div class="controls-stack">
+          <div class="preset-row">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadCramer3Preset([2,3,1,12, 4,6,-1,9, 1,2,-3,-3])">مثال الكتاب (2-8)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadCramer3Preset([1,1,-1,0, 1,0,-0.5,100, 0,1,-0.35,50])">تطبيق التوازن الاقتصادي (K, R, X)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadCramer3Preset([3,-1,2,-1, 2,1,-1,5, 1,2,1,4])">نظام الفصل الثالث</button>
+          </div>
+          <div class="input-group">
+            <label>أدخل معاملات المعادلات الثلاث (<bdi dir="ltr">x, y, z | d</bdi>):</label>
+            <div class="matrix-grid cols-4" id="c3-inputs">
+              <input type="number" id="c3-00" value="2" step="any" oninput="solveCramer3()" aria-label="صف 1 عمود 1">
+              <input type="number" id="c3-01" value="3" step="any" oninput="solveCramer3()" aria-label="صف 1 عمود 2">
+              <input type="number" id="c3-02" value="1" step="any" oninput="solveCramer3()" aria-label="صف 1 عمود 3">
+              <input type="number" id="c3-03" value="12" step="any" oninput="solveCramer3()" aria-label="الحد المطلق 1">
+
+              <input type="number" id="c3-10" value="4" step="any" oninput="solveCramer3()" aria-label="صف 2 عمود 1">
+              <input type="number" id="c3-11" value="6" step="any" oninput="solveCramer3()" aria-label="صف 2 عمود 2">
+              <input type="number" id="c3-12" value="-1" step="any" oninput="solveCramer3()" aria-label="صف 2 عمود 3">
+              <input type="number" id="c3-13" value="9" step="any" oninput="solveCramer3()" aria-label="الحد المطلق 2">
+
+              <input type="number" id="c3-20" value="1" step="any" oninput="solveCramer3()" aria-label="صف 3 عمود 1">
+              <input type="number" id="c3-21" value="2" step="any" oninput="solveCramer3()" aria-label="صف 3 عمود 2">
+              <input type="number" id="c3-22" value="-3" step="any" oninput="solveCramer3()" aria-label="صف 3 عمود 3">
+              <input type="number" id="c3-23" value="-3" step="any" oninput="solveCramer3()" aria-label="الحد المطلق 3">
+            </div>
+          </div>
+        </div>
+        <div class="result-steps-box" id="out-cramer3"></div>
+      </div>
+
+      <!-- Mode 3: Matrices Algebra & Inverse -->
+      <div id="panel-matrix" class="lab-grid" style="display: none;">
+        <div class="controls-stack">
+          <div class="input-group">
+            <label for="mat-size-select">رتبة المصفوفات والعملية:</label>
+            <select id="mat-size-select" onchange="renderMatrixInputs(); computeMatrixOps();">
+              <option value="3">مصفوفات مربعة (3 × 3)</option>
+              <option value="2">مصفوفات مربعة (2 × 2)</option>
+            </select>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadMatrixBookExample()">مثال مقلوب المصفوفة بالكتاب (3×3)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadMatrixSkewExample()">مصفوفة شبه متماثلة (A = -Aᵀ)</button>
+          </div>
+          <div class="input-group">
+            <label>المصفوفة <bdi dir="ltr">A</bdi>:</label>
+            <div id="mat-a-grid" class="matrix-grid cols-3"></div>
+          </div>
+          <div class="input-group">
+            <label>المصفوفة <bdi dir="ltr">B</bdi> (للجمع والطرح والضرب <bdi dir="ltr">A×B</bdi>):</label>
+            <div id="mat-b-grid" class="matrix-grid cols-3"></div>
+          </div>
+        </div>
+        <div class="result-steps-box" id="out-matrix"></div>
+      </div>
+
+      <!-- Mode 4: Triangle Area -->
+      <div id="panel-triangle" class="lab-grid" style="display: none;">
+        <div class="controls-stack">
+          <div class="preset-row">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadTrianglePreset(0, 0, 4, 0, 2, 3)">مثلث قياسي (القاعدة 4 والارتفاع 3)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadTrianglePreset(1, 2, 5, 4, 3, 8)">نقاط في الربع الأول</button>
+          </div>
+          <div class="input-group">
+            <label>النقطة الأولى <bdi dir="ltr">(x₁, y₁)</bdi>:</label>
+            <div class="eq-row">
+              <span class="eq-op">x₁=</span><input type="number" id="tri-x1" value="0" step="any" oninput="solveTriangle()" aria-label="x1">
+              <span class="eq-op">y₁=</span><input type="number" id="tri-y1" value="0" step="any" oninput="solveTriangle()" aria-label="y1">
+            </div>
+          </div>
+          <div class="input-group">
+            <label>النقطة الثانية <bdi dir="ltr">(x₂, y₂)</bdi>:</label>
+            <div class="eq-row">
+              <span class="eq-op">x₂=</span><input type="number" id="tri-x2" value="4" step="any" oninput="solveTriangle()" aria-label="x2">
+              <span class="eq-op">y₂=</span><input type="number" id="tri-y2" value="0" step="any" oninput="solveTriangle()" aria-label="y2">
+            </div>
+          </div>
+          <div class="input-group">
+            <label>النقطة الثالثة <bdi dir="ltr">(x₃, y₃)</bdi>:</label>
+            <div class="eq-row">
+              <span class="eq-op">x₃=</span><input type="number" id="tri-x3" value="2" step="any" oninput="solveTriangle()" aria-label="x3">
+              <span class="eq-op">y₃=</span><input type="number" id="tri-y3" value="3" step="any" oninput="solveTriangle()" aria-label="y3">
+            </div>
+          </div>
+        </div>
+        <div class="result-steps-box" id="out-triangle"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section id="ch-4" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">الفصل الرابع</span>
+          <span class="dossier-meta"><bdi dir="ltr">Arithmetic &amp; Geometric Sequences</bdi></span>
+        </div>
+        <span class="dossier-meta">الجزء الثاني</span>
+      </div>
+      <div class="chapter-header-row">
+        <div>
+          <h2 class="chapter-title">المتواليات العددية والهندسية وتطبيقاتها التجارية</h2>
+          <p class="chapter-deck">الأنماط العددية الثابتة الفروق والمتواليات الهندسية المنتهية واللانهائية، مع تطبيقات مدد الاستثمار وإهلاك الأصول والنمو السكاني.</p>
+        </div>
+      </div>
+      <div class="concept-grid" id="grid-ch-4"></div>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section id="ch-5" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">الفصل الخامس</span>
+          <span class="dossier-meta"><bdi dir="ltr">Limits of Functions</bdi></span>
+        </div>
+        <span class="dossier-meta">الجزء الثاني</span>
+      </div>
+      <div class="chapter-header-row">
+        <div>
+          <h2 class="chapter-title">النهايات ودراسة سلوك الدوال</h2>
+          <p class="chapter-deck">مفهوم النهاية كأساس للتفاضل والتكامل، وإيجاد نهاية الدالة عند نقطة محددة وعندما تؤول <bdi dir="ltr">x</bdi> إلى ما لا نهاية.</p>
+        </div>
+      </div>
+      <div class="concept-grid" id="grid-ch-5"></div>
+    </section>
+
+    <!-- CHAPTER 6 -->
+    <section id="ch-6" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">الفصل السادس</span>
+          <span class="dossier-meta"><bdi dir="ltr">Differentiation &amp; Economic Applications</bdi></span>
+        </div>
+        <span class="dossier-meta">الجزء الثالث</span>
+      </div>
+      <div class="chapter-header-row">
+        <div>
+          <h2 class="chapter-title">التفاضل وتطبيقاته الاقتصادية والإدارية</h2>
+          <p class="chapter-deck">الانتقال من التحليل الساكن إلى التحليل الديناميكي اللحظي: قواعد الاشتقاق التسع، التكلفة الحدية والإيراد الحدي، تعظيم الربح، مرونة الطلب، والإنتاجية الحدية.</p>
+        </div>
+      </div>
+      <div class="concept-grid" id="grid-ch-6"></div>
+    </section>
+
+    <!-- INTERACTIVE QUIZ -->
+    <section id="quiz-section" class="quiz-card" aria-labelledby="quiz-main-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">التقويم التفاعلي</span>
+          <span class="dossier-meta"><bdi dir="ltr">Comprehensive Practice Quiz</bdi></span>
+        </div>
+        <span class="dossier-meta">تغذية راجعة فورية مع خطوات الحل</span>
+      </div>
+
+      <div class="quiz-filter-bar">
+        <div>
+          <h2 id="quiz-main-title" class="chapter-title">اختبار المراجعة الشامل لجميع الفصول</h2>
+          <p class="chapter-deck">اختر الإجابة الصحيحة لكل سؤال لتحصل فوراً على التفسير الرياضي والاقتصادي الكامل.</p>
+        </div>
+        <div style="display: flex; gap: var(--space-sm); align-items: flex-end; flex-wrap: wrap;">
+          <div class="input-group" style="min-width: 210px;">
+            <label for="quiz-chapter-filter">تصفية الأسئلة حسب الفصل:</label>
+            <select id="quiz-chapter-filter" onchange="renderQuiz()">
+              <option value="all">جميع الفصول (12 سؤالاً)</option>
+              <option value="1">الفصل 1: الخط المستقيم والتعادل</option>
+              <option value="2">الفصل 2: المحددات وكرامر</option>
+              <option value="3">الفصل 3: المصفوفات</option>
+              <option value="4">الفصل 4: المتواليات</option>
+              <option value="5">الفصل 5: النهايات</option>
+              <option value="6">الفصل 6: التفاضل وتطبيقاته</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">إعادة ضبط الاختبار</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-tile is-gold">
+          <span class="kpi-label">الأسئلة المجاب عنها</span>
+          <span class="kpi-value" id="quiz-answered-stat">0 / 12</span>
+        </div>
+        <div class="kpi-tile is-positive">
+          <span class="kpi-label">الإجابات الصحيحة</span>
+          <span class="kpi-value" id="quiz-correct-stat">0</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">نسبة الإتقان</span>
+          <span class="kpi-value" id="quiz-pct-stat">0%</span>
+        </div>
+      </div>
+
+      <div id="quiz-list" class="controls-stack"></div>
+    </section>
+
+    <footer class="source-footer">
+      <div>
+        <strong>المرجع العلمي للمحتوى:</strong> كتاب رياضيات الأعمال وتطبيقاتها الاقتصادية والتجارية (2026–2027) — الأجزاء الأول والثاني والثالث (د/ طارق العرباني، د/ هبه إبراهيم محمد عشري، د/ راندا مقلد).
+      </div>
+      <div class="dossier-meta">دليل تعليمي تفاعلي • جميع القوانين والأمثلة مستندة إلى النص المقرر</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM DATA (ALL 6 CHAPTERS WITH PROGRESSIVE DISCLOSURE CONTENT)
+    // =========================================================================
+    const CHAPTER_CONCEPTS = [
+      // --- CHAPTER 1 ---
+      {
+        id: `c1-1`,
+        chapter: 1,
+        index: `01.1`,
+        en: `Straight Line & Least Squares`,
+        title: `معادلة الخط المستقيم وطريقة المربعات الصغرى`,
+        summary: `الصيغة العامة للخط المستقيم تربط بين المتغير المستقل x والمتغير التابع y عبر الميل m والجزء المقطوع b، وتُقدَّر إحصائياً عبر المربعات الصغرى للتنبؤ.`,
+        formula: `$$y = mx + b \\qquad \\hat{m} = \\frac{\\sum xy - \\frac{\\sum x \\sum y}{n}}{\\sum x^2 - \\frac{(\\sum x)^2}{n}}, \\quad \\hat{b} = \\frac{\\sum y}{n} - \\hat{m}\\frac{\\sum x}{n}$$`,
+        detailsHtml: `
+          <div class="detail-columns">
+            <div class="detail-block">
+              <h4 class="detail-heading">التعريف والخصائص الأساسية</h4>
+              <ul class="detail-list">
+                <li><strong>المتغير التابع (<bdi dir="ltr">y</bdi>):</strong> المتغير المراد حسابه أو التنبؤ به (مثل الإيرادات أو التكلفة).</li>
+                <li><strong>المتغير المستقل (<bdi dir="ltr">x</bdi>):</strong> المتغير المؤثر والمستخدم في التنبؤ (مثل حجم المبيعات أو السعر).</li>
+                <li><strong>الميل (<bdi dir="ltr">m</bdi> — <bdi dir="ltr">Slope</bdi>):</strong> يوضح مقدار تغير <bdi dir="ltr">y</bdi> عند تغير <bdi dir="ltr">x</bdi> بوحدة واحدة؛ وقد يكون موجباً (علاقة طردية) أو سالباً (علاقة عكسية).</li>
+                <li><strong>الجزء المقطوع (<bdi dir="ltr">b</bdi> — <bdi dir="ltr">Y-intercept</bdi>):</strong> قيمة <bdi dir="ltr">y</bdi> عندما <bdi dir="ltr">x = 0</bdi>.</li>
+                <li><strong>حساب الميل والمسافة من نقطتين:</strong> <span class="math-ltr">\\(m = \\frac{y_2 - y_1}{x_2 - x_1}\\)</span>، والمسافة <span class="math-ltr">\\(d = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}\\)</span>.</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-heading">الخطأ العشوائي والخطأ المعياري للتقدير</h4>
+              <div class="aside-box">
+                <p style="margin:0 0 var(--space-xs) 0;">الخطأ العشوائي لكل مشاهدة هو الفرق بين القيمة الفعلية والقيمة التقديرية:</p>
+                <div class="math-ltr">$$e = Y - \\hat{Y}$$</div>
+                <p style="margin:var(--space-xs) 0;">الخطأ المعياري للتقدير (<bdi dir="ltr">Standard Error</bdi>):</p>
+                <div class="math-ltr">$$S_e = \\sqrt{\\frac{\\sum (Y - \\hat{Y})^2}{n - 2}}$$</div>
+              </div>
+            </div>
+          </div>
+          <div class="example-box">
+            <h4 class="example-title">مثال (1) المحلول من الكتاب: تقدير معادلة الخط المستقيم والتنبؤ</h4>
+            <p style="margin:0;">لبيانات عشر سنوات (<bdi dir="ltr">2000–2009</bdi>، <bdi dir="ltr">n = 10</bdi>): <span class="math-ltr">\\(\\sum X = 90,\\; \\sum Y = 65,\\; \\sum XY = 632,\\; \\sum X^2 = 942,\\; \\sum e^2 = 1.7668\\)</span>.</p>
+            <ol class="step-list">
+              <li>حساب الميل المقدر: <span class="math-ltr">\\(\\hat{m} = \\frac{632 - (90 \\times 65)/10}{942 - (90)^2/10} = \\frac{632 - 585}{942 - 810} = \\frac{47}{132} \\approx 0.356\\)</span> (علاقة طردية موجبة).</li>
+              <li>حساب الثابت المقدر: <span class="math-ltr">\\(\\hat{b} = \\frac{65}{10} - 0.356 \\times \\frac{90}{10} = 6.5 - 3.204 \\approx 3.29\\)</span>، فتصبح المعادلة: <span class="math-ltr">\\(\\hat{Y} = 3.29 + 0.356x\\)</span>.</li>
+              <li>الخطأ المعياري للتقدير: <span class="math-ltr">\\(S_e = \\sqrt{\\frac{1.7668}{10 - 2}} = \\sqrt{0.22085} \\approx 0.47\\)</span>.</li>
+              <li>عند <bdi dir="ltr">x = 15</bdi> (سنة 2002 حيث <bdi dir="ltr">Y = 9</bdi>): <span class="math-ltr">\\(\\hat{Y} = 3.29 + 0.356(15) = 8.63\\)</span>، والخطأ العشوائي <span class="math-ltr">\\(e = 9 - 8.63 = 0.37\\)</span>.</li>
+              <li>التنبؤ لسنوات <bdi dir="ltr">2010, 2011, 2012</bdi> لقيم <bdi dir="ltr">x = 10, 15, 9</bdi>: نحصل على <bdi dir="ltr">6.85</bdi> و <bdi dir="ltr">8.63</bdi> و <bdi dir="ltr">6.49</bdi> على الترتيب.</li>
+            </ol>
+          </div>
+        `
+      },
+      {
+        id: `c1-2`,
+        chapter: 1,
+        index: `01.2`,
+        en: `Linear Cost, Revenue & Profit`,
+        title: `دالة التكاليف الخطية والإيراد والربح`,
+        summary: `تتقسم التكاليف الكلية إلى تكاليف ثابتة لا تتأثر بالإنتاج وتكاليف متغيرة تنمو خطياً مع عدد الوحدات، حيث يمثل الميل التكلفة المتغيرة للوحدة.`,
+        formula: `$$C(x) = FC + v \\cdot x \\qquad R(x) = P \\cdot x \\qquad \\text{Profit} = R(x) - C(x)$$`,
+        detailsHtml: `
+          <div class="detail-columns">
+            <div class="detail-block">
+              <h4 class="detail-heading">مكونات النموذج الخطي للتكاليف</h4>
+              <ul class="detail-list">
+                <li><strong>التكاليف الثابتة (<bdi dir="ltr">FC — Fixed Costs</bdi>):</strong> تظل ثابتة بغض النظر عن حجم الإنتاج خلال فترة زمنية معينة (مثل الإيجار والرواتب الثابتة).</li>
+                <li><strong>التكاليف المتغيرة (<bdi dir="ltr">VC(x) = v × x</bdi>):</strong> مرتبطة بحجم الإنتاج (مواد خام وعمالة مباشرة)، وتزداد مع كل وحدة إضافية.</li>
+                <li><strong>الميل (<bdi dir="ltr">v</bdi>) في دالة التكلفة:</strong> يمثل التكلفة المتغيرة للوحدة الواحدة، ويُحسب عملياً من نقطتي إنتاج: <span class="math-ltr">\\(v = \\frac{\\Delta C}{\\Delta x}\\)</span>.</li>
+                <li><strong>توحيد وحدة القياس:</strong> يجب تحويل القروش إلى جنيهات (أو العكس) لتكون التكلفة الثابتة والمتغيرة بنفس وحدة القياس.</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-heading">مثال (8): شركة أثاث (حساب شامل)</h4>
+              <div class="aside-box">
+                <p style="margin:0;">تكلفة ثابتة شهرية <bdi dir="ltr">100,000</bdi> جنيه، تكلفة متغيرة للكرسي <bdi dir="ltr">500</bdi> جنيه، وسعر البيع <bdi dir="ltr">1,200</bdi> جنيه.</p>
+                <ul class="detail-list" style="margin-top:var(--space-xs);">
+                  <li>دالة التكلفة: <span class="math-ltr">\\(C(x) = 100{,}000 + 500x\\)</span>.</li>
+                  <li>عند إنتاج وبيع <bdi dir="ltr">300</bdi> كرسي: <span class="math-ltr">\\(C(300) = 250{,}000\\)</span> جنيه.</li>
+                  <li>الإيراد الكلي: <span class="math-ltr">\\(R(300) = 1{,}200 \\times 300 = 360{,}000\\)</span> جنيه.</li>
+                  <li>صافي الربح: <span class="math-ltr">\\(360{,}000 - 250{,}000 = 110{,}000\\)</span> جنيه.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="example-box">
+            <h4 class="example-title">أمثلة الكتاب المحلولة: مثال (6) ومثال (7) ومثال (12)</h4>
+            <ul class="detail-list">
+              <li><strong>مثال (6) — تحقيق ربح مستهدف:</strong> مستلزمات ثابتة <bdi dir="ltr">2000</bdi> جنيه، تكلفة متغيرة <bdi dir="ltr">0.6</bdi> جنيه (60 قرشاً)، سعر بيع <bdi dir="ltr">0.9</bdi> جنيه (90 قرشاً)، ربح مستهدف <bdi dir="ltr">1000</bdi> جنيه: <span class="math-ltr">\\(1000 = 0.9x - (2000 + 0.6x) \\implies 3000 = 0.3x \\implies x = 10{,}000\\)</span> وحدة.</li>
+              <li><strong>مثال (7) — تحميص البن البرازيلي:</strong> <span class="math-ltr">\\(C(x) = 300 + 0.5x\\)</span>، وعند تحويل <bdi dir="ltr">1000</bdi> كيلو يومياً: <span class="math-ltr">\\(C(1000) = 300 + 500 = 800\\)</span> جنيه.</li>
+              <li><strong>مثال (12) — استنتاج الميل:</strong> إذا كانت تكلفة <bdi dir="ltr">100</bdi> وحدة هي <bdi dir="ltr">130,000</bdi> جنيه وتكلفة <bdi dir="ltr">150</bdi> وحدة هي <bdi dir="ltr">155,000</bdi> جنيه: <span class="math-ltr">\\(v = \\frac{155{,}000 - 130{,}000}{150 - 100} = 500\\)</span> جنيه/وحدة.</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: `c1-3`,
+        chapter: 1,
+        index: `01.3`,
+        en: `Break-Even & Equilibrium`,
+        title: `نقطة التعادل ونقطة التوازن في السوق`,
+        summary: `نقطة التعادل هي حجم الإنتاج الذي يتساوى عنده الإيراد الكلي مع التكلفة الكلية (صفر ربح)، بينما تمثل نقطة التوازن تساوي العرض مع الطلب.`,
+        formula: `$$T = I \\iff FC + v \\cdot X = P \\cdot X \\implies X_{BE} = \\frac{FC}{P - v}$$`,
+        detailsHtml: `
+          <div class="detail-columns">
+            <div class="detail-block">
+              <h4 class="detail-heading">الفرق الاقتصادي بين التعادل والتوازن</h4>
+              <ul class="detail-list">
+                <li><strong>نقطة التعادل (<bdi dir="ltr">Break-Even Point</bdi>):</strong> نقطة داخل المنشأة يتساوى عندها الدخل (<bdi dir="ltr">I</bdi> أو <bdi dir="ltr">R</bdi>) مع التكلفة الكلية (<bdi dir="ltr">T</bdi> أو <bdi dir="ltr">C</bdi>). قبلها تحقق المنشأة خسارة، وبعدها تبدأ في تحقيق الربح.</li>
+                <li><strong>نقطة التوازن (<bdi dir="ltr">Equilibrium Point</bdi>):</strong> حالة في السوق يتساوى عندها العرض (<bdi dir="ltr">Supply</bdi>) والطلب (<bdi dir="ltr">Demand</bdi>) عند سعر محدد، فلا يوجد فائض عرض ولا عجز طلب.</li>
+                <li><strong>شرط التعادل:</strong> يجب أن يكون سعر بيع الوحدة أكبر من تكلفتها المتغيرة (<bdi dir="ltr">P &gt; v</bdi>) ليكون هامش المساهمة موجباً.</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-heading">دلالة المسافة الرأسية والخطوط الخاصة</h4>
+              <div class="aside-box">
+                <ul class="detail-list">
+                  <li><strong>الخط العمودي:</strong> يمر بنقطة مثل <bdi dir="ltr">(-1, 2)</bdi> وليس له ميل (معادلته <bdi dir="ltr">x = -1</bdi>).</li>
+                  <li><strong>الخط الأفقي:</strong> يمر بنقطة مثل <bdi dir="ltr">(2, -3)</bdi> وميله يساوي صفراً (معادلته <bdi dir="ltr">y = -3</bdi>).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="example-box">
+            <h4 class="example-title">مثال الكتاب المحلول: تسعير الكراسي وتحليل التعادل</h4>
+            <p style="margin:0;">معادلة التكاليف: <span class="math-ltr">\\(T = 2.5X + 300\\)</span>.</p>
+            <ol class="step-list">
+              <li><strong>عند سعر البيع 4 جنيهات:</strong> <span class="math-ltr">\\(2.5X + 300 = 4X \\implies 1.5X = 300 \\implies X = 200\\)</span> كرسي.</li>
+              <li><strong>إذا ارتفع سعر البيع إلى 5 جنيهات:</strong> <span class="math-ltr">\\(2.5X + 300 = 5X \\implies 2.5X = 300 \\implies X = 120\\)</span> كرسي (انخفض حد التعادل).</li>
+              <li><strong>عند إمكانية بيع 150 كرسياً يومياً كحد أدنى:</strong> ما السعر <bdi dir="ltr">a</bdi> الذي يضمن عدم الخسارة؟ <span class="math-ltr">\\(2.5(150) + 300 = 150a \\implies 675 = 150a \\implies a = 4.5\\)</span> جنيهات.</li>
+            </ol>
+          </div>
+        `
+      },
+
+      // --- CHAPTER 2 ---
+      {
+        id: `c2-1`,
+        chapter: 2,
+        index: `02.1`,
+        en: `Minors, Cofactors & Sarrus`,
+        title: `المحددات من الرتبة الثانية والثالثة والمحددات الصغرى`,
+        summary: `للمحددة قيمة جبرية وحيدة يمكن حسابها بتكرار العمودين (ساروس) أو بفك أي صف أو عمود باستخدام المحددات الصغرى ومرافق العنصر وقاعدة الإشارات.`,
+        formula: `$$D = a_1 A_1 - b_1 B_1 + c_1 C_1 \\qquad \\text{إشارة العنصر} = (-1)^m$$`,
+        detailsHtml: `
+          <div class="detail-columns">
+            <div class="detail-block">
+              <h4 class="detail-heading">طرق فك محددة الرتبة الثالثة</h4>
+              <ul class="detail-list">
+                <li><strong>المحددة الصغرى (<bdi dir="ltr">Minor</bdi>):</strong> تنتج من حذف الصف والعمود اللذين يلتقيان عند العنصر.</li>
+                <li><strong>قاعدة الإشارات:</strong> تُسبق كل محددة صغرى بإشارة <bdi dir="ltr">(-1)^m</bdi> حيث <bdi dir="ltr">m</bdi> مجموع رقمي الصف والعمود (أي موجبة على القطر الرئيسي والزوايا، وسالبة في المواضع المجاورة).</li>
+                <li><strong>الفك بأي صف أو عمود:</strong> يعطي الناتج نفسه دائماً، ويُفضَّل اختيار الصف أو العمود الذي يحتوي على أصفار لتبسيط الحساب.</li>
+                <li><strong>طريقة تكرار العمودين (ساروس):</strong> نكرر العمودين الأول والثاني يمين المحددة، ثم نضرب الأقطار المتجهة من اليسار لليمين بإشارتها ومن اليمين لليسار بإشارة مخالفة ونجمع النواتج.</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-heading">مثال (2-4) و (2-5) المحلول من الكتاب</h4>
+              <div class="example-box">
+                <div class="math-ltr">$$D = \\begin{vmatrix} 3 & 4 & 1 \\\\ 0 & 7 & 6 \\\\ 2 & 5 & 9 \\end{vmatrix}$$</div>
+                <p style="margin:0;"><strong>باستعمال العمود الأول (لوجود الصفر):</strong></p>
+                <div class="math-ltr">$$D = 3(63 - 30) - 0(36 - 5) + 2(24 - 7) = 3(33) + 2(17) = 99 + 34 = 133$$</div>
+                <p style="margin:0;"><strong>باستعمال الصف الأول:</strong> <span class="math-ltr">\\(3(63-30) - 4(0-12) + 1(0-14) = 99 + 48 - 14 = 133\\)</span>.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: `c2-2`,
+        chapter: 2,
+        index: `02.2`,
+        en: `Cramer's Rule`,
+        title: `حل المعادلات الخطية بقاعدة كرامر والتوازن الاقتصادي`,
+        summary: `تتيح قاعدة كرامر حل نظم المعادلات الخطية الآنية بشرط ألا تساوي محددة المعاملات صفراً، وذلك باستبدال عمود كل مجهول بالحدود المطلقة.`,
+        formula: `$$x = \\frac{\\Delta_x}{\\Delta}, \\quad y = \\frac{\\Delta_y}{\\Delta}, \\quad z = \\frac{\\Delta_z}{\\Delta} \\qquad (\\Delta \\neq 0)$$`,
+        detailsHtml: `
+          <div class="detail-columns">
+            <div class="detail-block">
+              <h4 class="detail-heading">خطوات الحل بقاعدة كرامر</h4>
+              <ol class="step-list">
+                <li><strong>ترتيب المعادلات:</strong> وضع المتغيرات في الطرف الأيسر بالترتيب نفسه (<bdi dir="ltr">x, y, z</bdi>) والحدود المطلقة في الطرف الأيمن.</li>
+                <li><strong>حساب محددة المعاملات <span class="math-ltr">\\(\\Delta\\)</span>:</strong> التأكد من أن <span class="math-ltr">\\(\\Delta \\neq 0\\)</span> لوجود حل وحيد.</li>
+                <li><strong>حساب <span class="math-ltr">\\(\\Delta_x, \\Delta_y, \\Delta_z\\)</span>:</strong> استبدال عمود معاملات المتغير المطلوب بعمود الحدود المطلقة.</li>
+                <li><strong>إيجاد القيم:</strong> قسمة كل محددة جزئية على محددة المعاملات.</li>
+              </ol>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-heading">تطبيق مصنع الساعات من الكتاب</h4>
+              <div class="aside-box">
+                <p style="margin:0;">تحتاج الساعة الأولى <bdi dir="ltr">2</bdi> ساعة على الماكينة 1 و<bdi dir="ltr">2</bdi> على الماكينة 2 (طاقة 200 و250 ساعة؛ الساعة الثانية <bdi dir="ltr">2</bdi> و<bdi dir="ltr">3</bdi> ساعات):</p>
+                <div class="math-ltr">$$2x + 2y = 200, \\quad 2x + 3y = 250$$</div>
+                <div class="math-ltr">$$\\Delta = 2, \\; \\Delta_x = 100, \\; \\Delta_y = 100 \\implies x = 50, \\; y = 50$$</div>
+              </div>
+            </div>
+          </div>
+          <div class="example-box">
+            <h4 class="example-title">أمثلة الكتاب الثلاثية: مثال (2-8) ومثال التوازن الاقتصادي</h4>
+            <ul class="detail-list">
+              <li><strong>مثال (2-8):</strong> <span class="math-ltr">\\(2x+3y+z=12,\\; 4x+6y-z=9,\\; x+2y-3z=-3\\)</span>. نجد <span class="math-ltr">\\(\\Delta = 3\\)</span>، و <span class="math-ltr">\\(\\Delta_x = -66, \\; \\Delta_y = 51, \\; \\Delta_z = 15\\)</span>، ومنها <span class="math-ltr">\\(x = -22, \\; y = 17, \\; z = 5\\)</span>.</li>
+              <li><strong>تطبيق التوازن الاقتصادي (<bdi dir="ltr">K, R, X</bdi>):</strong> بعد الترتيب <span class="math-ltr">\\(K+R-X=0,\\; K-0.5X=100,\\; R-0.35X=50\\)</span>، نجد <span class="math-ltr">\\(\\Delta = -0.15\\)</span> و <span class="math-ltr">\\(\\Delta_K = -90\\)</span> و <span class="math-ltr">\\(\\Delta_R = -60\\)</span>، فيكون <span class="math-ltr">\\(K=600,\\; R=400,\\; X=1000\\)</span>.</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: `c2-3`,
+        chapter: 2,
+        index: `02.3`,
+        en: `Triangle Area via Determinants`,
+        title: `مساحة المثلث باستخدام المحددات`,
+        summary: `تُحسب مساحة أي مثلث بمعلومية إحداثيات رؤوسه الثلاثة باستخدام نصف القيمة المطلقة لمحددة من الرتبة الثالثة عمودها الثالث واحدات.`,
+        formula: `$$\\text{Area} = \\frac{1}{2} \\left| \\det \\begin{pmatrix} x_1 & y_1 & 1 \\\\ x_2 & y_2 & 1 \\\\ x_3 & y_3 & 1 \\end{pmatrix} \\right|$$`,
+        detailsHtml: `
+          <div class="detail-columns">
+            <div class="detail-block">
+              <h4 class="detail-heading">القاعدة الهندسية والدلالة</h4>
+              <ul class="detail-list">
+                <li>تأخذ المحددة رؤوس المثلث الثلاثة <bdi dir="ltr">(x₁, y₁)</bdi> و <bdi dir="ltr">(x₂, y₂)</bdi> و <bdi dir="ltr">(x₃, y₃)</bdi> في العمودين الأول والثاني، والرقم <bdi dir="ltr">1</bdi> في العمود الثالث.</li>
+                <li>نأخذ القيمة المطلقة لناتج المحددة لأن المساحة كمية موجبة دائماً، بينما قد تختلف إشارة المحددة حسب ترتيب الرؤوس.</li>
+                <li><strong>اختبار الاستقامة:</strong> إذا ساوت المحددة صفراً، فهذا يعني أن النقاط الثلاث تقع على استقامة واحدة ولا تشكل مثلثاً.</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-heading">مثال توضيحي سريع</h4>
+              <div class="example-box">
+                <p style="margin:0;">أوجد مساحة المثلث الذي رؤوسه <bdi dir="ltr">(0, 0)</bdi> و <bdi dir="ltr">(4, 0)</bdi> و <bdi dir="ltr">(2, 3)</bdi>:</p>
+                <div class="math-ltr">$$\\Delta = \\begin{vmatrix} 0 & 0 & 1 \\\\ 4 & 0 & 1 \\\\ 2 & 3 & 1 \\end{vmatrix} = 1(4 \\times 3 - 0 \\times 2) = 12$$</div>
+                <p style="margin:0;">إذن المساحة <span class="math-ltr">\\(= \\frac{1}{2} |12| = 6\\)</span> وحدات مربعة (يمكنك تجربته مباشرة في المختبر التفاعلي الثاني).</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // --- CHAPTER 3 ---
+      {
+        id: `c3-1`,
+        chapter: 3,
+        index: `03.1`,
+        en: `Matrices Algebra & Transpose`,
+        title: `المصفوفات والعمليات الجبرية والمدور وشبه المتماثلة`,
+        summary: `المصفوفة جدول مستطيل من الأعداد برتبة (m × n) وليس لها قيمة جبرية بعكس المحددة؛ وتُجرى عليها عمليات الجمع والطرح والضرب والتدوير.`,
+        formula: `$$(A^T)_{ij} = A_{ji} \\qquad A = -A^T \\; (\\text{شبه متماثلة} \\implies a_{ii} = 0)$$`,
+        detailsHtml: `
+          <div class="detail-columns">
+            <div class="detail-block">
+              <h4 class="detail-heading">شروط العمليات الجبرية والمدور</h4>
+              <ul class="detail-list">
+                <li><strong>رتبة المصفوفة (<bdi dir="ltr">m × n</bdi>):</strong> <bdi dir="ltr">m</bdi> عدد الصفوف و<bdi dir="ltr">n</bdi> عدد الأعمدة. إذا كان <bdi dir="ltr">m = n</bdi> تسمى مصفوفة مربعة.</li>
+                <li><strong>الجمع والطرح:</strong> يشترط تساوي رتبة المصفوفتين تماماً، وتُجمع أو تُطرح العناصر المتناظرة.</li>
+                <li><strong>ضرب المصفوفات (<bdi dir="ltr">A × B</bdi>):</strong> يشترط أن يساوي عدد أعمدة <bdi dir="ltr">A</bdi> عدد صفوف <bdi dir="ltr">B</bdi>، وتنتج مصفوفة رتبتها (صفوف <bdi dir="ltr">A</bdi> × أعمدة <bdi dir="ltr">B</bdi>).</li>
+                <li><strong>مدور المصفوفة (<bdi dir="ltr">Transposed Matrix — Aᵀ</bdi>):</strong> ينتج عن استبدال الصفوف بالأعمدة، ومدور مصفوفة العمود هو مصفوفة صف.</li>
+                <li><strong>المصفوفة شبه المتماثلة (<bdi dir="ltr">Skew-Symmetric</bdi>):</strong> يتحقق فيها <span class="math-ltr">\\(a_{ii} = -a_{ii} \\implies a_{ii} = 0\\)</span>، أي أن جميع عناصر القطر الرئيسي أصفار.</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-heading">تجزئة المصفوفات (<bdi dir="ltr">Partitioning</bdi>)</h4>
+              <div class="aside-box">
+                <p style="margin:0;">لتسهيل التعامل مع المصفوفات الكبيرة يدوياً، تُقسم إلى مصفوفات جزئية <span class="math-ltr">\\(\\begin{pmatrix} A_{11} & A_{12} \\\\ A_{21} & A_{22} \\end{pmatrix}\\)</span>:</p>
+                <ul class="detail-list" style="margin-top:var(--space-xs);">
+                  <li>في الجمع: تُجمع المصفوفات الجزئية المتناظرة بشرط تطابق التقسيم.</li>
+                  <li>في التدوير: تُبدل صفوف وأعمدة الكتل مع تدوير كل مصفوفة جزئية (<span class="math-ltr">\\(A_{ij}^T\\)</span>).</li>
+                  <li>في الضرب: يجب أن يتوافق عدد أعمدة الكتل في <bdi dir="ltr">A</bdi> مع عدد صفوف الكتل المناظرة في <bdi dir="ltr">B</bdi>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="example-box">
+            <h4 class="example-title">مثال الكتاب للمصفوفة شبه المتماثلة وحساب قيمة المبيعات</h4>
+            <div class="math-ltr">$$A = \\begin{pmatrix} 0 & -2 & 8 \\\\ 2 & 0 & -6 \\\\ -8 & 6 & 0 \\end{pmatrix} = -A^T$$</div>
+            <p style="margin:0;"><strong>التطبيق التجاري (قيمة المبيعات):</strong> بضرب مصفوفة الكميات المباعة (لكل نوع في كل محافظة) في مصفوفة أو متجه أسعار البيع، نحصل مباشرة على قيمة المبيعات الإجمالية لكل نوع في كل محافظة.</p>
+          </div>
+        `
+      },
+      {
+        id: `c3-2`,
+        chapter: 3,
+        index: `03.2`,
+        en: `Adjoint & Inverse Matrix`,
+        title: `المصفوفة المرتبطة ومقلوب المصفوفة وحل النظم الخطية`,
+        summary: `المصفوفة المرتبطة هي مدور مصفوفة العوامل المرافقة، وبقسمتها على محدد المصفوفة نحصل على المقلوب المستخدم في حل المعادلات الخطية.`,
+        formula: `$$\\text{adj}(A) = C^T \\qquad A^{-1} = \\frac{1}{|A|} \\cdot \\text{adj}(A) \\qquad X = A^{-1}B$$`,
+        detailsHtml: `
+          <div class="detail-columns">
+            <div class="detail-block">
+              <h4 class="detail-heading">الخطوات الأربع لحل المعادلات بالمصفوفات</h4>
+              <ol class="step-list">
+                <li><strong>حساب محدد المصفوفة (<bdi dir="ltr">|A|</bdi> أو <bdi dir="ltr">Δ</bdi>):</strong> التأكد من أن <span class="math-ltr">\\(|A| \\neq 0\\)</span>.</li>
+                <li><strong>إيجاد مصفوفة المرافقات (<bdi dir="ltr">Cofactor Matrix</bdi>):</strong> لكل عنصر <bdi dir="ltr">a_rc</bdi> نحذف صفه وعموده ونحسب المحددة الصغرى مع مراعاة قاعدة الإشارات.</li>
+                <li><strong>إيجاد المصفوفة المرتبطة (<bdi dir="ltr">adj. A</bdi>):</strong> هي محور (مدور) مصفوفة المرافقات.</li>
+                <li><strong>حساب المقلوب والحل:</strong> <span class="math-ltr">\\(A^{-1} = \\frac{1}{|A|}\\text{adj}(A)\\)</span>، ثم ضرب <span class="math-ltr">\\(A^{-1}\\)</span> في عمود الحدود المطلقة.</li>
+              </ol>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-heading">ملاحظات حسابية مهمة</h4>
+              <div class="aside-box">
+                <ul class="detail-list">
+                  <li>المصفوفة التي محددها يساوي صفراً تسمى مصفوفة منفردة وليس لها مقلوب.</li>
+                  <li>حاصل ضرب المصفوفة في مقلوبها يساوي مصفوفة الوحدة (<span class="math-ltr">\\(A \\cdot A^{-1} = I\\)</span>).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="example-box">
+            <h4 class="example-title">مثال الكتاب المحلول بالمصفوفات</h4>
+            <p style="margin:0;">أوجد حل النظام: <span class="math-ltr">\\(3X - Y + 2Z = -1, \\quad 2X + Y - Z = 5, \\quad X + 2Y + Z = 4\\)</span></p>
+            <ol class="step-list">
+              <li>محدد المصفوفة: <span class="math-ltr">\\(\\Delta = 18\\)</span>.</li>
+              <li>مصفوفة المرافقات: <span class="math-ltr">\\(\\begin{pmatrix} 3 & -3 & 3 \\\\ 5 & 1 & -7 \\\\ -1 & 7 & 5 \\end{pmatrix}\\)</span>، ومدورها (المرتبطة): <span class="math-ltr">\\(\\begin{pmatrix} 3 & 5 & -1 \\\\ -3 & 1 & 7 \\\\ 3 & -7 & 5 \\end{pmatrix}\\)</span>.</li>
+              <li>ضرب <span class="math-ltr">\\(\\frac{1}{18} \\cdot \\text{adj}(A) \\cdot \\begin{pmatrix} -1 \\\\ 5 \\\\ 4 \\end{pmatrix} = \\frac{1}{18} \\begin{pmatrix} 18 \\\\ 36 \\\\ -18 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}\\)</span>، إذن <span class="math-ltr">\\(X = 1,\\; Y = 2,\\; Z = -1\\)</span>.</li>
+            </ol>
+          </div>
+        `
+      },
+
+      // --- CHAPTER 4 ---
+      {
+        id: `c4-1`,
+        chapter: 4,
+        index: `04.1`,
+        en: `Arithmetic Sequence`,
+        title: `المتوالية العددية وتطبيقاتها (الدفعات والإهلاك)`,
+        summary: `مجموعة أعداد متتالية يكون الفرق بين أي حد والحد السابق له مباشرة مقداراً ثابتاً يُسمى أساس المتوالية (d)، وتُستخدم في الدفعات الدورية والإهلاك الثابت.`,
+        formula: `$$a_n = a_1 + (n - 1)d \\qquad S_n = \\frac{n}{2}\\left[2a_1 + (n - 1)d\\right] = \\frac{n}{2}(a_1 + a_n)$$`,
+        detailsHtml: `
+          <div class="detail-columns">
+            <div class="detail-block">
+              <h4 class="detail-heading">التعريف والفرق عن المتسلسلة</h4>
+              <ul class="detail-list">
+                <li><strong>المتوالية العددية (الحسابية):</strong> يكون الفرق الثابت <span class="math-ltr">\\(d = a_{k+1} - a_k\\)</span> (قد يكون موجباً للتزايد أو سالباً للتناقص مثل الإهلاك).</li>
+                <li><strong>الحد العام (<bdi dir="ltr">aₙ</bdi>):</strong> يحدد قيمة أي حد بمعلومية الحد الأول <bdi dir="ltr">a₁</bdi> ورتبة الحد <bdi dir="ltr">n</bdi> والأساس <bdi dir="ltr">d</bdi>.</li>
+                <li><strong>مجموع <bdi dir="ltr">n</bdi> حداً (<bdi dir="ltr">Sₙ</bdi>):</strong> يساوي نصف عدد الحدود مضروباً في مجموع الحد الأول والأخير.</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-heading">مثال (12-4): مدد الاستثمار لدفعات متساوية</h4>
+              <div class="aside-box">
+                <p style="margin:0;">يودع تاجر مبلغاً متساوياً في أول كل شهر خلال سنة واحدة:</p>
+                <ul class="detail-list" style="margin-top:var(--space-xs);">
+                  <li>الدفعة الأولى (أول يناير إلى آخر ديسمبر) مدتها <bdi dir="ltr">12</bdi> شهراً، الثانية <bdi dir="ltr">11</bdi> شهراً ... والأخيرة <bdi dir="ltr">1</bdi> شهر.</li>
+                  <li>متوالية عددية: <span class="math-ltr">\\(a_1 = 12,\\; d = -1,\\; n = 12\\)</span>.</li>
+                  <li>مجموع المدد: <span class="math-ltr">\\(S_{12} = \\frac{12}{2}(12 + 1) = 6 \\times 13 = 78\\)</span> شهراً.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="example-box">
+            <h4 class="example-title">تطبيق إهلاك الآلة من الكتاب</h4>
+            <p style="margin:0;">آلة قيمتها الأصلية <bdi dir="ltr">20,000</bdi> جنيه وتتناقص سنوياً بمقدار ثابت <bdi dir="ltr">d = -2,000</bdi> جنيه:</p>
+            <ul class="detail-list">
+              <li><strong>قيمة الآلة في السنة السادسة:</strong> <span class="math-ltr">\\(a_6 = 20{,}000 + (6 - 1)(-2{,}000) = 20{,}000 - 10{,}000 = 10{,}000\\)</span> جنيه.</li>
+              <li><strong>قيمة الآلة في السنة التاسعة:</strong> <span class="math-ltr">\\(a_9 = 20{,}000 + (9 - 1)(-2{,}000) = 20{,}000 - 16{,}000 = 4{,}000\\)</span> جنيه.</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: `c4-2`,
+        chapter: 4,
+        index: `04.2`,
+        en: `Geometric & Infinite Series`,
+        title: `المتوالية الهندسية واللانهائية والتنبؤ بالنمو السكاني`,
+        summary: `تكون النسبة بين كل حد والسابق له ثابتة (r)، وعندما تكون القيمة المطلقة للأساس أصغر من الواحد يمكن حساب مجموع المتوالية إلى ما لا نهاية.`,
+        formula: `$$a_n = a_1 r^{n-1} \\qquad S_\\infty = \\frac{a_1}{1 - r} \\; (|r| < 1) \\qquad P_n = k(1 + r)^n$$`,
+        detailsHtml: `
+          <div class="detail-columns">
+            <div class="detail-block">
+              <h4 class="detail-heading">قوانين المتوالية الهندسية</h4>
+              <ul class="detail-list">
+                <li><strong>أساس المتوالية الهندسية (<bdi dir="ltr">r</bdi>):</strong> <span class="math-ltr">\\(r = \\frac{a_{k+1}}{a_k}\\)</span>.</li>
+                <li><strong>مجموع <bdi dir="ltr">n</bdi> حداً منتهياً:</strong> <span class="math-ltr">\\(S_n = a_1 \\frac{r^n - 1}{r - 1}\\)</span> (حيث <span class="math-ltr">\\(r \\neq 1\\)</span>).</li>
+                <li><strong>المتوالية الهندسية اللانهائية التنازلية:</strong> عندما <span class="math-ltr">\\(|r| < 1\\)</span> تؤول الحدود إلى الصفر ويكون لها مجموع محدود <span class="math-ltr">\\(S_\\infty = \\frac{a_1}{1 - r}\\)</span>.</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-heading">التطبيقات التجارية للنمو المركب والسكاني</h4>
+              <div class="aside-box">
+                <p style="margin:0;">إذا كان عدد السكان الأصلي في سنة الأساس <bdi dir="ltr">k</bdi> ومعدل الزيادة السنوي نسبة مئوية <bdi dir="ltr">r</bdi>:</p>
+                <ul class="detail-list" style="margin-top:var(--space-xs);">
+                  <li>بعد سنة واحدة: <span class="math-ltr">\\(k + rk = k(1+r)\\)</span>.</li>
+                  <li>بعد سنتين: <span class="math-ltr">\\(k(1+r)^2\\)</span>.</li>
+                  <li>بعد <bdi dir="ltr">n</bdi> سنة: <span class="math-ltr">\\(P_n = k(1+r)^n\\)</span> (وهو نفس منطق الفائدة المركبة والنمو الاقتصادي).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="example-box">
+            <h4 class="example-title">مثال (11-4) المحلول: مجموع متوالية هندسية لا نهائية</h4>
+            <p style="margin:0;">أوجد مجموع المتوالية التنازلية: <span class="math-ltr">\\(1 + \\frac{1}{1.05} + \\left(\\frac{1}{1.05}\\right)^2 + \\dots \\text{ to } \\infty\\)</span></p>
+            <p style="margin:0;">الحد الأول <span class="math-ltr">\\(a_1 = 1\\)</span>، والأساس <span class="math-ltr">\\(r = \\frac{1}{1.05} < 1\\)</span>. إذن:</p>
+            <div class="math-ltr">$$S_\\infty = \\frac{1}{1 - \\frac{1}{1.05}} = \\frac{1}{\\frac{0.05}{1.05}} = \\frac{1.05}{0.05} = 21$$</div>
+          </div>
+        `
+      },
+
+      // --- CHAPTER 5 ---
+      {
+        id: `c5-1`,
+        chapter: 5,
+        index: `05.1`,
+        en: `Limits at a Point`,
+        title: `مفهوم النهاية ونهاية الدالة عند نقطة محددة`,
+        summary: `تدرس النهاية القيمة التي تقترب منها الدالة عندما يقترب المتغير من عدد معين دون الحاجة لأن يصل إليه فعلياً، وهي الأساس الرياضي للاستمرارية والمشتقات.`,
+        formula: `$$\\lim_{x \\to a} f(x) = L$$`,
+        detailsHtml: `
+          <div class="detail-columns">
+            <div class="detail-block">
+              <h4 class="detail-heading">أهمية النهايات في رياضيات الأعمال</h4>
+              <ul class="detail-list">
+                <li>تساعد على دراسة سلوك الدوال الاقتصادية عند القيم الحدية واختبار استمرارية الدوال.</li>
+                <li>تمهد مباشرة لتعريف المشتقة الأولى (معدل التغير اللحظي عند اقتراب التغير من الصفر) والتكامل.</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-heading">طرق حساب النهاية عند <bdi dir="ltr">x → a</bdi></h4>
+              <div class="aside-box">
+                <ol class="step-list">
+                  <li><strong>التعويض المباشر:</strong> إذا أعطى قيمة حقيقية محددة فهي النهاية.</li>
+                  <li><strong>معالجة حالة عدم التعيين (<bdi dir="ltr">0/0</bdi>):</strong> عبر التحليل الجبري لاختصار العامل الصفري <bdi dir="ltr">(x - a)</bdi> أو الضرب في المرافق ثم التعويض.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: `c5-2`,
+        chapter: 5,
+        index: `05.2`,
+        en: `Limits at Infinity`,
+        title: `نهاية الدالة عندما تؤول x إلى ما لا نهاية`,
+        summary: `عندما يتزايد حجم المتغير x بلا حدود، تقترب الكسور ذات المتغير في المقام من الصفر، مما يكشف السلوك طويل الأجل للدالة.`,
+        formula: `$$\\lim_{x \\to \\infty} \\frac{c}{x^n} = 0 \\; (n > 0) \\qquad \\lim_{x \\to \\infty} \\frac{2x^2 - 1}{x^2 + 2} = 2$$`,
+        detailsHtml: `
+          <div class="detail-columns">
+            <div class="detail-block">
+              <h4 class="detail-heading">قاعدة القسمة على أعلى أس</h4>
+              <ul class="detail-list">
+                <li>عند إيجاد نهاية دالة كسرية عندما <span class="math-ltr">\\(x \\to \\infty\\)</span>، نقسم كلاً من البسط والمقام على أعلى قوة للمتغير <bdi dir="ltr">x</bdi> في المقام.</li>
+                <li>أي حد على الصورة <span class="math-ltr">\\(\\frac{c}{x^k}\\)</span> يؤول إلى <bdi dir="ltr">0</bdi> عندما <span class="math-ltr">\\(x \\to \\infty\\)</span>.</li>
+                <li>إذا تساوت درجة البسط والمقام، فالنهاية تساوي نسبة معاملي أكبر أس في البسط والمقام.</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-heading">مثال (8-5) المحلول من الكتاب</h4>
+              <div class="example-box">
+                <p style="margin:0;">أوجد النهاية: <span class="math-ltr">\\(\\lim_{x \\to \\infty} \\frac{2x^2 - 1}{x^2 + 2}\\)</span></p>
+                <ol class="step-list">
+                  <li>بقسمة كل حد في البسط والمقام على أعلى أس في المقام (<span class="math-ltr">\\(x^2\\)</span>):</li>
+                  <li><span class="math-ltr">\\(\\lim_{x \\to \\infty} \\frac{2 - \\frac{1}{x^2}}{1 + \\frac{2}{x^2}}\\)</span></li>
+                  <li>بالتعويض عن <span class="math-ltr">\\(\\frac{1}{x^2} \\to 0\\)</span> و <span class="math-ltr">\\(\\frac{2}{x^2} \\to 0\\)</span> نحصل على: <span class="math-ltr">\\(\\frac{2 - 0}{1 + 0} = 2\\)</span>.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // --- CHAPTER 6 ---
+      {
+        id: `c6-1`,
+        chapter: 6,
+        index: `06.1`,
+        en: `Differentiation Rules`,
+        title: `مفهوم التفاضل وقواعد الاشتقاق التسع الأساسية`,
+        summary: `ينقل التفاضل التحليل الإداري من الساكن إلى الديناميكي اللحظي بقياس معدل التغير اللحظي للظواهر المالية عبر 9 قواعد اشتقاق قياسية.`,
+        formula: `$$\\frac{d}{dx}(x^n) = n x^{n-1} \\qquad \\frac{d}{dx}[u \\cdot v] = u'v + uv' \\qquad \\frac{d}{dx}\\left[\\frac{u}{v}\\right] = \\frac{u'v - uv'}{v^2}$$`,
+        detailsHtml: `
+          <div class="detail-block">
+            <h4 class="detail-heading">ملخص قواعد التفاضل التسع وتطبيقاتها الاقتصادية (من جدول الكتاب)</h4>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>اسم القاعدة</th>
+                    <th>الصيغة العامة <bdi dir="ltr">f(x)</bdi></th>
+                    <th>قانون المشتقة <bdi dir="ltr">f'(x)</bdi></th>
+                    <th>التطبيق الاقتصادي والمالي</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>مشتقة الثابت</strong></td>
+                    <td class="num"><span class="math-ltr">\\(c\\)</span></td>
+                    <td class="num"><span class="math-ltr">\\(0\\)</span></td>
+                    <td>التكلفة الثابتة الحدية تساوي صفراً لأنها لا تتغير بتغير الإنتاج.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>قاعدة القوة (الأس)</strong></td>
+                    <td class="num"><span class="math-ltr">\\(x^n\\)</span></td>
+                    <td class="num"><span class="math-ltr">\\(n x^{n-1}\\)</span></td>
+                    <td>حساب التكلفة الحدية (<bdi dir="ltr">MC</bdi>) والإيراد الحدي (<bdi dir="ltr">MR</bdi>) من دوال الأسس.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>المعامل الثابت</strong></td>
+                    <td class="num"><span class="math-ltr">\\(c \\cdot g(x)\\)</span></td>
+                    <td class="num"><span class="math-ltr">\\(c \\cdot g'(x)\\)</span></td>
+                    <td>حساب الإيراد الحدي عندما يكون السعر ثابتاً مضروباً في الكمية.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الجمع والطرح</strong></td>
+                    <td class="num"><span class="math-ltr">\\(u(x) \\pm v(x)\\)</span></td>
+                    <td class="num"><span class="math-ltr">\\(u'(x) \\pm v'(x)\\)</span></td>
+                    <td>حساب الربح الحدي بتفاضل دالة الربح: <span class="math-ltr">\\(M\\pi = MR - MC\\)</span>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>ضرب دالتين</strong></td>
+                    <td class="num"><span class="math-ltr">\\(u(x) \\cdot v(x)\\)</span></td>
+                    <td class="num"><span class="math-ltr">\\(u'v + uv'\\)</span></td>
+                    <td>حساب الإيراد الحدي عندما يكون السعر <bdi dir="ltr">P(Q)</bdi> دالة في الكمية: <span class="math-ltr">\\(TR = P(Q) \\cdot Q\\)</span>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>قسمة دالتين</strong></td>
+                    <td class="num"><span class="math-ltr">\\(u(x)/v(x)\\)</span></td>
+                    <td class="num"><span class="math-ltr">\\(\\frac{u'v - uv'}{v^2}\\)</span></td>
+                    <td>معدل تغير التكلفة المتوسطة (<span class="math-ltr">\\(AC = TC/Q\\)</span>) لمعرفة أدنى نقطة تكلفة.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>دالة الدالة (السلسلة)</strong></td>
+                    <td class="num"><span class="math-ltr">\\([g(x)]^n\\)</span></td>
+                    <td class="num"><span class="math-ltr">\\(n[g(x)]^{n-1} g'(x)\\)</span></td>
+                    <td>التكاليف والأرباح المركبة المعتمدة على متغيرات وسيطة (مثل سعر الصرف).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الأسية الطبيعية</strong></td>
+                    <td class="num"><span class="math-ltr">\\(e^{g(x)}\\)</span></td>
+                    <td class="num"><span class="math-ltr">\\(g'(x) \\cdot e^{g(x)}\\)</span></td>
+                    <td>معدلات النمو الاقتصادي والفائدة المركبة المستمرة.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>اللوغاريتمية</strong></td>
+                    <td class="num"><span class="math-ltr">\\(\\ln(g(x))\\)</span></td>
+                    <td class="num"><span class="math-ltr">\\(\\frac{g'(x)}{g(x)}\\)</span></td>
+                    <td>مرونة الطلب السعرية ومرونة الدخل ونسب التغير المئوية.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: `c6-2`,
+        chapter: 6,
+        index: `06.2`,
+        en: `Marginal Cost & Revenue`,
+        title: `التكلفة الحدية والإيراد الحدي`,
+        summary: `التكلفة الحدية MC هي تكلفة إنتاج وحدة إضافية واحدة وتساوي المشتقة الأولى لدالة التكلفة الكلية، بينما الإيراد الحدي MR هو مشتقة الإيراد الكلي.`,
+        formula: `$$MC(Q) = \\frac{d[TC(Q)]}{dQ} \\qquad MR(Q) = \\frac{d[TR(Q)]}{dQ}$$`,
+        detailsHtml: `
+          <div class="detail-columns">
+            <div class="detail-block">
+              <h4 class="detail-heading">المعنى الإداري للتكلفة الحدية</h4>
+              <ul class="detail-list">
+                <li>التكلفة الحدية تجيب عن السؤال الإداري الحاسم: "كم سيكلفنا إنتاج قطعة إضافية واحدة عند مستوى التشغيل الحالي؟"</li>
+                <li>إذا كان سعر بيع الوحدة أكبر من تكلفتها الحدية، فإنتاج وحدة إضافية يظل مربحاً؛ وإذا قل السعر عنها يجب التوقف عن زيادة الإنتاج.</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-heading">مثال ورشة الأثاث (دالة تكعيبية)</h4>
+              <div class="aside-box">
+                <div class="math-ltr">$$TC(Q) = 5000 + 300Q - 0.5Q^2 + 0.002Q^3$$</div>
+                <p style="margin:var(--space-xs) 0 0 0;">باشتقاقها بالنسبة لـ <bdi dir="ltr">Q</bdi>: <span class="math-ltr">\\(MC(Q) = 300 - Q + 0.006Q^2\\)</span> (الحد <bdi dir="ltr">5000</bdi> مشتقته صفر لأنه تكلفة ثابتة).</p>
+              </div>
+            </div>
+          </div>
+          <div class="example-box">
+            <h4 class="example-title">مثال الأطباق المحلول من الكتاب</h4>
+            <p style="margin:0;">دالة التكلفة الكلية: <span class="math-ltr">\\(TC(Q) = 200 + 8Q + 0.02Q^2\\)</span>.</p>
+            <ol class="step-list">
+              <li><strong>اشتقاق دالة التكلفة الحدية:</strong> <span class="math-ltr">\\(MC(Q) = 8 + 0.04Q\\)</span>.</li>
+              <li><strong>حساب التكلفة الحدية عند الطبق رقم 150:</strong> <span class="math-ltr">\\(MC(150) = 8 + (0.04 \\times 150) = 8 + 6 = 14\\)</span> جنيهاً.</li>
+              <li><strong>التفسير للمدير:</strong> إنتاج الطبق رقم <bdi dir="ltr">151</bdi> سيكلف المحل <bdi dir="ltr">14</bdi> جنيهاً إضافياً تقريباً؛ فإذا كان سعر البيع أعلى من <bdi dir="ltr">14</bdi> جنيهاً يستمر الإنتاج، وإذا اقترب منه أو قل عنه يتوقف التوسع.</li>
+            </ol>
+          </div>
+        `
+      },
+      {
+        id: `c6-3`,
+        chapter: 6,
+        index: `06.3`,
+        en: `Profit Maximization`,
+        title: `تعظيم الأرباح وتدنية التكاليف بالمشتقة الأولى والثانية`,
+        summary: `يتحقق أقصى ربح عند تساوي الإيراد الحدي مع التكلفة الحدية (المشتقة الأولى للربح = صفر) بشرط أن تكون المشتقة الثانية سالبة (< 0).`,
+        formula: `$$\\pi(Q) = TR(Q) - TC(Q) \\qquad \\frac{d\\pi}{dQ} = 0 \\; (MR = MC), \\quad \\frac{d^2\\pi}{dQ^2} < 0$$`,
+        detailsHtml: `
+          <div class="detail-columns">
+            <div class="detail-block">
+              <h4 class="detail-heading">خطوات اختبار الأمثلية الثلاث</h4>
+              <ol class="step-list">
+                <li><strong>الشرط الضروري (المشتقة الأولى):</strong> اشتق دالة الربح (أو التكلفة المتوسطة) وساوِ المشتقة بالصفر لاستخراج النقاط المرشحة.</li>
+                <li><strong>شرط التأكد (المشتقة الثانية):</strong> اشتق مرة ثانية وعوّض بكل مرشح.</li>
+                <li><strong>التفسير:</strong> إذا كانت المشتقة الثانية <strong>سالبة (<bdi dir="ltr">&lt; 0</bdi>)</strong> فنحن أمام <strong>أقصى ربح</strong>؛ وإذا كانت <strong>موجبة (<bdi dir="ltr">&gt; 0</bdi>)</strong> فنحن أمام <strong>أدنى تكلفة</strong>.</li>
+              </ol>
+              <div class="diagram-frame" style="margin-top: var(--space-sm);">
+                <svg viewBox="0 0 380 190" width="100%" style="max-width:360px;" aria-hidden="true">
+                  <line x1="40" y1="160" x2="350" y2="160" stroke="var(--outline)" stroke-width="1.5"/>
+                  <line x1="40" y1="20" x2="40" y2="160" stroke="var(--outline)" stroke-width="1.5"/>
+                  <path d="M 40 160 Q 190 15 330 70" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+                  <path d="M 40 135 Q 180 120 330 30" fill="none" stroke="var(--data-4)" stroke-width="2.5"/>
+                  <line x1="175" y1="73" x2="175" y2="117" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="4 3"/>
+                  <circle cx="175" cy="73" r="4" fill="var(--data-1)"/>
+                  <circle cx="175" cy="117" r="4" fill="var(--data-4)"/>
+                  <text x="180" y="98" font-size="11" font-weight="700" fill="var(--data-3)">أقصى ربح (أكبر مسافة رأسية)</text>
+                  <text x="295" y="55" font-size="11" font-weight="700" fill="var(--data-1)">TR</text>
+                  <text x="295" y="25" font-size="11" font-weight="700" fill="var(--data-4)">TC</text>
+                  <text x="165" y="176" font-size="11" font-weight="700" fill="var(--on-surface)">Q*</text>
+                </svg>
+                <span class="dossier-meta">الشكل التوضيحي: تعظيم المسافة الرأسية بين الإيراد الكلي والتكلفة الكلية</span>
+              </div>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-heading">المثال المحلول الكامل من الكتاب (مصنع الأثاث)</h4>
+              <div class="example-box">
+                <p style="margin:0;">إذا كان <span class="math-ltr">\\(TR(Q) = 4500Q - 2Q^2\\)</span> و <span class="math-ltr">\\(TC(Q) = 15000 + 1200Q + 3Q^2\\)</span>:</p>
+                <ol class="step-list">
+                  <li><strong>دالة الربح:</strong> <span class="math-ltr">\\(\\pi(Q) = TR - TC = -15000 + 3300Q - 5Q^2\\)</span>.</li>
+                  <li><strong>المشتقة الأولى:</strong> <span class="math-ltr">\\(\\frac{d\\pi}{dQ} = 3300 - 10Q = 0 \\implies Q^* = 330\\)</span> طقماً شهرياً.</li>
+                  <li><strong>التأكد بالمشتقة الثانية:</strong> <span class="math-ltr">\\(\\frac{d^2\\pi}{dQ^2} = -10 < 0\\)</span> (تؤكد أقصى ربح).</li>
+                  <li><strong>أقصى ربح شهري:</strong> <span class="math-ltr">\\(\\pi(330) = -15000 + 3300(330) - 5(330)^2 = 529{,}500\\)</span> جنيهاً.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: `c6-4`,
+        chapter: 6,
+        index: `06.4`,
+        en: `Elasticity & Marginal Product`,
+        title: `مرونة الطلب السعرية والإنتاجية الحدية لعنصر الإنتاج`,
+        summary: `تقيس مرونة الطلب استجابة الكمية المطلوبة لتغيرات السعر لتوجيه قرارات التسعير، بينما تقيس الإنتاجية الحدية أثر تشغيل عامل إضافي على الإنتاج.`,
+        formula: `$$E_d = \\frac{dQ}{dP} \\cdot \\frac{P}{Q} \\qquad MP_L = \\frac{dQ}{dL}$$`,
+        detailsHtml: `
+          <div class="detail-columns">
+            <div class="detail-block">
+              <h4 class="detail-heading">حالات مرونة الطلب السعرية وقرار التسعير (جدول الكتاب)</h4>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>القيمة المطلقة للمرونة</th>
+                      <th>الوصف</th>
+                      <th>المعنى العملي في التسعير</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="num"><bdi dir="ltr">|Ed| &gt; 1</bdi></td>
+                      <td><strong>طلب مرن (<bdi dir="ltr">Elastic</bdi>)</strong></td>
+                      <td>تخفيض السعر قليلاً يرفع الإيراد الكلي بشكل ملحوظ.</td>
+                    </tr>
+                    <tr>
+                      <td class="num"><bdi dir="ltr">|Ed| &lt; 1</bdi></td>
+                      <td><strong>طلب غير مرن (<bdi dir="ltr">Inelastic</bdi>)</strong></td>
+                      <td>رفع السعر يزيد الإيراد الكلي غالباً لأن انخفاض الكمية يكون طفيفاً.</td>
+                    </tr>
+                    <tr>
+                      <td class="num"><bdi dir="ltr">|Ed| = 1</bdi></td>
+                      <td><strong>متكافئ المرونة (<bdi dir="ltr">Unitary</bdi>)</strong></td>
+                      <td>الإيراد الكلي يبلغ تقريباً أقصى نقطة ممكنة له.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-heading">الإنتاجية الحدية لعنصر الإنتاج (<bdi dir="ltr">Marginal Product</bdi>)</h4>
+              <div class="aside-box">
+                <p style="margin:0;">إذا كانت <span class="math-ltr">\\(Q(L)\\)</span> دالة تربط عدد العمال أو الحرفيين <bdi dir="ltr">L</bdi> بكمية الإنتاج الشهري <bdi dir="ltr">Q</bdi>، فإن الإنتاجية الحدية للعمالة <bdi dir="ltr">MP_L</bdi> هي معدل تغير الإنتاج الناتج عن تشغيل عامل إضافي واحد:</p>
+                <div class="math-ltr">$$MP_L = \\frac{d[Q(L)]}{dL}$$</div>
+                <p style="margin:var(--space-xs) 0 0 0;">وتُستخدم هذه المشتقة لتحديد العدد الأمثل للعمالة قبل حدوث تناقص الغلة.</p>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // 2. INTERACTIVE QUIZ DATA (12 QUESTIONS GROUNDED IN TEXTBOOK)
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        chapter: 1,
+        question: `في معادلة الخط المستقيم لتقدير التكاليف C(x) = 5000 + 20x، ماذا يمثل الرقم 20؟`,
+        options: [
+          `التكلفة الثابتة الشهرية للمصنع`,
+          `التكلفة المتغيرة للوحدة الواحدة (الميل)`,
+          `إجمالي الإيرادات عند التعادل`,
+          `الخطأ المعياري للتقدير`
+        ],
+        correct: 1,
+        explanation: `في دالة التكاليف الخطية C(x) = FC + v·x، يمثل الثابت (5000) التكاليف الثابتة FC، بينما يمثل معامل x (الرقم 20) ميل الخط المستقيم وهو التكلفة المتغيرة للوحدة الواحدة.`
+      },
+      {
+        id: `q2`,
+        chapter: 1,
+        question: `إذا كانت معادلة التكاليف لمصنع كراسي هي T = 2.5X + 300 وسعر بيع الكرسي 5 جنيهات، فما عدد الكراسي اللازم للوصول لنقطة التعادل؟`,
+        options: [`200 كرسي`, `150 كرسي`, `120 كرسي`, `60 كرسي`],
+        correct: 2,
+        explanation: `عند نقطة التعادل يتساوى الدخل مع التكلفة (T = I): 2.5X + 300 = 5X، ومنها 2.5X = 300، إذن X = 300 / 2.5 = 120 كرسياً.`
+      },
+      {
+        id: `q3`,
+        chapter: 1,
+        question: `إذا كانت تكلفة إنتاج 100 وحدة هي 130,000 جنيه وتكلفة إنتاج 150 وحدة هي 155,000 جنيه، فكم تبلغ التكلفة المتغيرة للوحدة؟`,
+        options: [`500 جنيه`, `300 جنيه`, `700 جنيه`, `1,000 جنيه`],
+        correct: 0,
+        explanation: `نحسب الميل بقسمة التغير في التكاليف على التغير في الكمية: (155,000 - 130,000) / (150 - 100) = 25,000 / 50 = 500 جنيه للوحدة.`
+      },
+      {
+        id: `q4`,
+        chapter: 2,
+        question: `ما الشرط الأساسي لاستخدام قاعدة كرامر في حل نظام من المعادلات الخطية الآنية للحصول على حل وحيد؟`,
+        options: [
+          `أن تكون الحدود المطلقة كلها موجبة`,
+          `أن تكون محددة المعاملات Δ لا تساوي صفراً`,
+          `أن تتساوى عناصر القطر الرئيسي مع الصفر`,
+          `أن يكون عدد المعادلات ضعف عدد المجاهيل`
+        ],
+        correct: 1,
+        explanation: `لإيجاد x = Δx/Δ و y = Δy/Δ، يشترط وجود حل وحيد ألا تساوي محددة المعاملات Δ صفراً لأن القسمة على صفر غير معرفة.`
+      },
+      {
+        id: `q5`,
+        chapter: 2,
+        question: `في تطبيق مصنع الساعات: إذا كانت 2x + 2y = 200 و 2x + 3y = 250، فما قيمة محددة المعاملات Δ؟`,
+        options: [`10`, `0`, `2`, `100`],
+        correct: 2,
+        explanation: `Δ = (2 × 3) - (2 × 2) = 6 - 4 = 2، ومنها Δx = 100 و Δy = 100 فيكون الإنتاج الأمثل x = 50 و y = 50.`
+      },
+      {
+        id: `q6`,
+        chapter: 3,
+        question: `ما الشرط اللازم لإمكانية ضرب المصفوفة A ذات الرتبة (m × n) في المصفوفة B؟`,
+        options: [
+          `أن تكون المصفوفتان بنفس الرتبة تماماً`,
+          `أن يساوي عدد أعمدة A عدد صفوف B`,
+          `أن تكون المصفوفة A شبه متماثلة`,
+          `أن يكون محدد A يساوي الواحد`
+        ],
+        correct: 1,
+        explanation: `لضرب A × B يجب أن يساوي عدد أعمدة المصفوفة الأولى A عدد صفوف المصفوفة الثانية B، بينما يشترط تساوي الرتبتين فقط في الجمع والطرح.`
+      },
+      {
+        id: `q7`,
+        chapter: 3,
+        question: `في المصفوفة شبه المتماثلة (A = -Aᵀ)، ماذا تساوي جميع عناصر القطر الرئيسي؟`,
+        options: [`تساوي 1`, `تساوي -1`, `تساوي صفراً`, `تساوي محدد المصفوفة`],
+        correct: 2,
+        explanation: `لتحقيق شرط a_ii = -a_ii في عناصر القطر الرئيسي، لا يتحقق ذلك إلا إذا كان a_ii = 0 لجميع عناصر القطر الرئيسي.`
+      },
+      {
+        id: `q8`,
+        chapter: 4,
+        question: `آلة قيمتها الأصلية 20,000 جنيه وتتناقص سنوياً بمقدار ثابت 2,000 جنيه، ما قيمتها في السنة السادسة؟`,
+        options: [`8,000 جنيه`, `12,000 جنيه`, `10,000 جنيه`, `4,000 جنيه`],
+        correct: 2,
+        explanation: `باستخدام قانون الحد العام للمتوالية العددية a_n = a_1 + (n - 1)d، وبالتعويض n=6 و d=-2000: a_6 = 20,000 + 5(-2,000) = 10,000 جنيه.`
+      },
+      {
+        id: `q9`,
+        chapter: 4,
+        question: `ما مجموع مدد الاستثمار بالشهور لدفعات شهرية متساوية يودعها تاجر في أول كل شهر خلال سنة واحدة (12 + 11 + ... + 1)؟`,
+        options: [`66 شهراً`, `72 شهراً`, `78 شهراً`, `84 شهراً`],
+        correct: 2,
+        explanation: `هي متوالية عددية حدها الأول 12 والأخير 1 وعدد حدودها 12، ومجموعها S = (12/2) × (12 + 1) = 6 × 13 = 78 شهراً.`
+      },
+      {
+        id: `q10`,
+        chapter: 5,
+        question: `ما قيمة النهاية: lim (2x² - 1) / (x² + 2) عندما تؤول x إلى ∞؟`,
+        options: [`0`, `1`, `2`, `∞`],
+        correct: 2,
+        explanation: `بقسمة البسط والمقام على أعلى أس في المقام (x²)، نحصل على (2 - 1/x²) / (1 + 2/x²)، وعند x → ∞ تؤول الكسور إلى الصفر فيكون الناتج 2 / 1 = 2.`
+      },
+      {
+        id: `q11`,
+        chapter: 6,
+        question: `إذا كانت دالة التكلفة الكلية TC(Q) = 200 + 8Q + 0.02Q²، فما قيمة التكلفة الحدية عند إنتاج الطبق رقم 150؟`,
+        options: [`8 جنيهات`, `14 جنيهاً`, `20 جنيهاً`, `6 جنيهات`],
+        correct: 1,
+        explanation: `المشتقة الأولى هي MC(Q) = 8 + 0.04Q. وبالتعويض عن Q = 150 نحصل على MC(150) = 8 + (0.04 × 150) = 8 + 6 = 14 جنيهاً.`
+      },
+      {
+        id: `q12`,
+        chapter: 6,
+        question: `إذا كانت القيمة المطلقة لمرونة الطلب السعرية لسلعة ما أكبر من الواحد (|Ed| > 1)، فما القرار التسعيري الأنسب لزيادة الإيراد الكلي؟`,
+        options: [
+          `تخفيض السعر قليلاً لأن الطلب مرن`,
+          `رفع السعر بقوة لأن الكمية لا تتأثر`,
+          `إيقاف الإنتاج فوراً`,
+          `الإيراد الكلي لا يتأثر بتغير السعر`
+        ],
+        correct: 0,
+        explanation: `عندما يكون |Ed| > 1 يكون الطلب مرناً، أي أن نسبة زيادة الكمية المطلوبة عند خفض السعر تفوق نسبة الخفض السعري، مما يرفع الإيراد الكلي بشكل ملحوظ.`
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT (PERSISTED VIA notebookAppApi)
+    // =========================================================================
+    const APP_STATE = {
+      expandedIds: [],
+      readIds: [],
+      beParams: { fc: 5000, vc: 20, price: 50, qty: 200 },
+      linalgMode: `cramer2`,
+      quizAnswers: {} // { q1: selectedIndex, ... }
+    };
+
+    let beChartInstance = null;
+    let saveTimeout = null;
+
+    function getThemeToken(varName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          expandedIds: APP_STATE.expandedIds,
+          readIds: APP_STATE.readIds,
+          beParams: APP_STATE.beParams,
+          linalgMode: APP_STATE.linalgMode,
+          quizAnswers: APP_STATE.quizAnswers
+        });
+        const statusEl = document.getElementById('progress-save-status');
+        if (statusEl) statusEl.textContent = `تم الحفظ`;
+      } catch (err) {
+        // Non-fatal in preview environments
+      }
+    }
+
+    function scheduleSave() {
+      if (saveTimeout) clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(persistState, 250);
+    }
+
+    // =========================================================================
+    // 4. PROGRESSIVE DISCLOSURE RENDERING & TOGGLES
+    // =========================================================================
+    function renderConcepts() {
+      for (let ch = 1; ch <= 6; ch++) {
+        const grid = document.getElementById(`grid-ch-${ch}`);
+        if (!grid) continue;
+        const items = CHAPTER_CONCEPTS.filter(function(c) { return c.chapter === ch; });
+        grid.innerHTML = items.map(function(c) {
+          const isExp = APP_STATE.expandedIds.indexOf(c.id) !== -1;
+          const isRead = APP_STATE.readIds.indexOf(c.id) !== -1;
+          return `
+            <article class="concept-card ${isExp ? `is-expanded` : ``}" id="card-${c.id}">
+              <div class="concept-top">
+                <div class="concept-tags">
+                  <span class="index-num">${c.index}</span>
+                  <span class="en-tag"><bdi dir="ltr">${c.en}</bdi></span>
+                </div>
+                ${isRead ? `<span class="read-badge">تمت المراجعة</span>` : ``}
+              </div>
+              <h3 class="concept-title">${c.title}</h3>
+              <p class="concept-summary">${c.summary}</p>
+              <div class="formula-preview math-ltr">${c.formula}</div>
+              <button type="button"
+                class="btn ${isExp ? `btn-accent` : `btn-primary`} disclosure-trigger"
+                aria-expanded="${isExp ? `true` : `false`}"
+                aria-controls="panel-${c.id}"
+                onclick="toggleConcept('${c.id}')">
+                <span>${isExp ? `إخفاء الشرح المفصل` : `عرض الشرح المفصل الكامل`}</span>
+                <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true"></i>
+              </button>
+              <div class="disclosure-panel" id="panel-${c.id}">
+                <div class="disclosure-inner">
+                  <div class="disclosure-content">
+                    ${c.detailsHtml}
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+      updateProgressBar();
+      refreshIconsAndMath();
+    }
+
+    function toggleConcept(id) {
+      const idx = APP_STATE.expandedIds.indexOf(id);
+      if (idx === -1) {
+        APP_STATE.expandedIds.push(id);
+        if (APP_STATE.readIds.indexOf(id) === -1) {
+          APP_STATE.readIds.push(id);
+        }
+      } else {
+        APP_STATE.expandedIds.splice(idx, 1);
+      }
+      renderConcepts();
+      scheduleSave();
+    }
+
+    function expandAllConcepts(expand) {
+      if (expand) {
+        APP_STATE.expandedIds = CHAPTER_CONCEPTS.map(function(c) { return c.id; });
+        APP_STATE.readIds = CHAPTER_CONCEPTS.map(function(c) { return c.id; });
+      } else {
+        APP_STATE.expandedIds = [];
+      }
+      renderConcepts();
+      scheduleSave();
+    }
+
+    function updateProgressBar() {
+      const total = CHAPTER_CONCEPTS.length;
+      const readCount = APP_STATE.readIds.length;
+      const pct = total > 0 ? Math.round((readCount / total) * 100) : 0;
+      const countEl = document.getElementById('progress-read-count');
+      const barEl = document.getElementById('progress-read-bar');
+      if (countEl) countEl.textContent = `${readCount} / ${total}`;
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      const qTotal = QUIZ_QUESTIONS.length;
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(function(q) {
+        if (APP_STATE.quizAnswers[q.id] === q.correct) correctCount++;
+      });
+      const qScoreEl = document.getElementById('progress-quiz-score');
+      if (qScoreEl) qScoreEl.textContent = `${correctCount} / ${qTotal}`;
+    }
+
+    // =========================================================================
+    // 5. INTERACTIVE LAB 1: BREAK-EVEN & PRICING SIMULATOR
+    // =========================================================================
+    function syncBeFromSlider(field, val) {
+      const numEl = document.getElementById(`num-${field}`);
+      if (numEl) numEl.value = val;
+      APP_STATE.beParams[field] = parseFloat(val) || 0;
+      updateBreakEven();
+      scheduleSave();
+    }
+
+    function syncBeFromNumber(field, val) {
+      const numVal = parseFloat(val);
+      if (isNaN(numVal)) return;
+      const sliderEl = document.getElementById(`slider-${field}`);
+      if (sliderEl) {
+        const maxS = parseFloat(sliderEl.max);
+        sliderEl.value = Math.min(numVal, maxS);
+      }
+      APP_STATE.beParams[field] = Math.max(0, numVal);
+      updateBreakEven();
+      scheduleSave();
+    }
+
+    function loadBreakEvenPreset(fc, vc, price, qty) {
+      APP_STATE.beParams = { fc: fc, vc: vc, price: price, qty: qty };
+      applyBeInputsToDOM();
+      updateBreakEven();
+      scheduleSave();
+    }
+
+    function applyBeInputsToDOM() {
+      const fields = [`fc`, `vc`, `price`, `qty`];
+      fields.forEach(function(f) {
+        const s = document.getElementById(`slider-${f}`);
+        const n = document.getElementById(`num-${f}`);
+        if (n) n.value = APP_STATE.beParams[f];
+        if (s) s.value = Math.min(APP_STATE.beParams[f], parseFloat(s.max));
+      });
+    }
+
+    function fmtNum(val, decimals) {
+      const d = typeof decimals === 'number' ? decimals : 2;
+      if (!isFinite(val)) return `—`;
+      return Number(val.toFixed(d)).toLocaleString(`en-US`, {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: d
+      });
+    }
+
+    function updateBreakEven() {
+      const fc = Math.max(0, Number(APP_STATE.beParams.fc) || 0);
+      const vc = Math.max(0, Number(APP_STATE.beParams.vc) || 0);
+      const price = Math.max(0, Number(APP_STATE.beParams.price) || 0);
+      const qty = Math.max(0, Number(APP_STATE.beParams.qty) || 0);
+
+      const margin = price - vc;
+      const tc = fc + vc * qty;
+      const tr = price * qty;
+      const profit = tr - tc;
+
+      const elUnits = document.getElementById(`kpi-be-units`);
+      const elRev = document.getElementById(`kpi-be-rev`);
+      const elMargin = document.getElementById(`kpi-margin`);
+      const elTc = document.getElementById(`kpi-tc`);
+      const elTr = document.getElementById(`kpi-tr`);
+      const elProfit = document.getElementById(`kpi-profit`);
+      const elProfitTile = document.getElementById(`kpi-profit-tile`);
+      const elAlert = document.getElementById(`be-alert-box`);
+      const elEq = document.getElementById(`be-equations-summary`);
+
+      if (elMargin) elMargin.textContent = `${fmtNum(margin, 2)} ج`;
+      if (elTc) elTc.textContent = `${fmtNum(tc, 2)} ج`;
+      if (elTr) elTr.textContent = `${fmtNum(tr, 2)} ج`;
+
+      if (elProfit && elProfitTile) {
+        const sign = profit > 0 ? `+` : ``;
+        elProfit.textContent = `${sign}${fmtNum(profit, 2)} ج`;
+        elProfitTile.classList.remove(`is-positive`, `is-negative`, `is-gold`);
+        if (profit > 0) elProfitTile.classList.add(`is-positive`);
+        else if (profit < 0) elProfitTile.classList.add(`is-negative`);
+        else elProfitTile.classList.add(`is-gold`);
+      }
+
+      let beUnits = null;
+      let beRev = null;
+
+      if (margin <= 0) {
+        if (elUnits) elUnits.textContent = `غير ممكنة`;
+        if (elRev) elRev.textContent = `—`;
+        if (elAlert) {
+          elAlert.className = `alert-banner is-error`;
+          elAlert.textContent = `تنبيه مالي: سعر البيع (${fmtNum(price, 2)} ج) أقل من أو يساوي التكلفة المتغيرة للوحدة (${fmtNum(vc, 2)} ج). لا يمكن تحقيق التعادل أو الربح ما لم يرتفع السعر عن ${fmtNum(vc, 2)} ج.`;
+        }
+      } else {
+        beUnits = fc / margin;
+        beRev = beUnits * price;
+        if (elUnits) elUnits.textContent = `${fmtNum(beUnits, 1)} وحدة`;
+        if (elRev) elRev.textContent = `${fmtNum(beRev, 2)} ج`;
+
+        if (elAlert) {
+          if (qty > beUnits) {
+            elAlert.className = `alert-banner is-positive`;
+            elAlert.textContent = `منطقة الربح: الإنتاج الحالي (${fmtNum(qty, 0)} وحدة) يتجاوز نقطة التعادل بمقدار ${fmtNum(qty - beUnits, 1)} وحدة، محققاً ربحاً قدره ${fmtNum(profit, 2)} جنيهاً.`;
+          } else if (Math.abs(qty - beUnits) < 0.01) {
+            elAlert.className = `alert-banner`;
+            elAlert.textContent = `عند نقطة التعادل تماماً: الإيراد الكلي يساوي التكلفة الكلية (${fmtNum(tr, 2)} ج) وصافي الربح يساوي صفراً.`;
+          } else {
+            elAlert.className = `alert-banner is-error`;
+            elAlert.textContent = `منطقة الخسارة: الإنتاج الحالي أقل من نقطة التعادل بمقدار ${fmtNum(beUnits - qty, 1)} وحدة. يجب بيع ${fmtNum(Math.ceil(beUnits), 0)} وحدة على الأقل لتغطية التكاليف.`;
+          }
+        }
+      }
+
+      if (elEq) {
+        elEq.innerHTML = `
+          <strong>المعادلات اللحظية للنموذج:</strong>
+          دالة التكلفة <span class="num-mono">C(Q) = ${fmtNum(fc, 0)} + ${fmtNum(vc, 2)}Q</span>
+          &nbsp;|&nbsp;
+          دالة الإيراد <span class="num-mono">R(Q) = ${fmtNum(price, 2)}Q</span>
+          &nbsp;|&nbsp;
+          دالة الربح <span class="num-mono">π(Q) = ${fmtNum(margin, 2)}Q - ${fmtNum(fc, 0)}</span>
+        `;
+      }
+
+      drawBreakEvenChart(fc, vc, price, qty, beUnits);
+    }
+
+    function drawBreakEvenChart(fc, vc, price, qty, beUnits) {
+      const canvas = document.getElementById(`be-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const maxQ = Math.max(
+        10,
+        Math.ceil(Math.max(qty * 1.4, beUnits ? beUnits * 1.6 : 100))
+      );
+      const steps = 8;
+      const labels = [];
+      const revData = [];
+      const costData = [];
+      const fcData = [];
+
+      for (let i = 0; i <= steps; i++) {
+        const q = Math.round((maxQ / steps) * i);
+        labels.push(q);
+        revData.push(Number((price * q).toFixed(2)));
+        costData.push(Number((fc + vc * q).toFixed(2)));
+        fcData.push(fc);
+      }
+
+      const cPrimary = getThemeToken(`--data-1`);
+      const cCost = getThemeToken(`--data-4`);
+      const cFc = getThemeToken(`--data-context`);
+      const cText = getThemeToken(`--on-surface`);
+
+      if (beChartInstance) {
+        beChartInstance.destroy();
+      }
+
+      beChartInstance = new Chart(canvas, {
+        type: `line`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `الإيراد الكلي R(Q)`,
+              data: revData,
+              borderColor: cPrimary,
+              backgroundColor: cPrimary,
+              borderWidth: 3,
+              tension: 0,
+              pointRadius: 3
+            },
+            {
+              label: `التكلفة الكلية C(Q)`,
+              data: costData,
+              borderColor: cCost,
+              backgroundColor: cCost,
+              borderWidth: 3,
+              tension: 0,
+              pointRadius: 3
+            },
+            {
+              label: `التكلفة الثابتة FC`,
+              data: fcData,
+              borderColor: cFc,
+              borderDash: [6, 4],
+              borderWidth: 2,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: `index`, intersect: false },
+          plugins: {
+            legend: {
+              position: `top`,
+              labels: { color: cText, font: { family: `Noto Sans Arabic`, size: 12, weight: `600` } }
+            },
+            tooltip: {
+              rtl: true,
+              callbacks: {
+                title: function(items) { return `حجم الإنتاج: ${items[0].label} وحدة`; },
+                label: function(ctx) { return `${ctx.dataset.label}: ${fmtNum(ctx.parsed.y, 2)} ج`; }
+              }
+            }
+          },
+          scales: {
+            x: {
+              title: { display: true, text: `حجم الإنتاج والمبيعات (وحدة)`, color: cText, font: { family: `Noto Sans Arabic`, weight: `600` } },
+              ticks: { color: cText }
+            },
+            y: {
+              title: { display: true, text: `القيمة المالية (جنيه)`, color: cText, font: { family: `Noto Sans Arabic`, weight: `600` } },
+              ticks: { color: cText },
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE LAB 2: LINEAR SYSTEMS, DETERMINANTS, MATRICES & TRIANGLE
+    // =========================================================================
+    function setLinalgMode(mode) {
+      APP_STATE.linalgMode = mode;
+      const modes = [`cramer2`, `cramer3`, `matrix`, `triangle`];
+      modes.forEach(function(m) {
+        const btn = document.getElementById(`mode-btn-${m}`);
+        const panel = document.getElementById(`panel-${m}`);
+        if (btn) btn.classList.toggle(`is-active`, m === mode);
+        if (panel) panel.style.display = (m === mode) ? `grid` : `none`;
+      });
+      scheduleSave();
+    }
+
+    function getVal(id) {
+      const el = document.getElementById(id);
+      if (!el) return 0;
+      const v = parseFloat(el.value);
+      return isNaN(v) ? 0 : v;
+    }
+
+    // --- Mode 1: Cramer 2x2 ---
+    function loadCramer2Preset(a1, b1, c1, a2, b2, c2) {
+      document.getElementById(`c2-a1`).value = a1;
+      document.getElementById(`c2-b1`).value = b1;
+      document.getElementById(`c2-c1`).value = c1;
+      document.getElementById(`c2-a2`).value = a2;
+      document.getElementById(`c2-b2`).value = b2;
+      document.getElementById(`c2-c2`).value = c2;
+      solveCramer2();
+    }
+
+    function solveCramer2() {
+      const a1 = getVal(`c2-a1`), b1 = getVal(`c2-b1`), c1 = getVal(`c2-c1`);
+      const a2 = getVal(`c2-a2`), b2 = getVal(`c2-b2`), c2 = getVal(`c2-c2`);
+      const out = document.getElementById(`out-cramer2`);
+      if (!out) return;
+
+      const D = a1 * b2 - b1 * a2;
+      const Dx = c1 * b2 - b1 * c2;
+      const Dy = a1 * c2 - c1 * a2;
+
+      let html = `
+        <h4 class="detail-heading">خطوات الحل بقاعدة كرامر</h4>
+        <div class="kpi-grid">
+          <div class="kpi-tile"><span class="kpi-label">محددة المعاملات (Δ)</span><span class="kpi-value">${fmtNum(D, 3)}</span></div>
+          <div class="kpi-tile"><span class="kpi-label">محددة Δx</span><span class="kpi-value">${fmtNum(Dx, 3)}</span></div>
+          <div class="kpi-tile"><span class="kpi-label">محددة Δy</span><span class="kpi-value">${fmtNum(Dy, 3)}</span></div>
+        </div>
+        <ol class="step-list">
+          <li><span class="num-mono">Δ = (${a1} × ${b2}) - (${b1} × ${a2}) = ${fmtNum(D, 3)}</span></li>
+          <li><span class="num-mono">Δx = (${c1} × ${b2}) - (${b1} × ${c2}) = ${fmtNum(Dx, 3)}</span></li>
+          <li><span class="num-mono">Δy = (${a1} × ${c2}) - (${c1} × ${a2}) = ${fmtNum(Dy, 3)}</span></li>
+        </ol>
+      `;
+
+      if (Math.abs(D) < 1e-9) {
+        html += `<div class="alert-banner is-error">محددة المعاملات تساوي صفراً (Δ = 0)، لذا لا يوجد حل وحيد للنظام.</div>`;
+      } else {
+        const x = Dx / D;
+        const y = Dy / D;
+        html += `
+          <div class="alert-banner is-positive">
+            الحل الوحيد: <span class="num-mono">x = ${fmtNum(Dx, 3)} / ${fmtNum(D, 3)} = ${fmtNum(x, 4)}</span>
+            &nbsp;|&nbsp;
+            <span class="num-mono">y = ${fmtNum(Dy, 3)} / ${fmtNum(D, 3)} = ${fmtNum(y, 4)}</span>
+          </div>
+        `;
+      }
+      out.innerHTML = html;
+    }
+
+    // --- Mode 2: Cramer 3x3 ---
+    function det3(m) {
+      return (
+        m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) -
+        m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) +
+        m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0])
+      );
+    }
+
+    function loadCramer3Preset(arr) {
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 4; c++) {
+          const el = document.getElementById(`c3-${r}${c}`);
+          if (el) el.value = arr[r * 4 + c];
+        }
+      }
+      solveCramer3();
+    }
+
+    function solveCramer3() {
+      const A = [], d = [];
+      for (let r = 0; r < 3; r++) {
+        A.push([getVal(`c3-${r}0`), getVal(`c3-${r}1`), getVal(`c3-${r}2`)]);
+        d.push(getVal(`c3-${r}3`));
+      }
+      const out = document.getElementById(`out-cramer3`);
+      if (!out) return;
+
+      const D = det3(A);
+      const Ax = A.map(function(row, i) { return [d[i], row[1], row[2]]; });
+      const Ay = A.map(function(row, i) { return [row[0], d[i], row[2]]; });
+      const Az = A.map(function(row, i) { return [row[0], row[1], d[i]]; });
+
+      const Dx = det3(Ax), Dy = det3(Ay), Dz = det3(Az);
+
+      const m11 = A[1][1] * A[2][2] - A[1][2] * A[2][1];
+      const m12 = A[1][0] * A[2][2] - A[1][2] * A[2][0];
+      const m13 = A[1][0] * A[2][1] - A[1][1] * A[2][0];
+
+      let html = `
+        <h4 class="detail-heading">فك المحددة وحل قاعدة كرامر (3×3)</h4>
+        <div class="kpi-grid">
+          <div class="kpi-tile"><span class="kpi-label">Δ</span><span class="kpi-value">${fmtNum(D, 3)}</span></div>
+          <div class="kpi-tile"><span class="kpi-label">Δx</span><span class="kpi-value">${fmtNum(Dx, 3)}</span></div>
+          <div class="kpi-tile"><span class="kpi-label">Δy</span><span class="kpi-value">${fmtNum(Dy, 3)}</span></div>
+          <div class="kpi-tile"><span class="kpi-label">Δz</span><span class="kpi-value">${fmtNum(Dz, 3)}</span></div>
+        </div>
+        <p style="margin:0; font-size:0.9rem;">فك محددة المعاملات بالصف الأول: <span class="num-mono">Δ = ${A[0][0]}(${fmtNum(m11,2)}) - (${A[0][1]})(${fmtNum(m12,2)}) + (${A[0][2]})(${fmtNum(m13,2)}) = ${fmtNum(D, 3)}</span></p>
+      `;
+
+      if (Math.abs(D) < 1e-9) {
+        html += `<div class="alert-banner is-error">محددة المعاملات Δ = 0؛ النظام إما لا يملك حلاً وحيداً أو معادلاته متداخلة.</div>`;
+      } else {
+        html += `
+          <div class="alert-banner is-positive">
+            الحل الوحيد:
+            <span class="num-mono">x = ${fmtNum(Dx / D, 4)}</span> &nbsp;|&nbsp;
+            <span class="num-mono">y = ${fmtNum(Dy / D, 4)}</span> &nbsp;|&nbsp;
+            <span class="num-mono">z = ${fmtNum(Dz / D, 4)}</span>
+          </div>
+        `;
+      }
+      out.innerHTML = html;
+    }
+
+    // --- Mode 3: Matrix Algebra & Inverse ---
+    let matrixAData = [[3, -1, 2], [2, 1, -1], [1, 2, 1]];
+    let matrixBData = [[1, 0, 2], [0, 1, 1], [2, -1, 0]];
+
+    function renderMatrixInputs() {
+      const size = parseInt(document.getElementById(`mat-size-select`).value, 10) || 3;
+      const gA = document.getElementById(`mat-a-grid`);
+      const gB = document.getElementById(`mat-b-grid`);
+      if (!gA || !gB) return;
+
+      gA.className = `matrix-grid cols-${size}`;
+      gB.className = `matrix-grid cols-${size}`;
+
+      let htmlA = ``, htmlB = ``;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const valA = (matrixAData[r] && typeof matrixAData[r][c] === `number`) ? matrixAData[r][c] : (r === c ? 1 : 0);
+          const valB = (matrixBData[r] && typeof matrixBData[r][c] === `number`) ? matrixBData[r][c] : (r === c ? 1 : 0);
+          htmlA += `<input type="number" id="matA-${r}${c}" value="${valA}" step="any" oninput="computeMatrixOps()" aria-label="A صف ${r+1} عمود ${c+1}">`;
+          htmlB += `<input type="number" id="matB-${r}${c}" value="${valB}" step="any" oninput="computeMatrixOps()" aria-label="B صف ${r+1} عمود ${c+1}">`;
+        }
+      }
+      gA.innerHTML = htmlA;
+      gB.innerHTML = htmlB;
+    }
+
+    function loadMatrixBookExample() {
+      const sel = document.getElementById(`mat-size-select`);
+      if (sel) sel.value = `3`;
+      matrixAData = [[3, -1, 2], [2, 1, -1], [1, 2, 1]];
+      matrixBData = [[-1, 0, 0], [5, 0, 0], [4, 0, 0]];
+      renderMatrixInputs();
+      computeMatrixOps();
+    }
+
+    function loadMatrixSkewExample() {
+      const sel = document.getElementById(`mat-size-select`);
+      if (sel) sel.value = `3`;
+      matrixAData = [[0, -2, 8], [2, 0, -6], [-8, 6, 0]];
+      matrixBData = [[0, 2, -8], [-2, 0, 6], [8, -6, 0]];
+      renderMatrixInputs();
+      computeMatrixOps();
+    }
+
+    function formatMatrixHtml(M) {
+      let rows = M.map(function(row) {
+        return `<tr>` + row.map(function(v) {
+          return `<td class="num">${fmtNum(v, 3)}</td>`;
+        }).join(``) + `</tr>`;
+      }).join(``);
+      return `<div class="table-wrap"><table class="data-table"><tbody>${rows}</tbody></table></div>`;
+    }
+
+    function computeMatrixOps() {
+      const size = parseInt(document.getElementById(`mat-size-select`).value, 10) || 3;
+      const out = document.getElementById(`out-matrix`);
+      if (!out) return;
+
+      const A = [], B = [];
+      for (let r = 0; r < size; r++) {
+        A.push([]); B.push([]);
+        for (let c = 0; c < size; c++) {
+          A[r].push(getVal(`matA-${r}${c}`));
+          B[r].push(getVal(`matB-${r}${c}`));
+        }
+      }
+      matrixAData = A;
+      matrixBData = B;
+
+      // A + B and A x B and A^T
+      const sumM = [], prodM = [], transA = [];
+      for (let r = 0; r < size; r++) {
+        sumM.push([]); prodM.push([]); transA.push([]);
+        for (let c = 0; c < size; c++) {
+          sumM[r].push(A[r][c] + B[r][c]);
+          transA[r].push(A[c][r]);
+          let s = 0;
+          for (let k = 0; k < size; k++) s += A[r][k] * B[k][c];
+          prodM[r].push(s);
+        }
+      }
+
+      // Determinant, Adjoint, Inverse of A
+      let detA = 0;
+      const adj = [];
+      if (size === 2) {
+        detA = A[0][0] * A[1][1] - A[0][1] * A[1][0];
+        adj.push([A[1][1], -A[0][1]]);
+        adj.push([-A[1][0], A[0][0]]);
+      } else {
+        detA = det3(A);
+        const cof = [];
+        for (let r = 0; r < 3; r++) {
+          cof.push([]);
+          for (let c = 0; c < 3; c++) {
+            const sub = [];
+            for (let rr = 0; rr < 3; rr++) {
+              if (rr === r) continue;
+              const srow = [];
+              for (let cc = 0; cc < 3; cc++) {
+                if (cc !== c) srow.push(A[rr][cc]);
+              }
+              sub.push(srow);
+            }
+            const minor = sub[0][0] * sub[1][1] - sub[0][1] * sub[1][0];
+            const sign = ((r + c) % 2 === 0) ? 1 : -1;
+            cof[r].push(sign * minor);
+          }
+        }
+        for (let r = 0; r < 3; r++) {
+          adj.push([cof[0][r], cof[1][r], cof[2][r]]);
+        }
+      }
+
+      let invHtml = `<div class="alert-banner is-error">محدد المصفوفة |A| = 0، لذا لا يوجد مقلوب A⁻¹ (مصفوفة منفردة).</div>`;
+      if (Math.abs(detA) > 1e-9) {
+        const inv = adj.map(function(row) {
+          return row.map(function(v) { return v / detA; });
+        });
+        invHtml = `
+          <p style="margin:0; font-weight:600;">مقلوب المصفوفة <bdi dir="ltr">A⁻¹ = adj(A) / |A|</bdi>:</p>
+          ${formatMatrixHtml(inv)}
+        `;
+      }
+
+      out.innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-tile is-gold"><span class="kpi-label">محدد المصفوفة |A|</span><span class="kpi-value">${fmtNum(detA, 3)}</span></div>
+        </div>
+        <div class="detail-columns">
+          <div><p style="margin:0 0 var(--space-xs) 0; font-weight:600;">جمع المصفوفتين <bdi dir="ltr">A + B</bdi>:</p>${formatMatrixHtml(sumM)}</div>
+          <div><p style="margin:0 0 var(--space-xs) 0; font-weight:600;">ضرب المصفوفتين <bdi dir="ltr">A × B</bdi>:</p>${formatMatrixHtml(prodM)}</div>
+        </div>
+        <div class="detail-columns">
+          <div><p style="margin:0 0 var(--space-xs) 0; font-weight:600;">مدور المصفوفة <bdi dir="ltr">Aᵀ</bdi>:</p>${formatMatrixHtml(transA)}</div>
+          <div><p style="margin:0 0 var(--space-xs) 0; font-weight:600;">المصفوفة المرتبطة <bdi dir="ltr">adj(A)</bdi>:</p>${formatMatrixHtml(adj)}</div>
+        </div>
+        ${invHtml}
+      `;
+    }
+
+    // --- Mode 4: Triangle Area ---
+    function loadTrianglePreset(x1, y1, x2, y2, x3, y3) {
+      document.getElementById(`tri-x1`).value = x1;
+      document.getElementById(`tri-y1`).value = y1;
+      document.getElementById(`tri-x2`).value = x2;
+      document.getElementById(`tri-y2`).value = y2;
+      document.getElementById(`tri-x3`).value = x3;
+      document.getElementById(`tri-y3`).value = y3;
+      solveTriangle();
+    }
+
+    function solveTriangle() {
+      const x1 = getVal(`tri-x1`), y1 = getVal(`tri-y1`);
+      const x2 = getVal(`tri-x2`), y2 = getVal(`tri-y2`);
+      const x3 = getVal(`tri-x3`), y3 = getVal(`tri-y3`);
+      const out = document.getElementById(`out-triangle`);
+      if (!out) return;
+
+      const det = det3([[x1, y1, 1], [x2, y2, 1], [x3, y3, 1]]);
+      const area = 0.5 * Math.abs(det);
+
+      // Build responsive SVG coordinate preview
+      const xs = [x1, x2, x3], ys = [y1, y2, y3];
+      const minX = Math.min.apply(null, xs) - 1, maxX = Math.max.apply(null, xs) + 1;
+      const minY = Math.min.apply(null, ys) - 1, maxY = Math.max.apply(null, ys) + 1;
+      const spanX = Math.max(1, maxX - minX);
+      const spanY = Math.max(1, maxY - minY);
+      const mapX = function(x) { return 25 + ((x - minX) / spanX) * 230; };
+      const mapY = function(y) { return 145 - ((y - minY) / spanY) * 120; };
+
+      const p1x = mapX(x1), p1y = mapY(y1);
+      const p2x = mapX(x2), p2y = mapY(y2);
+      const p3x = mapX(x3), p3y = mapY(y3);
+
+      out.innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-tile"><span class="kpi-label">قيمة المحددة (Δ)</span><span class="kpi-value">${fmtNum(det, 3)}</span></div>
+          <div class="kpi-tile is-positive"><span class="kpi-label">مساحة المثلث = ½ |Δ|</span><span class="kpi-value">${fmtNum(area, 3)} وحدة²</span></div>
+        </div>
+        ${area === 0 ? `<div class="alert-banner">المساحة تساوي صفراً: النقاط الثلاث تقع على استقامة واحدة.</div>` : ``}
+        <div class="diagram-frame">
+          <svg viewBox="0 0 280 170" width="100%" style="max-width:300px;" aria-hidden="true">
+            <polygon points="${p1x},${p1y} ${p2x},${p2y} ${p3x},${p3y}" fill="var(--secondary-soft)" stroke="var(--data-1)" stroke-width="2.5"/>
+            <circle cx="${p1x}" cy="${p1y}" r="4" fill="var(--data-4)"/>
+            <circle cx="${p2x}" cy="${p2y}" r="4" fill="var(--data-4)"/>
+            <circle cx="${p3x}" cy="${p3y}" r="4" fill="var(--data-4)"/>
+            <text x="${p1x + 5}" y="${p1y - 6}" font-size="10" font-weight="700" fill="var(--on-surface)">(${x1},${y1})</text>
+            <text x="${p2x + 5}" y="${p2y - 6}" font-size="10" font-weight="700" fill="var(--on-surface)">(${x2},${y2})</text>
+            <text x="${p3x + 5}" y="${p3y - 6}" font-size="10" font-weight="700" fill="var(--on-surface)">(${x3},${y3})</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. INTERACTIVE QUIZ LOGIC
+    // =========================================================================
+    function renderQuiz() {
+      const filterEl = document.getElementById(`quiz-chapter-filter`);
+      const filterVal = filterEl ? filterEl.value : `all`;
+      const container = document.getElementById(`quiz-list`);
+      if (!container) return;
+
+      const list = filterVal === `all`
+        ? QUIZ_QUESTIONS
+        : QUIZ_QUESTIONS.filter(function(q) { return String(q.chapter) === filterVal; });
+
+      container.innerHTML = list.map(function(q, idx) {
+        const chosen = APP_STATE.quizAnswers[q.id];
+        const hasAnswered = typeof chosen === `number`;
+        const isCorrect = hasAnswered && chosen === q.correct;
+
+        const optionsHtml = q.options.map(function(opt, optIdx) {
+          let cls = `quiz-option-btn`;
+          if (hasAnswered) {
+            if (optIdx === q.correct) cls += ` is-correct`;
+            else if (optIdx === chosen) cls += ` is-wrong`;
+          }
+          return `
+            <button type="button"
+              class="${cls}"
+              onclick="answerQuiz('${q.id}', ${optIdx})">
+              <span class="index-num">${optIdx + 1}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const feedbackHtml = hasAnswered ? `
+          <div class="quiz-feedback ${isCorrect ? `is-correct` : `is-wrong`}">
+            <strong>${isCorrect ? `إجابة صحيحة!` : `إجابة غير صحيحة — الإجابة الصحيحة هي: ${q.options[q.correct]}`}</strong>
+            <span>${q.explanation}</span>
+          </div>
+        ` : ``;
+
+        return `
+          <div class="quiz-question-box">
+            <div class="concept-top">
+              <span class="index-num">سؤال ${idx + 1}</span>
+              <span class="dossier-meta">الفصل ${q.chapter}</span>
+            </div>
+            <p style="margin:0; font-weight:700; font-size:1.05rem;">${q.question}</p>
+            <div class="quiz-options">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+
+      updateQuizStats();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      APP_STATE.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      updateProgressBar();
+      scheduleSave();
+    }
+
+    function updateQuizStats() {
+      const total = QUIZ_QUESTIONS.length;
+      let answered = 0, correct = 0;
+      QUIZ_QUESTIONS.forEach(function(q) {
+        if (typeof APP_STATE.quizAnswers[q.id] === `number`) {
+          answered++;
+          if (APP_STATE.quizAnswers[q.id] === q.correct) correct++;
+        }
+      });
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const ansEl = document.getElementById(`quiz-answered-stat`);
+      const corEl = document.getElementById(`quiz-correct-stat`);
+      const pctEl = document.getElementById(`quiz-pct-stat`);
+      if (ansEl) ansEl.textContent = `${answered} / ${total}`;
+      if (corEl) corEl.textContent = String(correct);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+    }
+
+    function resetQuiz(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `انقر مجدداً لتأكيد مسح الإجابات`;
+        btn.classList.add(`btn-gold`);
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `إعادة ضبط الاختبار`;
+            btn.classList.remove(`btn-gold`);
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `إعادة ضبط الاختبار`;
+      btn.classList.remove(`btn-gold`);
+      APP_STATE.quizAnswers = {};
+      renderQuiz();
+      updateProgressBar();
+      scheduleSave();
+    }
+
+    // =========================================================================
+    // 8. MATH & ICON HYDRATION + APP INIT
+    // =========================================================================
+    function refreshIconsAndMath() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.body, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `\\(`, right: `\\)`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.expandedIds)) APP_STATE.expandedIds = saved.expandedIds;
+            if (Array.isArray(saved.readIds)) APP_STATE.readIds = saved.readIds;
+            if (saved.beParams && typeof saved.beParams === `object`) {
+              APP_STATE.beParams = Object.assign({}, APP_STATE.beParams, saved.beParams);
+            }
+            if (typeof saved.linalgMode === `string`) APP_STATE.linalgMode = saved.linalgMode;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+              APP_STATE.quizAnswers = saved.quizAnswers;
+            }
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      renderConcepts();
+      applyBeInputsToDOM();
+      updateBreakEven();
+
+      setLinalgMode(APP_STATE.linalgMode);
+      solveCramer2();
+      solveCramer3();
+      renderMatrixInputs();
+      computeMatrixOps();
+      solveTriangle();
+
+      renderQuiz();
+      updateProgressBar();
+
+      // Re-run KaTeX & Lucide once deferred scripts finish loading
+      setTimeout(refreshIconsAndMath, 150);
+      window.addEventListener(`load`, function() {
+        refreshIconsAndMath();
+        updateBreakEven();
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

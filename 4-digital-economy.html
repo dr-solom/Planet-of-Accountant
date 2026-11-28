@@ -1,0 +1,3290 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="briefing">
+<title>أساسيات الاقتصاد الرقمي وتطبيقات الحاسب — كلية التجارة جامعة دمياط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing style tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+  --border-control: #c8c4b8;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --secondary-tint: #eef5f7;
+  --tertiary: #785008;
+  --tertiary-tint: #f5e6c4;
+  --error: #b42318;
+  --error-tint: #fdf1f0;
+  --on-error: #ffffff;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  /* Software simulator tokens */
+  --sim-dark-bg: #1c1f24;
+  --sim-dark-ink: #f4f2ec;
+  --eviews-bar: #1f4e5f;
+  --eviews-icon-gold: #f2b705;
+  --excel-green: #217346;
+  --excel-green-tint: #e8f4ed;
+  --ppt-brick: #b84a39;
+  --ppt-brick-tint: #fcedea;
+
+  /* Fonts (Arabic first + Geist Mono for Latin/data) */
+  --font-headline: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+  --font-label: 'Geist Mono', 'IBM Plex Sans Arabic', monospace;
+
+  /* Shape */
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+
+  /* Effects */
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: 0;
+  --label-tracking: 0.06em;
+
+  /* 3. Shared tokens */
+  --positive: #2b6e52;
+  --positive-tint: #eaf5ef;
+  --warning: #9a5b00;
+  --warning-tint: #fdf4e3;
+  --focus: #1f4e5f;
+
+  /* Type scale (Narrative) */
+  --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.125rem);
+  --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
+  --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.35rem);
+  --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  scroll-behavior: smooth;
+}
+header { position: static !important; }
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Main editorial shell */
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Dossier bar (Briefing signature) */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.dossier-meta {
+  font-family: var(--font-body);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+.en-term {
+  font-family: var(--font-label);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* Header & Title */
+.hero-header {
+  padding-bottom: var(--space-lg);
+  border-bottom: var(--card-border);
+}
+.title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--on-surface);
+  margin: 0;
+}
+.standfirst {
+  font-family: var(--font-body);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  color: var(--secondary);
+  margin-top: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  max-width: 65ch;
+  line-height: 1.5;
+}
+
+/* Global Study Toolbar */
+.study-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-md);
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  align-items: center;
+}
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.toolbar-label {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-surface);
+}
+.segmented-control {
+  display: inline-flex;
+  background: var(--surface-container-low);
+  border: 1px solid var(--border-control);
+  border-radius: var(--rounded);
+  padding: 2px;
+  gap: 2px;
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-weight: 600;
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-md);
+  min-height: 44px;
+  border-radius: var(--badge-radius);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+}
+.seg-btn[aria-pressed="true"],
+.seg-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.seg-btn:hover:not([aria-pressed="true"]):not(.is-active) {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+/* Progress strip */
+.progress-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--label-size);
+  font-weight: 600;
+}
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--badge-radius);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--secondary);
+  transition: width var(--dur-long) var(--ease-out);
+}
+
+/* Quick Chapter Index */
+.chapter-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.index-link {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  text-decoration: none;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  color: var(--on-surface);
+  min-height: 44px;
+  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.index-link:hover {
+  border-color: var(--secondary);
+  background: var(--secondary-tint);
+}
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background: var(--surface-container);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  flex-shrink: 0;
+  direction: ltr;
+}
+.index-link-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.index-link-sub {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-top: 2px;
+}
+
+/* Sections */
+.module-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-top: var(--space-xl);
+}
+.section-heading {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--on-surface);
+}
+.section-lead {
+  color: var(--secondary);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  margin: var(--space-xs) 0 0 0;
+  max-width: 65ch;
+  line-height: 1.5;
+}
+
+/* Grids */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.asymmetric-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.split-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+/* Figure Cards & Mini Learning Cards */
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.card-wrapper { container-type: inline-size; }
+.concept-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: var(--space-sm);
+}
+.concept-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.concept-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  margin: 0;
+  color: var(--on-surface);
+}
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--tertiary-tint);
+  color: var(--tertiary);
+  font-size: var(--label-size);
+  font-weight: 600;
+  padding: 2px var(--space-sm);
+  border-radius: var(--rounded);
+}
+.tag-chip.is-secondary {
+  background: var(--secondary-tint);
+  color: var(--secondary);
+}
+.tag-chip.is-positive {
+  background: var(--positive-tint);
+  color: var(--positive);
+}
+.tag-chip.is-error {
+  background: var(--error-tint);
+  color: var(--error);
+}
+
+/* Per-Card Simplified / Detailed Toggle */
+.depth-toggle {
+  display: inline-flex;
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: 2px;
+  gap: 2px;
+}
+.depth-btn {
+  border: none;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+  font-weight: 600;
+  padding: var(--space-xs) var(--space-sm);
+  min-height: 36px;
+  min-width: 44px;
+  border-radius: var(--badge-radius);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+}
+.depth-btn.is-active {
+  background: var(--secondary);
+  color: var(--on-primary);
+}
+.depth-panel {
+  animation: fadeSlide var(--dur-short) var(--ease-out);
+}
+.depth-panel[hidden] {
+  display: none;
+}
+.simple-summary {
+  background: var(--secondary-tint);
+  border-right: 3px solid var(--secondary);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  font-weight: 500;
+}
+.detailed-body p {
+  margin: 0 0 var(--space-sm) 0;
+  max-width: 65ch;
+}
+.detailed-body ul {
+  margin: var(--space-xs) 0 0 0;
+  padding-right: var(--space-lg);
+}
+.detailed-body li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Aside Callouts */
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded);
+}
+.aside-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0 0 var(--space-xs) 0;
+  color: var(--on-surface);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover {
+  background: var(--secondary);
+}
+.btn-secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border-color: var(--border-control);
+}
+.btn-secondary:hover {
+  background: var(--surface-container);
+}
+.btn-accent {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.btn-accent:hover {
+  background: var(--data-2);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Form Controls */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.field-input, .field-select {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--surface-container-low);
+  border: 1px solid var(--border-control);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  width: 100%;
+}
+.field-select {
+  padding-left: var(--space-xl);
+}
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+}
+
+/* Tables */
+.data-table-wrap {
+  overflow-x: auto;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 0.9375rem;
+}
+.data-table th {
+  background: var(--surface-container);
+  border-bottom: var(--section-rule);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-surface);
+}
+.data-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+.tabular-num {
+  font-family: var(--font-label);
+  font-variant-numeric: lining-nums tabular-nums;
+  direction: ltr;
+  display: inline-block;
+}
+
+/* Animation Stage */
+.anim-stage {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.anim-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.anim-canvas-box {
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.anim-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.anim-step-caption {
+  background: var(--surface-container);
+  border-right: 3px solid var(--primary-container);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.step-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.step-pill {
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--border-control);
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  border-radius: var(--rounded);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+}
+.step-pill.is-active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary);
+}
+
+/* Simulator Boxes */
+.sim-card {
+  background: var(--surface-container-low);
+  border: 1.5px solid var(--secondary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.sim-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--secondary);
+  color: var(--on-primary);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: 2px var(--space-sm);
+  border-radius: var(--badge-radius);
+}
+.sim-output-box {
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.metric-tile {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+}
+.metric-tile-label {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 600;
+}
+.metric-tile-val {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--secondary);
+  margin-top: 2px;
+}
+
+/* Matrix Buttons (Section 1) */
+.matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-xs);
+  direction: ltr;
+}
+.matrix-btn {
+  min-height: 44px;
+  border: 1px solid var(--border-control);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.matrix-btn.is-active {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+
+/* E-Views Simulator Window (LTR authentic UI inside RTL frame) */
+.eviews-shell {
+  direction: ltr;
+  text-align: left;
+  background: var(--surface-container);
+  border: 1px solid var(--border-control);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+  font-family: var(--font-label);
+}
+.eviews-titlebar {
+  background: var(--eviews-bar);
+  color: var(--on-primary);
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--label-size);
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.eviews-menubar {
+  background: var(--surface-container-low);
+  border-bottom: 1px solid var(--outline-variant);
+  padding: var(--space-xs) var(--space-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.eviews-menu-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 4px var(--space-sm);
+  min-height: 36px;
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+  border-radius: var(--badge-radius);
+  cursor: pointer;
+}
+.eviews-menu-btn:hover, .eviews-menu-btn.is-active {
+  background: var(--secondary-tint);
+  border-color: var(--secondary);
+}
+.eviews-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+.eviews-dialog {
+  background: var(--surface-container-low);
+  border: 1px solid var(--border-control);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.eviews-workfile-win {
+  background: var(--surface-container-low);
+  border: 1px solid var(--border-control);
+  border-radius: var(--rounded);
+  display: flex;
+  flex-direction: column;
+}
+.eviews-wf-head {
+  background: var(--surface-container-high);
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  font-size: var(--label-size);
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.eviews-items-grid {
+  padding: var(--space-md);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+  gap: var(--space-sm);
+}
+.eviews-item {
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  border-radius: var(--rounded);
+  padding: var(--space-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  cursor: pointer;
+  min-height: 44px;
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.eviews-item:hover, .eviews-item.is-selected {
+  background: var(--secondary-tint);
+  border-color: var(--secondary);
+}
+.eviews-icon-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--badge-radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.eviews-icon-badge.is-coef {
+  background: var(--eviews-icon-gold);
+  color: var(--on-primary-container);
+}
+.eviews-icon-badge.is-series {
+  background: var(--secondary);
+  color: var(--on-primary);
+}
+
+/* Excel Simulator */
+.excel-shell {
+  direction: ltr;
+  text-align: left;
+  background: var(--surface-container-low);
+  border: 1px solid var(--border-control);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+  font-family: var(--font-label);
+}
+.excel-ribbon {
+  background: var(--excel-green);
+  color: var(--on-primary);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.excel-formula-bar {
+  display: grid;
+  grid-template-columns: 76px 36px minmax(0, 1fr);
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--surface-container);
+  border-bottom: 1px solid var(--outline-variant);
+  align-items: center;
+}
+.excel-name-box {
+  background: var(--surface-container-low);
+  border: 1px solid var(--border-control);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  text-align: center;
+  font-weight: 700;
+  font-size: var(--label-size);
+}
+.excel-fx {
+  text-align: center;
+  font-weight: 700;
+  color: var(--excel-green);
+}
+.excel-grid-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.excel-grid-table th {
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  padding: var(--space-xs);
+  text-align: center;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.excel-grid-table td {
+  border: 1px solid var(--outline-variant);
+  padding: 0;
+  height: 44px;
+}
+.excel-cell-btn {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  padding: 0 var(--space-sm);
+  text-align: right;
+  cursor: pointer;
+  color: var(--on-surface);
+  font-size: 0.875rem;
+}
+.excel-cell-btn.is-header-cell {
+  text-align: center;
+  font-family: var(--font-body);
+  font-weight: 700;
+  background: var(--excel-green-tint);
+}
+.excel-cell-btn.is-selected {
+  outline: 2px solid var(--excel-green);
+  outline-offset: -2px;
+  background: var(--secondary-tint);
+}
+
+/* PowerPoint Simulator */
+.ppt-shell {
+  background: var(--surface-container-low);
+  border: 1px solid var(--border-control);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+}
+.ppt-ribbon {
+  background: var(--ppt-brick);
+  color: var(--on-primary);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.ppt-workspace {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--surface-container);
+}
+.ppt-thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.ppt-thumb {
+  background: var(--surface-container-low);
+  border: 1px solid var(--border-control);
+  border-radius: var(--rounded);
+  padding: var(--space-sm);
+  text-align: right;
+  cursor: pointer;
+  min-height: 48px;
+  font-size: var(--label-size);
+  font-weight: 600;
+}
+.ppt-thumb.is-active {
+  border: 2px solid var(--ppt-brick);
+  background: var(--ppt-brick-tint);
+}
+.ppt-stage {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.ppt-stage.theme-navy {
+  background: var(--secondary);
+  color: var(--on-primary);
+}
+.ppt-stage.theme-gold {
+  background: var(--tertiary-tint);
+  color: var(--on-surface);
+  border-color: var(--tertiary);
+}
+.ppt-hyperlink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  min-height: 44px;
+  border-radius: var(--rounded);
+  border: 1px solid var(--primary-container);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 700;
+  font-size: var(--label-size);
+  cursor: pointer;
+}
+
+/* Status banner */
+.status-alert {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.status-alert.is-warning {
+  background: var(--warning-tint);
+  color: var(--warning);
+  border-right: 3px solid var(--warning);
+}
+.status-alert.is-positive {
+  background: var(--positive-tint);
+  color: var(--positive);
+  border-right: 3px solid var(--positive);
+}
+.status-alert.is-error {
+  background: var(--error-tint);
+  color: var(--error);
+  border-right: 3px solid var(--error);
+}
+
+/* Math formula display */
+.math-formula {
+  direction: ltr;
+  unicode-bidi: isolate;
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-weight: 600;
+  text-align: center;
+  color: var(--secondary);
+}
+
+/* Animations */
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pptSlideIn {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pptZoomIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.ppt-anim-fade { animation: fadeSlide var(--dur-long) var(--ease-out); }
+.ppt-anim-slide { animation: pptSlideIn var(--dur-long) var(--ease-out); }
+.ppt-anim-zoom { animation: pptZoomIn var(--dur-long) var(--ease-out); }
+
+.reveal-block {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footer */
+.site-footer {
+  border-top: var(--section-rule);
+  padding: var(--space-lg) 0 var(--space-xl);
+  margin-top: var(--space-xl);
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* Container queries & Responsive */
+@container (min-width: 480px) {
+  .card-inner-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+}
+@container (max-width: 479px) {
+  .card-inner-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+}
+
+@media (max-width: 820px) {
+  .study-toolbar,
+  .asymmetric-grid,
+  .eviews-workspace,
+  .ppt-workspace {
+    grid-template-columns: 1fr;
+  }
+  .matrix-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .figure-card,
+  .sim-card,
+  .anim-stage {
+    padding: var(--space-md);
+  }
+  .excel-formula-bar {
+    grid-template-columns: 60px 28px minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="page-grid">
+
+  <!-- HEADER & OVERVIEW -->
+  <header class="hero-header">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="dossier-pill"><i class="ph ph-books" aria-hidden="true"></i> دليل دراسي تفاعلي</span>
+        <span class="dossier-meta">كلية التجارة — جامعة دمياط · الفرقة الأولى</span>
+      </div>
+      <span class="dossier-meta">الاقتصاد الرقمي وتطبيقات الحاسب الآلي</span>
+    </div>
+
+    <h1 class="title">الاقتصاد الرقمي وتطبيقات الحاسب في العلوم التجارية والإدارية</h1>
+    <p class="standfirst">
+      بيئة تعلم عملية تربط بين مفاهيم الإنترنت والأعمال الإلكترونية والاقتصاد المعرفي، وبناء المواقع، والقياس الاقتصادي عبر <span class="en-term">E-Views</span>، وإدارة البيانات والعروض عبر <span class="en-term">Microsoft Office</span>.
+    </p>
+
+    <div class="study-toolbar">
+      <div class="toolbar-group">
+        <span class="toolbar-label">مستوى الشرح العام لجميع البطاقات:</span>
+        <div class="segmented-control" role="group" aria-label="التبديل العام لمستوى الشرح">
+          <button type="button" id="global-simple-btn" class="seg-btn is-active" aria-pressed="true" onclick="setGlobalDepth('simple')">
+            <i class="ph ph-lightning" aria-hidden="true"></i> الشرح المبسط
+          </button>
+          <button type="button" id="global-detail-btn" class="seg-btn" aria-pressed="false" onclick="setGlobalDepth('detailed')">
+            <i class="ph ph-book-open-text" aria-hidden="true"></i> الشرح المفصل
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-panel">
+        <div class="progress-header">
+          <span>تقدّمك في استكشاف المحاور والمحاكيات</span>
+          <span id="progress-count" class="tabular-num">0 / 8</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progress-bar-el">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="chapter-index" aria-label="فهرس المحاور التفاعلية">
+      <a class="index-link" href="#sec-1">
+        <span class="index-num">01</span>
+        <div>
+          <div class="index-link-title">الإنترنت والأعمال والاقتصاد الرقمي</div>
+          <div class="index-link-sub">الشبكات، القنوات الثلاث، المصفوفة، المؤشر العربي</div>
+        </div>
+      </a>
+      <a class="index-link" href="#sec-2">
+        <span class="index-num">02</span>
+        <div>
+          <div class="index-link-title">بناء الموقع الإلكتروني (<span class="en-term">Website</span>)</div>
+          <div class="index-link-sub">المراحل الست، <span class="en-term">DNS vs IP</span>، الاستضافة</div>
+        </div>
+      </a>
+      <a class="index-link" href="#sec-3">
+        <span class="index-num">03</span>
+        <div>
+          <div class="index-link-title">أساسيات <span class="en-term">E-Views</span> في القياس</div>
+          <div class="index-link-sub"><span class="en-term">Workfile</span>، البيانات، <span class="en-term">c / resid</span>، دالة الاستهلاك</div>
+        </div>
+      </a>
+      <a class="index-link" href="#sec-4">
+        <span class="index-num">04</span>
+        <div>
+          <div class="index-link-title">تطبيقات <span class="en-term">Microsoft Office</span></div>
+          <div class="index-link-sub">محاكي <span class="en-term">Excel</span> التفاعلي وعارض <span class="en-term">PowerPoint</span></div>
+        </div>
+      </a>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       MODULE 1: INTERNET, E-BUSINESS & DIGITAL ECONOMY
+       ========================================================= -->
+  <section id="sec-1" class="module-section">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="dossier-pill">المحور 01</span>
+        <span class="dossier-meta">الإنترنت والأعمال الإلكترونية والاقتصاد الرقمي</span>
+      </div>
+      <span class="tag-chip is-secondary">منهج الاقتصاد + الإدارة</span>
+    </div>
+
+    <div>
+      <h2 class="section-heading">من الشبكات المغلقة إلى اقتصاد المعرفة: كيف تحولت المعاملات التجارية إلى النظام الرقمي؟</h2>
+      <p class="section-lead">
+        يمتد التحول الرقمي من البنية الشبكية للمؤسسة إلى نماذج الأعمال والقنوات الثلاث، وصولاً إلى اقتصاد وفرة يعتمد على البيانات والسرعة الفائقة.
+      </p>
+    </div>
+
+    <!-- Concept Cards Row 1 -->
+    <div class="card-grid">
+      <!-- Card 1.1: Internet vs Intranet vs Extranet -->
+      <article class="figure-card card-wrapper reveal-block" data-concept-card="net">
+        <div class="concept-header">
+          <div class="concept-title-wrap">
+            <h3 class="concept-title">الإنترنت مقابل <span class="en-term">Intranet</span> و<span class="en-term">Extranet</span></h3>
+          </div>
+          <div class="depth-toggle" role="group" aria-label="مستوى شرح الشبكات">
+            <button type="button" class="depth-btn is-active" data-mode="simple" onclick="setCardDepth('net','simple')">مبسط</button>
+            <button type="button" class="depth-btn" data-mode="detailed" onclick="setCardDepth('net','detailed')">مفصل</button>
+          </div>
+        </div>
+
+        <div class="depth-panel" data-depth="simple">
+          <div class="simple-summary">
+            الإنترنت شبكة عالمية مفتوحة للجميع، والإنترانت (<span class="en-term">Intranet</span>) شبكة داخلية خاصة بموظفي الشركة فقط، أما الإكسترانت (<span class="en-term">Extranet</span>) فهي جسر آمن يربط الشركة بمورديها وعملائها المعتمدين.
+          </div>
+        </div>
+
+        <div class="depth-panel detailed-body" data-depth="detailed" hidden>
+          <ul>
+            <li><strong>الإنترنت العام (<span class="en-term">Internet</span>):</strong> ظهر عام 1969 باسم <span class="en-term">ARPANET</span>، ويتيح للجميع الوصول لصفحات الويب (<span class="en-term">WWW</span>) عبر المتصفحات وبروتوكولات <span class="en-term">HTTP</span> و<span class="en-term">HTML</span> و<span class="en-term">FTP</span>.</li>
+            <li><strong>الإنترانت (<span class="en-term">Intranet</span>):</strong> شبكة داخلية تستخدم معايير الإنترنت نفسها ولكنها محمية بكلمة مرور لمنع المتطفلين وحماية أسرار المنظمة.</li>
+            <li><strong>الإكسترانت (<span class="en-term">Extranet</span>):</strong> ربط شبكتين خاصتين أو أكثر لتبادل المعلومات بين الشركة وشركائها التجاريين أو مورديها، مع قصر الدخول على الأعضاء المصرح لهم.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Card 1.2: E-Business vs E-Commerce vs M-Commerce -->
+      <article class="figure-card card-wrapper reveal-block" data-concept-card="ebiz">
+        <div class="concept-header">
+          <div class="concept-title-wrap">
+            <h3 class="concept-title"><span class="en-term">E-Business</span> مقابل <span class="en-term">E-Commerce</span> و<span class="en-term">M-Commerce</span></h3>
+          </div>
+          <div class="depth-toggle" role="group" aria-label="مستوى شرح الأعمال والتجارة الإلكترونية">
+            <button type="button" class="depth-btn is-active" data-mode="simple" onclick="setCardDepth('ebiz','simple')">مبسط</button>
+            <button type="button" class="depth-btn" data-mode="detailed" onclick="setCardDepth('ebiz','detailed')">مفصل</button>
+          </div>
+        </div>
+
+        <div class="depth-panel" data-depth="simple">
+          <div class="simple-summary">
+            الأعمال الإلكترونية (<span class="en-term">E-Business</span>) هي المظلة الأشمل لإدارة كل عمليات الشركة رقمياً، بينما التجارة الإلكترونية (<span class="en-term">E-Commerce</span>) تركز على البيع والشراء، و<span class="en-term">M-Commerce</span> تنفذها عبر الهاتف المحمول.
+          </div>
+        </div>
+
+        <div class="depth-panel detailed-body" data-depth="detailed" hidden>
+          <ul>
+            <li><strong>الأعمال الإلكترونية (<span class="en-term">E-Business</span>):</strong> النطاق الأوسع؛ يشمل إدارة سلاسل التوريد، إدارة علاقات العملاء، التسويق الرقمي، والتعاون الداخلي والخارجي لتحسين الكفاءة.</li>
+            <li><strong>التجارة الإلكترونية (<span class="en-term">E-Commerce</span>):</strong> تركز على معاملات تبادل السلع والخدمات مقابل المال عبر كتالوجات المنتجات وعربات التسوق وأنظمة الطلبات، وتنقسم لمنظور جانب البيع (<span class="en-term">Sell-side</span>) وجانب الشراء (<span class="en-term">Buy-side</span>).</li>
+            <li><strong>التجارة عبر المحمول (<span class="en-term">M-Commerce</span>):</strong> مجموعة فرعية تعتمد على شبكات الاتصالات المتنقلة عبر الهواتف الذكية والأجهزة اللوحية.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Card 1.3: 3 Dimensions & Digital Firms -->
+      <article class="figure-card card-wrapper reveal-block" data-concept-card="dims">
+        <div class="concept-header">
+          <div class="concept-title-wrap">
+            <h3 class="concept-title">القنوات الثلاث والشركات الرقمية</h3>
+          </div>
+          <div class="depth-toggle" role="group" aria-label="مستوى شرح القنوات الثلاث">
+            <button type="button" class="depth-btn is-active" data-mode="simple" onclick="setCardDepth('dims','simple')">مبسط</button>
+            <button type="button" class="depth-btn" data-mode="detailed" onclick="setCardDepth('dims','detailed')">مفصل</button>
+          </div>
+        </div>
+
+        <div class="depth-panel" data-depth="simple">
+          <div class="simple-summary">
+            تتدرج الشركات من تقليدية بالكامل (<span class="en-term">Brick &amp; Mortar</span>) إلى هجينة (<span class="en-term">Click &amp; Brick</span>) إلى رقمية افتراضية، بناءً على ثلاثة أبعاد: المنتج، العملية، والوكيل.
+          </div>
+        </div>
+
+        <div class="depth-panel detailed-body" data-depth="detailed" hidden>
+          <ul>
+            <li><strong>الأبعاد الثلاثة للتمييز:</strong> (1) <strong>السلع والخدمات</strong> (مادية ← رقمية بالكامل)، (2) <strong>العمليات</strong> (مادية ← رقمية عبر الإنترنت)، (3) <strong>الوكيل/المنظمة</strong> (شركة تقليدية ← منظمة افتراضية).</li>
+            <li><strong><span class="en-term">Brick and Mortar</span>:</strong> شركات تمارس كل أعمالها في متاجر مادية دون إنترنت.</li>
+            <li><strong><span class="en-term">Click and Brick</span>:</strong> شركات تحتفظ بكيانها المادي لكنها تبيع وتسوّق بعض منتجاتها عبر قنوات التجارة الإلكترونية.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Card 1.4: Knowledge & Digital Economy -->
+      <article class="figure-card card-wrapper reveal-block" data-concept-card="knowledge">
+        <div class="concept-header">
+          <div class="concept-title-wrap">
+            <h3 class="concept-title">أسس الاقتصاد الرقمي واقتصاد المعرفة</h3>
+          </div>
+          <div class="depth-toggle" role="group" aria-label="مستوى شرح الاقتصاد المعرفي">
+            <button type="button" class="depth-btn is-active" data-mode="simple" onclick="setCardDepth('knowledge','simple')">مبسط</button>
+            <button type="button" class="depth-btn" data-mode="detailed" onclick="setCardDepth('knowledge','detailed')">مفصل</button>
+          </div>
+        </div>
+
+        <div class="depth-panel" data-depth="simple">
+          <div class="simple-summary">
+            على عكس الاقتصاد التقليدي الذي يعتمد على الموارد المادية المحدودة (اقتصاد ندرة)، يقوم الاقتصاد الرقمي على المعرفة والبيانات التي تزداد قيمتها بكثرة الاستخدام (اقتصاد وفرة وتزايد عوائد).
+          </div>
+        </div>
+
+        <div class="depth-panel detailed-body" data-depth="detailed" hidden>
+          <ul>
+            <li><strong>قانون الأصول الرقمية وتزايد العوائد:</strong> الأصول الرقمية لا تُستهلك عند الاستخدام؛ إنتاج النسخة الأولى مكلف لكن النسخ الإضافية تقترب تكلفتها من الصفر.</li>
+            <li><strong>اقتصاديات الحجم والنطاق والسرعة:</strong> إنجاز آلاف الصفقات المصرفية والتجارية في وقت واحد عبر الإنترنت وبضغط تكلفة كل صفقة (النقرات = صفقات).</li>
+            <li><strong>ثلاثية الموارد والنمو الداخلي:</strong> معالجة <strong>البيانات</strong> الخام لتصبح <strong>معلومات</strong> ثم <strong>قواعد معرفة</strong> تغذي الإنتاجية الكلية للعوامل (<span class="en-term">TFP</span>) وفق نظرية النمو الداخلي.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Step-by-Step Animation 1: Data Transmission across Internet / Intranet / Extranet -->
+    <div class="anim-stage reveal-block">
+      <div class="anim-header">
+        <div>
+          <span class="tag-chip is-secondary">مشهد أنيميشن 01</span>
+          <h3 class="concept-title" style="margin-top: var(--space-xs);">مسار انتقال البيانات والتحقق عبر الشبكات الثلاث</h3>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-primary" id="net-anim-play" onclick="toggleNetAnim()">
+            <i class="ph ph-play" aria-hidden="true"></i> تشغيل تلقائي
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="nextNetStep()">الخطوة التالية</button>
+        </div>
+      </div>
+
+      <div class="step-dots" role="tablist" aria-label="خطوات انتقال البيانات">
+        <button type="button" class="step-pill is-active" data-net-step="0" onclick="setNetStep(0)">1. طلب الاتصال</button>
+        <button type="button" class="step-pill" data-net-step="1" onclick="setNetStep(1)">2. جدار الحماية والتحقق</button>
+        <button type="button" class="step-pill" data-net-step="2" onclick="setNetStep(2)">3. توجيه الشبكة</button>
+        <button type="button" class="step-pill" data-net-step="3" onclick="setNetStep(3)">4. وصول آمن للبيانات</button>
+      </div>
+
+      <div class="anim-canvas-box">
+        <svg class="anim-svg" viewBox="0 0 820 220" aria-label="رسم متحرك لمسار البيانات عبر الإنترنت والإنترانت والإكسترانت">
+          <!-- Connection paths -->
+          <line x1="125" y1="110" x2="310" y2="110" stroke="var(--outline-variant)" stroke-width="4" stroke-dasharray="6 4"/>
+          <line x1="410" y1="110" x2="620" y2="45" stroke="var(--outline-variant)" stroke-width="3" stroke-dasharray="6 4"/>
+          <line x1="410" y1="110" x2="620" y2="110" stroke="var(--outline-variant)" stroke-width="3" stroke-dasharray="6 4"/>
+          <line x1="410" y1="110" x2="620" y2="175" stroke="var(--outline-variant)" stroke-width="3" stroke-dasharray="6 4"/>
+
+          <!-- Active highlighted route -->
+          <line id="net-line-1" x1="125" y1="110" x2="310" y2="110" stroke="var(--secondary)" stroke-width="4" stroke-opacity="0.2"/>
+          <line id="net-line-pub" x1="410" y1="110" x2="620" y2="45" stroke="var(--data-1)" stroke-width="4" stroke-opacity="0.15"/>
+          <line id="net-line-intra" x1="410" y1="110" x2="620" y2="110" stroke="var(--data-3)" stroke-width="4" stroke-opacity="0.15"/>
+          <line id="net-line-extra" x1="410" y1="110" x2="620" y2="175" stroke="var(--data-2)" stroke-width="4" stroke-opacity="0.15"/>
+
+          <!-- Source Node -->
+          <rect x="20" y="75" width="110" height="70" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="75" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">المستخدم / الموظف</text>
+          <text x="75" y="126" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">Browser + HTTP</text>
+
+          <!-- Firewall / Auth Gate -->
+          <rect id="net-gate-box" x="305" y="65" width="110" height="90" rx="6" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2"/>
+          <text x="360" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">بوابة التحقق</text>
+          <text x="360" y="122" text-anchor="middle" font-size="11" fill="var(--secondary)">Auth &amp; Firewall</text>
+          <text id="net-gate-status" x="360" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="var(--tertiary)">جاهز للفحص</text>
+
+          <!-- Destinations -->
+          <rect id="net-dest-pub" x="620" y="18" width="180" height="50" rx="6" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5"/>
+          <text x="710" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-1)">Internet (عام للجميع)</text>
+          <text x="710" y="57" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">متاح لأي زائر بلا كلمة مرور</text>
+
+          <rect id="net-dest-intra" x="620" y="85" width="180" height="50" rx="6" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="1.5"/>
+          <text x="710" y="107" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-3)">Intranet (داخلي محمي)</text>
+          <text x="710" y="124" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">موظفو الشركة فقط بكلمة مرور</text>
+
+          <rect id="net-dest-extra" x="620" y="152" width="180" height="50" rx="6" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.5"/>
+          <text x="710" y="174" text-anchor="middle" font-size="13" font-weight="700" fill="var(--tertiary)">Extranet (مع الشركاء)</text>
+          <text x="710" y="191" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">ربط شبكتي الشركة والموردين</text>
+
+          <!-- Moving Data Packet -->
+          <g id="net-packet" style="transition: transform 420ms var(--ease-out);">
+            <rect x="132" y="96" width="48" height="28" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="156" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">حزمة</text>
+          </g>
+        </svg>
+      </div>
+      <div id="net-anim-caption" class="anim-step-caption">
+        الخطوة 1: يبدأ الموظف أو العميل بإرسال طلب عبر المتصفح باستخدام لغة النص التشعبي (<span class="en-term">HTML</span>) وبروتوكول <span class="en-term">HTTP</span>.
+      </div>
+    </div>
+
+    <!-- Interactive Simulator 1: Model, 3 Channels & Matrix + Benefits vs Risks -->
+    <div class="sim-card reveal-block">
+      <div class="concept-header">
+        <div>
+          <span class="sim-badge"><i class="ph ph-sliders-horizontal" aria-hidden="true"></i> محاكي تفاعلي 01</span>
+          <h3 class="concept-title" style="margin-top: var(--space-xs);">مختبر اختيار نموذج الأعمال والقنوات الثلاث ومصفوفة المعاملات</h3>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="markModuleVisited('sim1')">
+          <i class="ph ph-check-circle" aria-hidden="true"></i> تسجيل إتمام التجربة
+        </button>
+      </div>
+
+      <div class="asymmetric-grid">
+        <div class="field-group" style="gap: var(--space-md);">
+          <div class="controls-row">
+            <div class="field-group" style="flex: 1 1 160px;">
+              <label class="field-label" for="sim1-product">1. طبيعة السلعة / الخدمة</label>
+              <select id="sim1-product" class="field-select" onchange="updateBizSimulator()">
+                <option value="physical">مادية تقليدية (أثاث / أجهزة)</option>
+                <option value="digital">رقمية بالكامل (برمجيات / كتب إلكترونية)</option>
+              </select>
+            </div>
+            <div class="field-group" style="flex: 1 1 160px;">
+              <label class="field-label" for="sim1-process">2. طبيعة العمليات</label>
+              <select id="sim1-process" class="field-select" onchange="updateBizSimulator()">
+                <option value="physical">مادية (دفع وفواتير ورقية)</option>
+                <option value="digital" selected>رقمية (طلب ودفع عبر الإنترنت)</option>
+              </select>
+            </div>
+            <div class="field-group" style="flex: 1 1 160px;">
+              <label class="field-label" for="sim1-agent">3. طبيعة الوكيل / المنظمة</label>
+              <select id="sim1-agent" class="field-select" onchange="updateBizSimulator()">
+                <option value="physical" selected>متجر مادي + قناة إلكترونية</option>
+                <option value="virtual">منظمة افتراضية بالكامل عبر الإنترنت</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sim1-device">4. قناة الوصول والتقنية المستخدمة</label>
+            <select id="sim1-device" class="field-select" onchange="updateBizSimulator()">
+              <option value="ebiz">إدارة سلاسل التوريد والموظفين داخلياً (E-Business)</option>
+              <option value="ecom" selected>منصة ويب للبيع والشراء (E-Commerce)</option>
+              <option value="mcom">تطبيق هاتف ذكي عبر شبكة محمولة (M-Commerce)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">5. اختر نوع المعاملة من المصفوفة الشاملة (<span class="en-term">C / B / G / E</span>):</span>
+            <div class="matrix-grid" role="group" aria-label="مصفوفة أنواع المعاملات الإلكترونية">
+              <button type="button" class="matrix-btn is-active" data-tx="B2C" onclick="selectTxModel('B2C')">B2C</button>
+              <button type="button" class="matrix-btn" data-tx="B2B" onclick="selectTxModel('B2B')">B2B</button>
+              <button type="button" class="matrix-btn" data-tx="C2C" onclick="selectTxModel('C2C')">C2C</button>
+              <button type="button" class="matrix-btn" data-tx="C2B" onclick="selectTxModel('C2B')">C2B</button>
+              <button type="button" class="matrix-btn" data-tx="B2G" onclick="selectTxModel('B2G')">B2G</button>
+              <button type="button" class="matrix-btn" data-tx="G2B" onclick="selectTxModel('G2B')">G2B</button>
+              <button type="button" class="matrix-btn" data-tx="G2C" onclick="selectTxModel('G2C')">G2C</button>
+              <button type="button" class="matrix-btn" data-tx="C2G" onclick="selectTxModel('C2G')">C2G</button>
+              <button type="button" class="matrix-btn" data-tx="G2G" onclick="selectTxModel('G2G')">G2G</button>
+              <button type="button" class="matrix-btn" data-tx="E2E" onclick="selectTxModel('E2E')">E2E</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-output-box" id="sim1-output">
+          <div class="metric-row" style="margin-bottom: var(--space-md);">
+            <div class="metric-tile">
+              <div class="metric-tile-label">تصنيف المنظمة</div>
+              <div class="metric-tile-val" id="sim1-firm-type">Click and Brick</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-tile-label">نطاق النشاط</div>
+              <div class="metric-tile-val" id="sim1-scope-type">E-Commerce</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-tile-label">الشبكة الأنسب</div>
+              <div class="metric-tile-val" id="sim1-net-type">Internet</div>
+            </div>
+          </div>
+          <div id="sim1-tx-detail" style="margin-bottom: var(--space-sm);"></div>
+          <div id="sim1-firm-advice" class="aside-box" style="padding: var(--space-sm) var(--space-md);"></div>
+        </div>
+      </div>
+
+      <!-- Comparison Toggle: Benefits vs Risks -->
+      <div style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+        <div class="concept-header" style="border-bottom: none; padding-bottom: 0;">
+          <h4 class="aside-title" style="margin: 0;">تحليل مقارنة المزايا مقابل المخاطر والتحديات في الاقتصاد الرقمي</h4>
+          <div class="segmented-control">
+            <button type="button" id="comp-benefits-btn" class="seg-btn is-active" onclick="toggleRiskView('benefits')">المزايا والفرص</button>
+            <button type="button" id="comp-risks-btn" class="seg-btn" onclick="toggleRiskView('risks')">المخاطر والتحديات</button>
+            <button type="button" id="comp-table-btn" class="seg-btn" onclick="toggleRiskView('trad')">تقليدي vs معرفي</button>
+          </div>
+        </div>
+        <div id="comp-view-content" style="margin-top: var(--space-md);"></div>
+      </div>
+    </div>
+
+    <!-- Real Curriculum Data Chart: Egypt NRI 2010-2020 & Arab Digital Economy Index -->
+    <div class="asymmetric-grid reveal-block">
+      <div class="figure-card">
+        <div class="concept-header">
+          <h3 class="concept-title">تطور مؤشر الجاهزية الشبكية في مصر (2010–2020)</h3>
+          <span class="tag-chip is-positive">المركز 84 عالمياً · العاشر عربياً</span>
+        </div>
+        <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+          تحوّل المسار من الثبات النسبي (2010–2015) إلى قفزة متصاعدة منذ برنامج الإصلاح الاقتصادي ورؤية مصر 2030 عام 2016 لتصبح مصر من أعلى 3 دول نمواً عالمياً في تصنيف 2020.
+        </p>
+        <div style="min-height: 220px;">
+          <svg class="anim-svg" viewBox="0 0 640 230" aria-label="مخطط تطور مؤشر الجاهزية الشبكية في مصر من 2010 إلى 2020">
+            <!-- Gridlines (Y: 30 to 38) -->
+            <line x1="55" y1="185" x2="610" y2="185" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="55" y1="140" x2="610" y2="140" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="55" y1="95" x2="610" y2="95" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="55" y1="50" x2="610" y2="50" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <!-- Y Axis labels -->
+            <text x="45" y="189" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">30</text>
+            <text x="45" y="144" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">32</text>
+            <text x="45" y="99" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">34</text>
+            <text x="45" y="54" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">36</text>
+            <!-- Reform 2016 marker -->
+            <line x1="360" y1="25" x2="360" y2="185" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="366" y="34" font-size="11" font-weight="700" fill="var(--tertiary)">انطلاق الإصلاح 2016 (31.42)</text>
+            <!-- Line Path: values 30.67, 30.76, 30.78, 30.71, 30.60, 30.70, 31.42, 35.63, 36.41, 36.51, 36.64 -->
+            <!-- Y = 185 - (val - 30) * 22.5 -->
+            <polyline fill="none" stroke="var(--data-1)" stroke-width="3"
+              points="65,170 115,168 165,167 215,169 265,172 315,169 360,153 415,58 470,41 530,39 595,36"/>
+            <!-- Data Dots -->
+            <circle cx="65" cy="170" r="4" fill="var(--data-1)"/>
+            <circle cx="265" cy="172" r="4" fill="var(--data-4)"/>
+            <circle cx="360" cy="153" r="5" fill="var(--data-2)"/>
+            <circle cx="415" cy="58" r="4" fill="var(--data-1)"/>
+            <circle cx="595" cy="36" r="5.5" fill="var(--data-3)"/>
+            <!-- Labels -->
+            <text x="65" y="205" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">2010</text>
+            <text x="265" y="205" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">2014</text>
+            <text x="360" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)">2016</text>
+            <text x="415" y="205" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">2017</text>
+            <text x="595" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="var(--positive)">2020</text>
+            <text x="588" y="25" text-anchor="end" font-size="12" font-weight="700" fill="var(--positive)">36.64 نقطة</text>
+          </svg>
+        </div>
+      </div>
+
+      <aside class="aside-box">
+        <h3 class="aside-title">الأبعاد الخمسة لمؤشر الاقتصاد الرقمي العربي</h3>
+        <p style="font-size: 0.9rem; margin: 0 0 var(--space-sm) 0;">
+          يقيس المؤشر 22 دولة عربية عبر 9 محاور فرعية و57 مؤشراً مستندة إلى 5 أبعاد استراتيجية:
+        </p>
+        <ul style="margin: 0; padding-right: var(--space-lg); font-size: 0.9rem;">
+          <li><strong>الأسس الرقمية:</strong> البنية التحتية للاتصالات.</li>
+          <li><strong>الابتكار الرقمي:</strong> التعليم والمهارات والبحث.</li>
+          <li><strong>المواطن الرقمي:</strong> رفع جودة الحياة ومحو الأمية الرقمية.</li>
+          <li><strong>الأعمال الرقمية:</strong> تمكين الشركات والأسواق الإلكترونية.</li>
+          <li><strong>الحكومات الإلكترونية:</strong> مثل تجربة بوابة الحكومة المصرية (2004) ومراحلها (2001–2012).</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULE 2: WEBSITE BUILDING
+       ========================================================= -->
+  <section id="sec-2" class="module-section">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="dossier-pill">المحور 02</span>
+        <span class="dossier-meta">بناء الموقع الإلكتروني (<span class="en-term">Website Building</span>)</span>
+      </div>
+      <span class="tag-chip is-secondary">التسويق الرقمي وتطوير الويب</span>
+    </div>
+
+    <div>
+      <h2 class="section-heading">الموقع الإلكتروني كـ «مكان عمل رقمي»: من التخطيط والاسم النطاقي إلى الاستضافة السحابية</h2>
+      <p class="section-lead">
+        الموقع الفعال ليس مجرد كتيب تعريفي، بل منصة تحوّل الزوار إلى عملاء عبر تقاطع أهداف العمل مع احتياجات السوق المستهدف.
+      </p>
+    </div>
+
+    <!-- Concept Cards Row 2 -->
+    <div class="card-grid">
+      <!-- Card 2.1: 6 Stages -->
+      <article class="figure-card card-wrapper reveal-block" data-concept-card="websteps">
+        <div class="concept-header">
+          <h3 class="concept-title">مراحل بناء موقع ويب فعال</h3>
+          <div class="depth-toggle">
+            <button type="button" class="depth-btn is-active" data-mode="simple" onclick="setCardDepth('websteps','simple')">مبسط</button>
+            <button type="button" class="depth-btn" data-mode="detailed" onclick="setCardDepth('websteps','detailed')">مفصل</button>
+          </div>
+        </div>
+        <div class="depth-panel" data-depth="simple">
+          <div class="simple-summary">
+            يمر بناء الموقع بست مراحل متسلسلة: التخطيط للأهداف، ثم التصميم البصري، فالتطوير البرمجي والمحتوى، ثم الاختبار، وضمان التوافق مع المحمول (<span class="en-term">RWD</span>)، وأخيراً النشر.
+          </div>
+        </div>
+        <div class="depth-panel detailed-body" data-depth="detailed" hidden>
+          <ul>
+            <li><strong>التخطيط:</strong> تحديد الأهداف، السوق المستهدف، الكلمات الرئيسية (<span class="en-term">Keywords</span>)، وتحليل المنافسين في محركات البحث.</li>
+            <li><strong>التصميم:</strong> الألوان، الصور، وترتيب المعلومات وسهولة التنقل.</li>
+            <li><strong>التطوير:</strong> إنشاء الصفحات، التسلسل الهرمي للروابط، وكتابة محتوى واضح وموجز وفريد.</li>
+            <li><strong>الاختبار و<span class="en-term">RWD</span> والنشر:</strong> فحص كل الروابط، ثم تصميم سريع الاستجابة للهواتف (<span class="en-term">Responsive Web Design</span>)، ثم النشر ليصبح متاحاً للجمهور.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Card 2.2: Domain Name vs IP -->
+      <article class="figure-card card-wrapper reveal-block" data-concept-card="domain">
+        <div class="concept-header">
+          <h3 class="concept-title"><span class="en-term">Domain Name</span> مقابل <span class="en-term">IP Address</span></h3>
+          <div class="depth-toggle">
+            <button type="button" class="depth-btn is-active" data-mode="simple" onclick="setCardDepth('domain','simple')">مبسط</button>
+            <button type="button" class="depth-btn" data-mode="detailed" onclick="setCardDepth('domain','detailed')">مفصل</button>
+          </div>
+        </div>
+        <div class="depth-panel" data-depth="simple">
+          <div class="simple-summary">
+            عنوان <span class="en-term">IP</span> هو سلسلة أرقام صعبة الحفظ لكل موقع، ولذلك نستخدم اسم النطاق (<span class="en-term">Domain Name</span>) مثل <span class="en-term">du.edu.eg</span> لسهولة تذكره.
+          </div>
+        </div>
+        <div class="depth-panel detailed-body" data-depth="detailed" hidden>
+          <ul>
+            <li><strong>العنوان الرقمي (<span class="en-term">IP</span>):</strong> عنوان فريد لكل موقع على الإنترنت يتكون من سلسلة أرقام.</li>
+            <li><strong>نظام اسم النطاق (<span class="en-term">DNS</span>):</strong> يربط الأسماء البشرية المألوفة بعناوين <span class="en-term">IP</span> الخاصة بها.</li>
+            <li><strong>محلي أم عالمي؟</strong> يُفضل استخدام نطاق الدولة (<span class="en-term">.eg</span> أو <span class="en-term">amazon.eg</span>) لجذب الجمهور المحلي، بينما تخدم النطاقات العامة (<span class="en-term">.com, .org, .net</span>) الجمهور العالمي.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Card 2.3: Hosting & Resources -->
+      <article class="figure-card card-wrapper reveal-block" data-concept-card="hosting">
+        <div class="concept-header">
+          <h3 class="concept-title">الاستضافة وموارد الخادم (<span class="en-term">Hosting</span>)</h3>
+          <div class="depth-toggle">
+            <button type="button" class="depth-btn is-active" data-mode="simple" onclick="setCardDepth('hosting','simple')">مبسط</button>
+            <button type="button" class="depth-btn" data-mode="detailed" onclick="setCardDepth('hosting','detailed')">مفصل</button>
+          </div>
+        </div>
+        <div class="depth-panel" data-depth="simple">
+          <div class="simple-summary">
+            الاستضافة هي «أرضية» موقعك على الإنترنت؛ تبدأ من الاستضافة المشتركة الأرخص للشركات الصغيرة، وصولاً للاستضافة السحابية المرنة التي لا تتعطل بتعطل جهاز واحد.
+          </div>
+        </div>
+        <div class="depth-panel detailed-body" data-depth="detailed" hidden>
+          <ul>
+            <li><strong>الاستضافة المشتركة (<span class="en-term">Shared Hosting</span>):</strong> تشترك المواقع في وحدة المعالجة (<span class="en-term">CPU</span>) والذاكرة (<span class="en-term">RAM</span>)، مع قيود على المساحة والنطاق الترددي (<span class="en-term">Bandwidth</span>)، وتدار عبر لوحة تحكم (<span class="en-term">Control Panel</span>).</li>
+            <li><strong>الاستضافة السحابية (<span class="en-term">Cloud Hosting</span>):</strong> لا توجد نقطة فشل واحدة؛ إذا تعطل جهاز تتقاسم الأجهزة الأخرى الحمل، وتتيح خيار «الدفع مقابل ما تستخدمه».</li>
+            <li><strong>معايير الاختيار:</strong> الميزانية، حجم الزوار المتوقع، ومستوى التحكم المطلوب في الخادم، مع الاستعانة بمطور ويب محترف.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Step-by-Step Animation 2: DNS Resolution -->
+    <div class="anim-stage reveal-block">
+      <div class="anim-header">
+        <div>
+          <span class="tag-chip is-secondary">مشهد أنيميشن 02</span>
+          <h3 class="concept-title" style="margin-top: var(--space-xs);">كيف يعمل نظام <span class="en-term">DNS</span> لتحويل اسم النطاق إلى <span class="en-term">IP</span> وتحميل الموقع؟</h3>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-primary" id="dns-anim-play" onclick="toggleDnsAnim()">
+            <i class="ph ph-play" aria-hidden="true"></i> تشغيل تلقائي
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="nextDnsStep()">الخطوة التالية</button>
+        </div>
+      </div>
+
+      <div class="step-dots">
+        <button type="button" class="step-pill is-active" data-dns-step="0" onclick="setDnsStep(0)">1. كتابة النطاق</button>
+        <button type="button" class="step-pill" data-dns-step="1" onclick="setDnsStep(1)">2. استعلام DNS</button>
+        <button type="button" class="step-pill" data-dns-step="2" onclick="setDnsStep(2)">3. إرجاع IP</button>
+        <button type="button" class="step-pill" data-dns-step="3" onclick="setDnsStep(3)">4. اتصال بالاستضافة</button>
+        <button type="button" class="step-pill" data-dns-step="4" onclick="setDnsStep(4)">5. عرض الصفحة (RWD)</button>
+      </div>
+
+      <div class="anim-canvas-box">
+        <svg class="anim-svg" viewBox="0 0 820 200" aria-label="رسم متحرك لعملية تحويل اسم النطاق DNS إلى عنوان IP">
+          <!-- Browser -->
+          <rect x="20" y="55" width="160" height="90" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="100" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">المتصفح</text>
+          <text x="100" y="108" text-anchor="middle" font-size="11" fill="var(--secondary)">du.edu.eg</text>
+          <text id="dns-browser-ip" x="100" y="128" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">IP: غير معروف بعد</text>
+
+          <!-- DNS Resolver -->
+          <rect id="dns-node-box" x="320" y="30" width="180" height="72" rx="6" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+          <text x="410" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">خادم أسماء النطاقات (DNS)</text>
+          <text x="410" y="78" text-anchor="middle" font-size="11" fill="var(--tertiary)">du.edu.eg ↔ 193.227.14.88</text>
+
+          <!-- Hosting Server -->
+          <rect id="dns-host-box" x="620" y="55" width="180" height="90" rx="6" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="1.5"/>
+          <text x="710" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-3)">خادم الاستضافة (Host)</text>
+          <text x="710" y="108" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">IP: 193.227.14.88</text>
+          <text x="710" y="128" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">CPU · RAM · ملفات الموقع</text>
+
+          <!-- Paths -->
+          <line x1="180" y1="80" x2="320" y2="66" stroke="var(--outline-variant)" stroke-width="3" stroke-dasharray="5 4"/>
+          <line x1="180" y1="120" x2="620" y2="120" stroke="var(--outline-variant)" stroke-width="3" stroke-dasharray="5 4"/>
+
+          <!-- Moving Token -->
+          <g id="dns-packet" style="transition: transform 420ms var(--ease-out);">
+            <rect x="190" y="64" width="66" height="24" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text id="dns-packet-label" x="223" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-primary-container)">استعلام</text>
+          </g>
+        </svg>
+      </div>
+      <div id="dns-anim-caption" class="anim-step-caption">
+        الخطوة 1: يكتب الطالب عنوان النطاق (<span class="en-term">du.edu.eg</span>) في المتصفح بدلاً من حفظ الأرقام.
+      </div>
+    </div>
+
+    <!-- Interactive Simulator 2: DNS Converter & Website Launch Wizard -->
+    <div class="sim-card reveal-block">
+      <div class="concept-header">
+        <div>
+          <span class="sim-badge"><i class="ph ph-globe" aria-hidden="true"></i> محاكي تفاعلي 02</span>
+          <h3 class="concept-title" style="margin-top: var(--space-xs);">محاكي تحويل <span class="en-term">DNS</span> والمجال + مُخطِّط إطلاق الموقع</h3>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="markModuleVisited('sim2')">
+          <i class="ph ph-check-circle" aria-hidden="true"></i> تسجيل إتمام التجربة
+        </button>
+      </div>
+
+      <div class="split-grid">
+        <!-- DNS Simulator -->
+        <div class="figure-card" style="padding: var(--space-md);">
+          <h4 class="aside-title">أ. محاكي ترجمة النطاق (<span class="en-term">Domain Name → IP</span>)</h4>
+          <div class="controls-row">
+            <div class="field-group" style="flex: 1 1 200px;">
+              <label class="field-label" for="dns-input">أدخل اسم النطاق أو اختر مثالاً</label>
+              <input id="dns-input" class="field-input" dir="ltr" value="du.edu.eg" oninput="runDnsLookup()">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="runDnsLookup()">فحص DNS</button>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="step-pill" onclick="setDnsPreset('du.edu.eg')">du.edu.eg</button>
+            <button type="button" class="step-pill" onclick="setDnsPreset('amazon.eg')">amazon.eg</button>
+            <button type="button" class="step-pill" onclick="setDnsPreset('globalstore.com')">globalstore.com</button>
+          </div>
+          <div class="sim-output-box" id="dns-lookup-result"></div>
+        </div>
+
+        <!-- Launch & Hosting Simulator -->
+        <div class="figure-card" style="padding: var(--space-md);">
+          <h4 class="aside-title">ب. محاكي اختيار الاستضافة والموارد وإطلاق الموقع</h4>
+          <div class="controls-row">
+            <div class="field-group" style="flex: 1 1 160px;">
+              <label class="field-label" for="host-type">نوع الاستضافة (<span class="en-term">Hosting</span>)</label>
+              <select id="host-type" class="field-select" onchange="updateLaunchSim()">
+                <option value="shared">استضافة مشتركة (Shared)</option>
+                <option value="cloud">استضافة سحابية (Cloud)</option>
+              </select>
+            </div>
+            <div class="field-group" style="flex: 1 1 160px;">
+              <label class="field-label" for="host-traffic">حجم الزيارات اليومية: <span id="traffic-val-label" class="tabular-num">2,500</span></label>
+              <input id="host-traffic" type="range" min="500" max="50000" step="500" value="2500" oninput="updateLaunchSim()">
+            </div>
+          </div>
+          <div class="toolbar-group" style="margin-top: var(--space-xs);">
+            <label style="display: inline-flex; align-items: center; gap: var(--space-xs); cursor: pointer; min-height: 44px;">
+              <input type="checkbox" id="chk-rwd" checked onchange="updateLaunchSim()"> تفعيل التجاوب <span class="en-term">RWD</span>
+            </label>
+            <label style="display: inline-flex; align-items: center; gap: var(--space-xs); cursor: pointer; min-height: 44px;">
+              <input type="checkbox" id="chk-test" checked onchange="updateLaunchSim()"> اجتياز مرحلة الاختبار
+            </label>
+          </div>
+          <div class="sim-output-box" id="launch-sim-result"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULE 3: E-VIEWS 9 ECONOMETRICS BASICS
+       ========================================================= -->
+  <section id="sec-3" class="module-section">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="dossier-pill">المحور 03</span>
+        <span class="dossier-meta">أساسيات استخدام <span class="en-term">E-Views 9</span> في القياس الاقتصادي</span>
+      </div>
+      <span class="tag-chip is-secondary">تطبيقات اقتصادية إحصائية</span>
+    </div>
+
+    <div>
+      <h2 class="section-heading">من جداول <span class="en-term">Excel</span> إلى تقدير النماذج الاقتصادية في <span class="en-term">E-Views</span></h2>
+      <p class="section-lead">
+        القياس الاقتصادي هو التقدير الكمي للعلاقات بين المتغيرات الاقتصادية لتفسيرها وتزويد صناع القرار بالتوصيات المثلى.
+      </p>
+    </div>
+
+    <!-- Concept Cards Row 3 -->
+    <div class="card-grid">
+      <!-- Card 3.1: Econometrics & Consumption Function -->
+      <article class="figure-card card-wrapper reveal-block" data-concept-card="econometrics">
+        <div class="concept-header">
+          <h3 class="concept-title">القياس الاقتصادي ودالة الاستهلاك</h3>
+          <div class="depth-toggle">
+            <button type="button" class="depth-btn is-active" data-mode="simple" onclick="setCardDepth('econometrics','simple')">مبسط</button>
+            <button type="button" class="depth-btn" data-mode="detailed" onclick="setCardDepth('econometrics','detailed')">مفصل</button>
+          </div>
+        </div>
+        <div class="depth-panel" data-depth="simple">
+          <div class="simple-summary">
+            القياس الاقتصادي يحوّل النظريات إلى أرقام ومعادلات؛ مثل قياس أثر الدخل القومي (<span class="en-term">GDP</span>) على الاستهلاك الكلي (<span class="en-term">Pc</span>) في مصر.
+          </div>
+        </div>
+        <div class="depth-panel detailed-body" data-depth="detailed" hidden>
+          <p>لتقدير دالة الاستهلاك الكلي في مصر خلال الفترة (1976–2006) نستخدم معادلة الانحدار الخطي البسيط:</p>
+          <div class="math-formula">Pc = &beta;<sub>1</sub> + &beta;<sub>2</sub> GDP + &mu;</div>
+          <ul style="margin-top: var(--space-sm);">
+            <li><strong><span class="en-term">Pc</span> و<span class="en-term">GDP</span>:</strong> الاستهلاك والناتج المحلي الإجمالي.</li>
+            <li><strong><span class="en-term">&beta;<sub>1</sub>, &beta;<sub>2</sub></span>:</strong> معلمات النموذج المقدرة؛ <strong><span class="en-term">&mu;</span>:</strong> الخطأ العشوائي.</li>
+            <li>وفي دراسة الطلب على النقود (<span class="en-term">money demand</span>) تُستخدم المتغيرات: <span class="en-term">GDP, M1, R, CPI, E</span>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Card 3.2: Workfile Structure Types -->
+      <article class="figure-card card-wrapper reveal-block" data-concept-card="workfile">
+        <div class="concept-header">
+          <h3 class="concept-title">إنشاء <span class="en-term">Workfile</span> ونوع البيانات</h3>
+          <div class="depth-toggle">
+            <button type="button" class="depth-btn is-active" data-mode="simple" onclick="setCardDepth('workfile','simple')">مبسط</button>
+            <button type="button" class="depth-btn" data-mode="detailed" onclick="setCardDepth('workfile','detailed')">مفصل</button>
+          </div>
+        </div>
+        <div class="depth-panel" data-depth="simple">
+          <div class="simple-summary">
+            عند إنشاء ملف عمل (<span class="en-term">File → New → Workfile</span>)، نختار <span class="en-term">Unstructured/Undated</span> للبيانات المقطعية بدون تواريخ، و<span class="en-term">Dated - regular frequency</span> للسلاسل الزمنية.
+          </div>
+        </div>
+        <div class="depth-panel detailed-body" data-depth="detailed" hidden>
+          <ul>
+            <li><strong>البيانات المقطعية (<span class="en-term">Cross-sectional</span>):</strong> مثل 31 مشاهدة بدون تاريخ؛ نختار <span class="en-term">Unstructured / Undated</span> وندخل <span class="en-term">31</span> في خانة <span class="en-term">Observations</span>.</li>
+            <li><strong>السلاسل الزمنية (<span class="en-term">Time Series</span>):</strong> نختار <span class="en-term">Dated - regular frequency</span> ثم نحدد الدورية (سنوية، ربع سنوية، شهرية) وتاريخ البداية <span class="en-term">Start date</span> والنهاية <span class="en-term">End date</span> (مثل <span class="en-term">2006–2009</span>).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Card 3.3: Icons c and resid + Analysis -->
+      <article class="figure-card card-wrapper reveal-block" data-concept-card="cresid">
+        <div class="concept-header">
+          <h3 class="concept-title">أيقونتا <span class="en-term">c</span> و<span class="en-term">resid</span> والتحليل الوصفي</h3>
+          <div class="depth-toggle">
+            <button type="button" class="depth-btn is-active" data-mode="simple" onclick="setCardDepth('cresid','simple')">مبسط</button>
+            <button type="button" class="depth-btn" data-mode="detailed" onclick="setCardDepth('cresid','detailed')">مفصل</button>
+          </div>
+        </div>
+        <div class="depth-panel" data-depth="simple">
+          <div class="simple-summary">
+            في نافذة <span class="en-term">Workfile: UNTITLED</span> تظهر أيقونتان تلقائياً: <span class="en-term">c</span> لتخزين معاملات المعادلة المقدرة، و<span class="en-term">resid</span> لحفظ البواقي (الفروق العشوائية).
+          </div>
+        </div>
+        <div class="depth-panel detailed-body" data-depth="detailed" hidden>
+          <ul>
+            <li><strong><span class="en-term">c</span>:</strong> مصفوفة أو متجه المعاملات (<span class="en-term">Coefficients</span>).</li>
+            <li><strong><span class="en-term">resid</span>:</strong> سلسلة البواقي (<span class="en-term">Residuals</span>).</li>
+            <li><strong>استيراد وفحص البيانات:</strong> عبر <span class="en-term">Quick → Empty Group</span> ثم النسخ واللصق من <span class="en-term">Excel</span>، وفحص السلاسل عبر <span class="en-term">Open → as a Group</span>.</li>
+            <li><strong>الإحصاء الوصفي والرسم:</strong> <span class="en-term">Descriptive Statistics → Common Sample</span> لحساب الوسط والوسيط والانحراف المعياري، أو <span class="en-term">View / Quick → Graph</span> لرسم المتغيرات.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Step-by-Step Animation 3: E-Views Menu Cascade -->
+    <div class="anim-stage reveal-block">
+      <div class="anim-header">
+        <div>
+          <span class="tag-chip is-secondary">مشهد أنيميشن 03</span>
+          <h3 class="concept-title" style="margin-top: var(--space-xs);">تسلسل الخطوات العملية داخل <span class="en-term">E-Views 9</span></h3>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-primary" id="ev-anim-play" onclick="toggleEvAnim()">
+            <i class="ph ph-play" aria-hidden="true"></i> تشغيل تلقائي
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="nextEvStep()">الخطوة التالية</button>
+        </div>
+      </div>
+
+      <div class="step-dots">
+        <button type="button" class="step-pill is-active" data-ev-step="0" onclick="setEvStep(0)">1. تفريغ في Excel</button>
+        <button type="button" class="step-pill" data-ev-step="1" onclick="setEvStep(1)">2. File/New/Workfile</button>
+        <button type="button" class="step-pill" data-ev-step="2" onclick="setEvStep(2)">3. Quick/Empty Group</button>
+        <button type="button" class="step-pill" data-ev-step="3" onclick="setEvStep(3)">4. Descriptive &amp; Graph</button>
+        <button type="button" class="step-pill" data-ev-step="4" onclick="setEvStep(4)">5. تقدير الانحدار</button>
+      </div>
+
+      <div class="anim-canvas-box">
+        <svg class="anim-svg" viewBox="0 0 820 155" aria-label="رسم متحرك لخطوات العمل في برنامج E-Views">
+          <g id="ev-flow-nodes">
+            <rect id="ev-n0" x="15" y="42" width="140" height="68" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+            <text x="85" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">1. Excel</text>
+            <text x="85" y="92" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">إعداد المتغيرات</text>
+
+            <rect id="ev-n1" x="178" y="42" width="145" height="68" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+            <text x="250" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">2. New Workfile</text>
+            <text x="250" y="92" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">Undated / Dated</text>
+
+            <rect id="ev-n2" x="346" y="42" width="145" height="68" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+            <text x="418" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">3. Empty Group</text>
+            <text x="418" y="92" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">Copy / Paste</text>
+
+            <rect id="ev-n3" x="514" y="42" width="140" height="68" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+            <text x="584" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">4. View / Stats</text>
+            <text x="584" y="92" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">Graph &amp; Common Sample</text>
+
+            <rect id="ev-n4" x="676" y="42" width="130" height="68" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+            <text x="741" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">5. Estimate</text>
+            <text x="741" y="92" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">Pc = β1 + β2GDP</text>
+          </g>
+        </svg>
+      </div>
+      <div id="ev-anim-caption" class="anim-step-caption">
+        الخطوة 1: تفريغ بيانات المتغيرات الاقتصادية (مثل <span class="en-term">GDP, M1, R, CPI, E</span>) أولاً على برنامج <span class="en-term">Excel</span>.
+      </div>
+    </div>
+
+    <!-- Interactive Simulator 3: E-Views Workfile Create & Workfile Window -->
+    <div class="sim-card reveal-block">
+      <div class="concept-header">
+        <div>
+          <span class="sim-badge"><i class="ph ph-chart-line-up" aria-hidden="true"></i> محاكي تفاعلي 03</span>
+          <h3 class="concept-title" style="margin-top: var(--space-xs);">محاكي شاشة <span class="en-term">Workfile Create</span> ونافذة ملف العمل في <span class="en-term">E-Views 9</span></h3>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="markModuleVisited('sim3')">
+          <i class="ph ph-check-circle" aria-hidden="true"></i> تسجيل إتمام التجربة
+        </button>
+      </div>
+
+      <div class="toolbar-group">
+        <span class="toolbar-label">أمثلة المنهج الجاهزة للتجربة السريعة:</span>
+        <button type="button" class="step-pill" onclick="applyEviewsPreset('cross')">بيانات مقطعية (31 مشاهدة)</button>
+        <button type="button" class="step-pill" onclick="applyEviewsPreset('money')">سلسلة زمنية (2006–2009)</button>
+        <button type="button" class="step-pill" onclick="applyEviewsPreset('cons')">دالة الاستهلاك في مصر (1976–2006)</button>
+      </div>
+
+      <div class="eviews-shell">
+        <div class="eviews-titlebar">
+          <span>EViews 9 — Interactive Simulator</span>
+          <span id="ev-sim-file-status">Status: Ready</span>
+        </div>
+
+        <div class="eviews-menubar">
+          <button type="button" class="eviews-menu-btn is-active" onclick="evMenuAction('new')">File / New / Workfile</button>
+          <button type="button" class="eviews-menu-btn" onclick="evMenuAction('paste')">Quick / Empty Group (Paste Excel)</button>
+          <button type="button" class="eviews-menu-btn" onclick="evMenuAction('stats')">Descriptive Statistics (Common Sample)</button>
+          <button type="button" class="eviews-menu-btn" onclick="evMenuAction('graph')">View / Graph (Line)</button>
+          <button type="button" class="eviews-menu-btn" onclick="evMenuAction('ols')">Estimate Equation (Pc c GDP)</button>
+        </div>
+
+        <div class="eviews-workspace">
+          <!-- Left: Workfile Create Dialog -->
+          <div class="eviews-dialog">
+            <div style="font-weight: 700; border-bottom: 1px solid var(--outline-variant); padding-bottom: var(--space-xs);">
+              Workfile Create
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ev-struct-type">Workfile structure type</label>
+              <select id="ev-struct-type" class="field-select" onchange="toggleEviewsStructure()">
+                <option value="dated">Dated - regular frequency (سلسلة زمنية)</option>
+                <option value="undated">Unstructured / Undated (بيانات مقطعية)</option>
+              </select>
+            </div>
+
+            <div id="ev-dated-fields" class="controls-row">
+              <div class="field-group" style="flex: 1 1 110px;">
+                <label class="field-label" for="ev-freq">Frequency</label>
+                <select id="ev-freq" class="field-select">
+                  <option value="Annual">Annual</option>
+                  <option value="Quarterly">Quarterly</option>
+                  <option value="Monthly">Monthly</option>
+                </select>
+              </div>
+              <div class="field-group" style="flex: 1 1 90px;">
+                <label class="field-label" for="ev-start">Start date</label>
+                <input id="ev-start" class="field-input" type="number" value="1976">
+              </div>
+              <div class="field-group" style="flex: 1 1 90px;">
+                <label class="field-label" for="ev-end">End date</label>
+                <input id="ev-end" class="field-input" type="number" value="2006">
+              </div>
+            </div>
+
+            <div id="ev-undated-fields" class="field-group" hidden>
+              <label class="field-label" for="ev-obs">Data range — Observations</label>
+              <input id="ev-obs" class="field-input" type="number" min="1" max="5000" value="31">
+            </div>
+
+            <div class="controls-row" style="margin-top: var(--space-xs);">
+              <button type="button" class="btn btn-primary" onclick="createEviewsWorkfile()">OK — إنشاء Workfile</button>
+              <button type="button" class="btn btn-secondary" onclick="saveEviewsWorkfile()">Save File</button>
+            </div>
+          </div>
+
+          <!-- Right: Generated Workfile Window + Inspector -->
+          <div class="eviews-workfile-win">
+            <div class="eviews-wf-head">
+              <span id="ev-wf-title">Workfile: UNTITLED</span>
+              <span id="ev-wf-range">Range: 1976 2006 (31 obs)</span>
+            </div>
+            <div class="eviews-items-grid" id="ev-items-grid">
+              <button type="button" class="eviews-item" onclick="inspectEvItem('c')">
+                <span class="eviews-icon-badge is-coef">β</span><span>c</span>
+              </button>
+              <button type="button" class="eviews-item" onclick="inspectEvItem('resid')">
+                <span class="eviews-icon-badge is-series">S</span><span>resid</span>
+              </button>
+            </div>
+            <div id="ev-inspector-panel" style="padding: var(--space-md); border-top: 1px solid var(--outline-variant); background: var(--background); direction: rtl; text-align: right; font-family: var(--font-body); font-size: 0.9rem;">
+              اضغط على <strong>OK</strong> لإنشاء ملف العمل، ثم جرّب الضغط على أيقونة <span class="en-term">c</span> أو <span class="en-term">resid</span> أو استيراد البيانات من قائمة <span class="en-term">Quick / Empty Group</span> أعلاه.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULE 4: MICROSOFT OFFICE (EXCEL & POWERPOINT)
+       ========================================================= -->
+  <section id="sec-4" class="module-section">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="dossier-pill">المحور 04</span>
+        <span class="dossier-meta">تطبيقات <span class="en-term">Microsoft Office</span> (<span class="en-term">Excel &amp; PowerPoint</span>)</span>
+      </div>
+      <span class="tag-chip is-secondary">المهارات المكتبية والتطبيقية</span>
+    </div>
+
+    <div>
+      <h2 class="section-heading">إدارة الجداول والمعادلات في <span class="en-term">Excel</span> وبناء العروض التفاعلية في <span class="en-term">PowerPoint</span></h2>
+      <p class="section-lead">
+        أداتان لا غنى عنهما لطالب التجارة: إعداد البيانات المالية والاقتصادية وحمايتها في <span class="en-term">Excel</span>، ثم عرض النتائج احترافياً عبر الشرائح والارتباطات التشعبية.
+      </p>
+    </div>
+
+    <!-- Concept Cards Row 4 -->
+    <div class="split-grid">
+      <!-- Excel Card -->
+      <article class="figure-card card-wrapper reveal-block" data-concept-card="excel">
+        <div class="concept-header">
+          <h3 class="concept-title">أساسيات <span class="en-term">Microsoft Excel</span></h3>
+          <div class="depth-toggle">
+            <button type="button" class="depth-btn is-active" data-mode="simple" onclick="setCardDepth('excel','simple')">مبسط</button>
+            <button type="button" class="depth-btn" data-mode="detailed" onclick="setCardDepth('excel','detailed')">مفصل</button>
+          </div>
+        </div>
+        <div class="depth-panel" data-depth="simple">
+          <div class="simple-summary">
+            ملف <span class="en-term">Excel</span> يسمى مصنفاً (<span class="en-term">Workbook</span>) يضم أوراق عمل (<span class="en-term">Worksheets</span>) مكونة من خلايا (<span class="en-term">Cells</span>)، وتُكتب المعادلات في شريط الصيغة (<span class="en-term">Formula Bar</span>) مع إمكانية حماية الورقة (<span class="en-term">Protection</span>).
+          </div>
+        </div>
+        <div class="depth-panel detailed-body" data-depth="detailed" hidden>
+          <ul>
+            <li><strong><span class="en-term">Workbook &amp; Worksheet</span>:</strong> المصنف هو الملف الكامل، ويحتوي على أوراق عمل مقسمة إلى أعمدة (<span class="en-term">A, B, C</span>) وصفوف (<span class="en-term">1, 2, 3</span>).</li>
+            <li><strong><span class="en-term">Cells &amp; Formula Bar</span>:</strong> الخلية هي تقاطع العمود والصف (مثل <span class="en-term">B2</span>)، ويعرض شريط الصيغة المعادلات التي تبدأ بـ <span class="en-term">=</span> مثل <span class="en-term">=SUM(B2:B5)</span> و<span class="en-term">=AVERAGE(...)</span>.</li>
+            <li><strong><span class="en-term">Protection</span>:</strong> حماية الورقة لمنع تعديل المعادلات الهامة دون إذن، وحماية المصنف لمنع حذف الأوراق أو إضافتها.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PowerPoint Card -->
+      <article class="figure-card card-wrapper reveal-block" data-concept-card="ppt">
+        <div class="concept-header">
+          <h3 class="concept-title">أساسيات <span class="en-term">Microsoft PowerPoint</span></h3>
+          <div class="depth-toggle">
+            <button type="button" class="depth-btn is-active" data-mode="simple" onclick="setCardDepth('ppt','simple')">مبسط</button>
+            <button type="button" class="depth-btn" data-mode="detailed" onclick="setCardDepth('ppt','detailed')">مفصل</button>
+          </div>
+        </div>
+        <div class="depth-panel" data-depth="simple">
+          <div class="simple-summary">
+            يعتمد العرض التقديمي على شرائح (<span class="en-term">Slides</span>) متناسقة التصميم (<span class="en-term">Design</span>) مدعومة بحركات (<span class="en-term">Animation</span>) وارتباطات تشعبية (<span class="en-term">Hyperlinks</span>) للتنقل السريع.
+          </div>
+        </div>
+        <div class="depth-panel detailed-body" data-depth="detailed" hidden>
+          <ul>
+            <li><strong><span class="en-term">Slides &amp; Design</span>:</strong> تنويع تخطيط الشرائح (عنوان، مقارنة، رسم بياني) وتوحيد لوحة الألوان والخطوط لسهولة القراءة.</li>
+            <li><strong><span class="en-term">Animation</span>:</strong> تحريك النصوص والأشكال لإبراز الأفكار تدريجياً دون تشتيت الجمهور.</li>
+            <li><strong><span class="en-term">Hyperlinks</span>:</strong> تحويل أي نص أو زر إلى رابط ينقل العارض فوراً إلى شريحة أخرى داخل العرض أو إلى ملف خارجي.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Interactive Simulator 4A: Excel Interactive Grid -->
+    <div class="sim-card reveal-block">
+      <div class="concept-header">
+        <div>
+          <span class="sim-badge"><i class="ph ph-table" aria-hidden="true"></i> محاكي تفاعلي 04-أ</span>
+          <h3 class="concept-title" style="margin-top: var(--space-xs);">محاكي جدول <span class="en-term">Excel</span> التفاعلي (المعادلات + حماية الورقة)</h3>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="markModuleVisited('sim4')">
+          <i class="ph ph-check-circle" aria-hidden="true"></i> تسجيل إتمام التجربة
+        </button>
+      </div>
+
+      <div class="excel-shell">
+        <div class="excel-ribbon">
+          <div class="toolbar-group">
+            <strong>Workbook: Damietta_Commerce_Sales.xlsx</strong>
+            <span style="font-size: var(--label-size); opacity: 0.9;">| Sheet: Q1_Results</span>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-accent" style="min-height: 36px; padding: 2px var(--space-sm); font-size: var(--label-size);" onclick="toggleExcelProtect()" id="excel-protect-btn">
+              <i class="ph ph-lock-open" aria-hidden="true"></i> تفعيل Protection (حماية الورقة)
+            </button>
+            <button type="button" class="btn btn-secondary" style="min-height: 36px; padding: 2px var(--space-sm); font-size: var(--label-size);" onclick="resetExcelSheet()">إعادة القيم</button>
+          </div>
+        </div>
+
+        <div class="excel-formula-bar">
+          <div class="excel-name-box" id="excel-name-box">D2</div>
+          <div class="excel-fx">fx</div>
+          <input id="excel-formula-input" class="field-input" style="min-height: 36px;" value="=B2-C2" aria-label="شريط الصيغة Formula Bar" onkeydown="if(event.key==='Enter') applyExcelFormula()">
+        </div>
+
+        <div class="toolbar-group" style="padding: var(--space-xs) var(--space-sm); background: var(--surface-container-low); border-bottom: 1px solid var(--outline-variant); direction: rtl;">
+          <span class="toolbar-label">إدخال سريع في الخلية المختارة:</span>
+          <button type="button" class="step-pill" onclick="applyQuickExcelOp('apply')">تطبيق الصيغة (Enter)</button>
+          <button type="button" class="step-pill" onclick="applyQuickExcelOp('sum')">=SUM(B2:B5)</button>
+          <button type="button" class="step-pill" onclick="applyQuickExcelOp('avg')">=AVERAGE(B2:B5)</button>
+          <button type="button" class="step-pill" onclick="applyQuickExcelOp('max')">=MAX(D2:D5)</button>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="excel-grid-table" aria-label="جدول Excel تفاعلي">
+            <thead>
+              <tr>
+                <th style="width: 42px;">#</th>
+                <th>A (البند)</th>
+                <th>B (الإيرادات)</th>
+                <th>C (التكاليف)</th>
+                <th>D (صافي الربح)</th>
+              </tr>
+            </thead>
+            <tbody id="excel-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="excel-status-msg" class="status-alert is-positive">
+        اختر أي خلية (مثل B2 أو D6) ثم عدّل الرقم أو اكتب صيغة تبدأ بـ <span class="en-term">=</span> في شريط <span class="en-term">Formula Bar</span> واضغط Enter.
+      </div>
+    </div>
+
+    <!-- Interactive Simulator 4B: PowerPoint Viewer with Design, Animation & Hyperlinks -->
+    <div class="sim-card reveal-block">
+      <div class="concept-header">
+        <div>
+          <span class="sim-badge"><i class="ph ph-presentation-chart" aria-hidden="true"></i> محاكي تفاعلي 04-ب</span>
+          <h3 class="concept-title" style="margin-top: var(--space-xs);">محاكي عارض <span class="en-term">PowerPoint</span> (<span class="en-term">Slides · Design · Animation · Hyperlinks</span>)</h3>
+        </div>
+        <div class="controls-row">
+          <div class="field-group" style="min-width: 145px;">
+            <label class="field-label" for="ppt-design-select">نسق التصميم (Design)</label>
+            <select id="ppt-design-select" class="field-select" onchange="updatePptStyle()">
+              <option value="stone">كلاسيكي فاتح</option>
+              <option value="navy">بترولي رسمي</option>
+              <option value="gold">ذهبي تجاري</option>
+            </select>
+          </div>
+          <div class="field-group" style="min-width: 145px;">
+            <label class="field-label" for="ppt-anim-select">حركة الانتقال (Animation)</label>
+            <select id="ppt-anim-select" class="field-select" onchange="replayPptAnim()">
+              <option value="fade">تلاشي (Fade)</option>
+              <option value="slide">انزلاق (Slide)</option>
+              <option value="zoom">تكبير (Zoom)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="ppt-shell">
+        <div class="ppt-ribbon">
+          <strong>PowerPoint Slide Deck — العرض التقديمي للمادة</strong>
+          <span id="ppt-slide-indicator" style="font-size: var(--label-size);">الشريحة 1 من 4</span>
+        </div>
+        <div class="ppt-workspace">
+          <div class="ppt-thumbs" role="tablist" aria-label="شرائح العرض التقديمي">
+            <button type="button" class="ppt-thumb is-active" data-slide="0" onclick="goPptSlide(0)">1. الفهرس التفاعلي</button>
+            <button type="button" class="ppt-thumb" data-slide="1" onclick="goPptSlide(1)">2. الاقتصاد الرقمي</button>
+            <button type="button" class="ppt-thumb" data-slide="2" onclick="goPptSlide(2)">3. التجارة الإلكترونية</button>
+            <button type="button" class="ppt-thumb" data-slide="3" onclick="goPptSlide(3)">4. خلاصة E-Views</button>
+          </div>
+          <div class="ppt-stage ppt-anim-fade" id="ppt-stage">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES FOOTER -->
+  <footer class="site-footer">
+    <div>
+      <strong>المصادر العلمية المعتمدة:</strong> كتاب «تطبيقات اقتصادية وإدارية باستخدام الحاسب الآلي — الجزء الأول» (أ.م.د. فاطمة نسيم عبد الفتاح ود. ياسمين الخضري، قسم الاقتصاد، كلية التجارة، جامعة دمياط، سبتمبر 2023)، وكتاب «الحاسب الآلي — جزء الإدارة: الإنترنت والأعمال الإلكترونية وبناء المواقع».
+    </div>
+    <div class="tabular-num">كلية التجارة — جامعة دمياط · الفرقة الأولى</div>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// ============================================================
+// STATE & PERSISTENCE (notebookAppApi)
+// ============================================================
+let appState = {
+  globalDepth: 'simple',
+  cardDepths: {},
+  visitedModules: [],
+  sim1: { product: 'physical', process: 'digital', agent: 'physical', device: 'ecom', tx: 'B2C', riskView: 'benefits' },
+  sim2: { domain: 'du.edu.eg', host: 'shared', traffic: 2500, rwd: true, tested: true },
+  sim3: { struct: 'dated', freq: 'Annual', start: 1976, end: 2006, obs: 31, created: false, savedName: 'UNTITLED', hasData: false },
+  ppt: { slide: 0, theme: 'stone', anim: 'fade' }
+};
+
+function saveState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+    window.notebookAppApi.setAppState(appState).catch(function() {});
+  }
+}
+
+function updateProgressUI() {
+  const total = 8;
+  const count = appState.visitedModules.length;
+  const countEl = document.getElementById('progress-count');
+  const fillEl = document.getElementById('progress-fill');
+  const barEl = document.getElementById('progress-bar-el');
+  if (countEl) countEl.textContent = count + ' / ' + total;
+  if (fillEl) fillEl.style.width = Math.min(100, Math.round((count / total) * 100)) + '%';
+  if (barEl) barEl.setAttribute('aria-valuenow', String(count));
+}
+
+function markModuleVisited(key) {
+  if (appState.visitedModules.indexOf(key) === -1) {
+    appState.visitedModules.push(key);
+    updateProgressUI();
+    saveState();
+  }
+}
+
+// ============================================================
+// GLOBAL & PER-CARD SIMPLIFIED / DETAILED TOGGLE
+// ============================================================
+function setGlobalDepth(mode) {
+  appState.globalDepth = mode;
+  const simpleBtn = document.getElementById('global-simple-btn');
+  const detailBtn = document.getElementById('global-detail-btn');
+  if (simpleBtn) {
+    simpleBtn.classList.toggle('is-active', mode === 'simple');
+    simpleBtn.setAttribute('aria-pressed', String(mode === 'simple'));
+  }
+  if (detailBtn) {
+    detailBtn.classList.toggle('is-active', mode === 'detailed');
+    detailBtn.setAttribute('aria-pressed', String(mode === 'detailed'));
+  }
+  const cards = document.querySelectorAll('[data-concept-card]');
+  for (let i = 0; i < cards.length; i++) {
+    const id = cards[i].getAttribute('data-concept-card');
+    setCardDepth(id, mode, true);
+  }
+  markModuleVisited('depth_toggle');
+  saveState();
+}
+
+function setCardDepth(cardId, mode, skipSave) {
+  const card = document.querySelector(`[data-concept-card="${cardId}"]`);
+  if (!card) return;
+  appState.cardDepths[cardId] = mode;
+
+  const btns = card.querySelectorAll('.depth-btn');
+  for (let i = 0; i < btns.length; i++) {
+    const isMatch = btns[i].getAttribute('data-mode') === mode;
+    btns[i].classList.toggle('is-active', isMatch);
+  }
+  const simplePanel = card.querySelector('[data-depth="simple"]');
+  const detailPanel = card.querySelector('[data-depth="detailed"]');
+  if (simplePanel) simplePanel.hidden = (mode !== 'simple');
+  if (detailPanel) detailPanel.hidden = (mode !== 'detailed');
+
+  if (!skipSave) {
+    markModuleVisited('card_' + cardId);
+    saveState();
+  }
+}
+
+// ============================================================
+// ANIMATION 1: INTERNET / INTRANET / EXTRANET
+// ============================================================
+let netStep = 0;
+let netTimer = null;
+const netCaptions = [
+  `الخطوة 1: يبدأ المستخدم أو الموظف بإرسال طلب عبر المتصفح باستخدام لغة <span class="en-term">HTML</span> وبروتوكول <span class="en-term">HTTP</span>.`,
+  `الخطوة 2: تفحص بوابة التحقق وجدار الحماية (<span class="en-term">Firewall</span>) هوية المستخدم وكلمة المرور لمنع المتطفلين.`,
+  `الخطوة 3: تُوجَّه الحزمة حسب الصلاحية: للجمهور (<span class="en-term">Internet</span>) أو للموظفين فقط (<span class="en-term">Intranet</span>) أو للشركاء والموردين (<span class="en-term">Extranet</span>).`,
+  `الخطوة 4: تصل البيانات بأمان وتُفتح قناة التبادل الفوري للمعلومات أو الصفقات التجارية.`
+];
+
+function setNetStep(step) {
+  netStep = step;
+  const pills = document.querySelectorAll('[data-net-step]');
+  for (let i = 0; i < pills.length; i++) {
+    pills[i].classList.toggle('is-active', Number(pills[i].getAttribute('data-net-step')) === step);
+  }
+  const packet = document.getElementById('net-packet');
+  const gateStatus = document.getElementById('net-gate-status');
+  const l1 = document.getElementById('net-line-1');
+  const lPub = document.getElementById('net-line-pub');
+  const lIntra = document.getElementById('net-line-intra');
+  const lExtra = document.getElementById('net-line-extra');
+  const cap = document.getElementById('net-anim-caption');
+
+  if (packet) {
+    if (step === 0) packet.style.transform = 'translate(0px, 0px)';
+    if (step === 1) packet.style.transform = 'translate(185px, 0px)';
+    if (step === 2) packet.style.transform = 'translate(340px, 0px)';
+    if (step === 3) packet.style.transform = 'translate(450px, 0px)';
+  }
+  if (gateStatus) {
+    gateStatus.textContent = step === 0 ? 'جاهز للفحص' : (step === 1 ? 'فحص كلمة المرور...' : 'مصرح بالمرور');
+  }
+  if (l1) l1.setAttribute('stroke-opacity', step >= 1 ? '1' : '0.2');
+  if (lPub) lPub.setAttribute('stroke-opacity', step >= 2 ? '0.9' : '0.15');
+  if (lIntra) lIntra.setAttribute('stroke-opacity', step >= 2 ? '0.9' : '0.15');
+  if (lExtra) lExtra.setAttribute('stroke-opacity', step >= 2 ? '0.9' : '0.15');
+  if (cap) cap.innerHTML = netCaptions[step];
+}
+
+function nextNetStep() {
+  setNetStep((netStep + 1) % netCaptions.length);
+  markModuleVisited('anim1');
+}
+
+function toggleNetAnim() {
+  const btn = document.getElementById('net-anim-play');
+  if (netTimer) {
+    clearInterval(netTimer);
+    netTimer = null;
+    if (btn) btn.innerHTML = `<i class="ph ph-play" aria-hidden="true"></i> تشغيل تلقائي`;
+  } else {
+    markModuleVisited('anim1');
+    if (btn) btn.innerHTML = `<i class="ph ph-pause" aria-hidden="true"></i> إيقاف مؤقت`;
+    netTimer = setInterval(function() {
+      setNetStep((netStep + 1) % netCaptions.length);
+    }, 1600);
+  }
+}
+
+// ============================================================
+// SIMULATOR 1: BIZ MODEL, MATRIX & BENEFITS/RISKS
+// ============================================================
+const txDescriptions = {
+  B2C: { title: `من الشركات إلى المستهلكين (B2C)`, ex: `بيع السلع والخدمات من متاجر إلكترونية مباشرة للأفراد عبر الإنترنت.`, net: `Internet` },
+  B2B: { title: `بين الشركات وبعضها (B2B)`, ex: `توريد الخامات والصفقات بين المصانع وتجار الجملة؛ وتمثل أكبر حجم إيرادات في التجارة الإلكترونية.`, net: `Extranet / Internet` },
+  C2C: { title: `بين المستهلكين وبعضهم (C2C)`, ex: `بيع الأفراد مباشرة لأفراد آخرين عبر منصات المزادات أو الإعلانات المبوبة.`, net: `Internet` },
+  C2B: { title: `من المستهلكين إلى الشركات (C2B)`, ex: `تقديم المستهلكين عروض أسعار أو خدمات (مثل العمل الحر أو تقييمات مدفوعة) للشركات.`, net: `Internet` },
+  B2G: { title: `من الشركات إلى الحكومة (B2G)`, ex: `قيام الشركات بدفع الضرائب والرسوم إلكترونياً أو توريد أجهزة للمؤسسات الحكومية.`, net: `Extranet / Internet` },
+  G2B: { title: `من الحكومة إلى الشركات (G2B)`, ex: `توفير الحكومة للنماذج الإلكترونية ونسب الضرائب وتراخيص الأنشطة التجارية على مواقعها.`, net: `Internet` },
+  G2C: { title: `من الحكومة إلى المستهلكين (G2C)`, ex: `تقديم الخدمات والمعلومات للمواطنين مثل تنسيق الكليات أو استخراج الشهادات ودفع الفواتير.`, net: `Internet` },
+  C2G: { title: `من المستهلكين إلى الحكومة (C2G)`, ex: `سداد المواطن الفرد لضريبة الدخل أو تجديد الترخيص ورسوم المستندات عبر الإنترنت.`, net: `Internet` },
+  G2G: { title: `بين الأجهزة الحكومية وبعضها (G2G)`, ex: `التنسيق وتبادل البيانات إلكترونياً بين الوزارات والإدارات لتحقيق الحكومة الإلكترونية.`, net: `Intranet / Extranet` },
+  E2E: { title: `من موظف إلى موظف (E2E)`, ex: `تفاعل الموظفين وتبادل المهام والخدمات الداخلية عبر الشبكة الداخلية للشركة.`, net: `Intranet` }
+};
+
+function selectTxModel(code) {
+  appState.sim1.tx = code;
+  const btns = document.querySelectorAll('.matrix-btn');
+  for (let i = 0; i < btns.length; i++) {
+    btns[i].classList.toggle('is-active', btns[i].getAttribute('data-tx') === code);
+  }
+  updateBizSimulator();
+  markModuleVisited('sim1');
+}
+
+function updateBizSimulator() {
+  const prodEl = document.getElementById('sim1-product');
+  const procEl = document.getElementById('sim1-process');
+  const agentEl = document.getElementById('sim1-agent');
+  const devEl = document.getElementById('sim1-device');
+  if (!prodEl || !procEl || !agentEl || !devEl) return;
+
+  const prod = prodEl.value;
+  const proc = procEl.value;
+  const agent = agentEl.value;
+  const dev = devEl.value;
+
+  appState.sim1.product = prod;
+  appState.sim1.process = proc;
+  appState.sim1.agent = agent;
+  appState.sim1.device = dev;
+
+  let firmLabel = 'Click and Brick';
+  let advice = 'منظمة هجينة (Click and Brick): تحتفظ بوجود مادي مع تفعيل قنوات رقمية لخفض التكاليف وتوسيع السوق.';
+  if (prod === 'physical' && proc === 'physical' && agent === 'physical') {
+    firmLabel = 'Brick and Mortar';
+    advice = 'شركة تقليدية بالكامل (Brick and Mortar): لا تعتمد على الإنترنت وتتقيد بحدود المكان والزمان مع ارتفاع تكلفة الدخول.';
+  } else if (prod === 'digital' && proc === 'digital' && agent === 'virtual') {
+    firmLabel = 'شركة رقمية بالكامل';
+    advice = 'منظمة افتراضية رقمية بالكامل: جميع الأبعاد الثلاثة رقمية، مما يحقق تزايد العوائد وتكلفة نسخة إضافية تقترب من الصفر.';
+  }
+
+  let scopeLabel = 'E-Commerce';
+  if (dev === 'ebiz') scopeLabel = 'E-Business';
+  if (dev === 'mcom') scopeLabel = 'M-Commerce';
+
+  const txInfo = txDescriptions[appState.sim1.tx] || txDescriptions.B2C;
+
+  const firmOut = document.getElementById('sim1-firm-type');
+  const scopeOut = document.getElementById('sim1-scope-type');
+  const netOut = document.getElementById('sim1-net-type');
+  const txOut = document.getElementById('sim1-tx-detail');
+  const advOut = document.getElementById('sim1-firm-advice');
+
+  if (firmOut) firmOut.textContent = firmLabel;
+  if (scopeOut) scopeOut.textContent = scopeLabel;
+  if (netOut) netOut.textContent = txInfo.net;
+  if (txOut) txOut.innerHTML = `<strong>نموذج المعاملة المختار: ${txInfo.title}</strong><br><span style="color: var(--on-surface-variant); font-size: 0.92rem;">مثال تطبيقي: ${txInfo.ex}</span>`;
+  if (advOut) advOut.innerHTML = `<strong>التحليل الاقتصادي والإداري:</strong> ${advice}`;
+
+  saveState();
+}
+
+function toggleRiskView(view) {
+  appState.sim1.riskView = view;
+  const bBtn = document.getElementById('comp-benefits-btn');
+  const rBtn = document.getElementById('comp-risks-btn');
+  const tBtn = document.getElementById('comp-table-btn');
+  if (bBtn) bBtn.classList.toggle('is-active', view === 'benefits');
+  if (rBtn) rBtn.classList.toggle('is-active', view === 'risks');
+  if (tBtn) tBtn.classList.toggle('is-active', view === 'trad');
+
+  const container = document.getElementById('comp-view-content');
+  if (!container) return;
+
+  if (view === 'benefits') {
+    container.innerHTML = `
+      <div class="card-grid">
+        <div class="aside-box" style="border-top-color: var(--positive);">
+          <div class="aside-title">1. الاندماج العالمي وتجاوز الحدود</div>
+          <p style="margin:0; font-size:0.9rem;">الوصول للأسواق الدولية دون قيود مكانية أو زمانية، وبناء مجتمعات ذكية تربط الحكومة والأعمال والمواطنين.</p>
+        </div>
+        <div class="aside-box" style="border-top-color: var(--positive);">
+          <div class="aside-title">2. سهولة الدخول وضغط التكلفة</div>
+          <p style="margin:0; font-size:0.9rem;">انخفاض تكلفة الدخول والخروج مقارنة بالصناعات التقليدية، ومضاعفة الحجم الكلي لأن النقرات تتحول لصفقات.</p>
+        </div>
+        <div class="aside-box" style="border-top-color: var(--positive);">
+          <div class="aside-title">3. السرعة الفائقة وجودة القرار</div>
+          <p style="margin:0; font-size:0.9rem;">منافسة بعنصر الوقت، وتوفير بيانات فورية تدعم الاستثمار الإلكتروني في أسواق المال والبنوك.</p>
+        </div>
+      </div>`;
+  } else if (view === 'risks') {
+    container.innerHTML = `
+      <div class="card-grid">
+        <div class="aside-box" style="border-top-color: var(--error);">
+          <div class="aside-title">1. الفجوة الرقمية وضعف البنية التحتية</div>
+          <p style="margin:0; font-size:0.9rem;">ارتفاع تكلفة الإنترنت مقارنة بالدخل في الدول النامية واتساع الفجوة بين الفئات القادرة رقمياً وغيرها.</p>
+        </div>
+        <div class="aside-box" style="border-top-color: var(--error);">
+          <div class="aside-title">2. أمان البيانات وانعدام الثقة</div>
+          <p style="margin:0; font-size:0.9rem;">تهديدات الخصوصية والجرائم المعلوماتية والتخوف من السداد والتصديق الإلكتروني للوثائق.</p>
+        </div>
+        <div class="aside-box" style="border-top-color: var(--error);">
+          <div class="aside-title">3. انتهاك الملكية الفكرية وهجرة العقول</div>
+          <p style="margin:0; font-size:0.9rem;">ضعف حماية حقوق البرمجيات يؤدي لهجرة المبرمجين ونقص التطوير، مما يتطلب تشريعات صارمة وتدريباً مستمراً.</p>
+        </div>
+      </div>`;
+  } else {
+    container.innerHTML = `
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>وجه المقارنة</th>
+              <th>الاقتصاد التقليدي</th>
+              <th>الاقتصاد المعرفي (الرقمي)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>رأس المال الأساسي</strong></td><td>الاستثمار في رأس المال المادي والجهد العضلي</td><td>الاستثمار في رأس المال المعرفي والجهد الفكري</td></tr>
+            <tr><td><strong>الندرة والوفرة</strong></td><td>اقتصاد ندرة: تنضب موارده بكثرة الاستخدام</td><td>اقتصاد وفرة: تزداد موارده (المعرفة) بالاستخدام</td></tr>
+            <tr><td><strong>قانون العوائد</strong></td><td>قانون تناقص الغلة (تزايد التكاليف)</td><td>قانون تزايد العوائد (انخفاض التكاليف)</td></tr>
+            <tr><td><strong>الزمان والمكان</strong></td><td>مقيد بزمان ومكان محددين</td><td>غير مقيد بزمان أو مكان</td></tr>
+            <tr><td><strong>الدولة والأعمال</strong></td><td>سيطرة وأوامر من الدولة</td><td>شراكة وتحالف وتعاون مع الأعمال</td></tr>
+          </tbody>
+        </table>
+      </div>`;
+  }
+  saveState();
+}
+
+// ============================================================
+// ANIMATION 2 & SIMULATOR 2: DNS & WEBSITE LAUNCH
+// ============================================================
+let dnsStep = 0;
+let dnsTimer = null;
+const dnsCaptions = [
+  `الخطوة 1: يكتب الطالب عنوان النطاق (<span class="en-term">du.edu.eg</span>) في شريط المتصفح لأنه أسهل تذكراً من الأرقام.`,
+  `الخطوة 2: يرسل المتصفح استعلاماً إلى خادم <span class="en-term">DNS</span> للبحث عن عنوان <span class="en-term">IP</span> المطابق.`,
+  `الخطوة 3: يعيد خادم <span class="en-term">DNS</span> العنوان الرقمي الفريد (مثلاً <span class="en-term">193.227.14.88</span>).`,
+  `الخطوة 4: يتصل المتصفح مباشرة بخادم الاستضافة (<span class="en-term">Hosting Server</span>) عبر عنوان <span class="en-term">IP</span> لطلب ملفات الموقع.`,
+  `الخطوة 5: يستجيب الخادم بملفات الموقع وتُعرض الصفحة متجاوبة (<span class="en-term">RWD</span>) على شاشة الحاسوب أو الهاتف.`
+];
+
+function setDnsStep(step) {
+  dnsStep = step;
+  const pills = document.querySelectorAll('[data-dns-step]');
+  for (let i = 0; i < pills.length; i++) {
+    pills[i].classList.toggle('is-active', Number(pills[i].getAttribute('data-dns-step')) === step);
+  }
+  const packet = document.getElementById('dns-packet');
+  const pLabel = document.getElementById('dns-packet-label');
+  const bIp = document.getElementById('dns-browser-ip');
+  const cap = document.getElementById('dns-anim-caption');
+
+  if (packet && pLabel) {
+    if (step === 0) { packet.style.transform = 'translate(0px, 0px)'; pLabel.textContent = 'اسم النطاق'; }
+    if (step === 1) { packet.style.transform = 'translate(135px, -18px)'; pLabel.textContent = 'استعلام DNS'; }
+    if (step === 2) { packet.style.transform = 'translate(0px, 16px)'; pLabel.textContent = '193.227...'; }
+    if (step === 3) { packet.style.transform = 'translate(380px, 42px)'; pLabel.textContent = 'طلب HTTP'; }
+    if (step === 4) { packet.style.transform = 'translate(40px, 42px)'; pLabel.textContent = 'صفحة RWD'; }
+  }
+  if (bIp) {
+    bIp.textContent = step >= 2 ? 'IP: 193.227.14.88' : 'IP: غير معروف بعد';
+  }
+  if (cap) cap.innerHTML = dnsCaptions[step];
+}
+
+function nextDnsStep() {
+  setDnsStep((dnsStep + 1) % dnsCaptions.length);
+  markModuleVisited('anim2');
+}
+
+function toggleDnsAnim() {
+  const btn = document.getElementById('dns-anim-play');
+  if (dnsTimer) {
+    clearInterval(dnsTimer);
+    dnsTimer = null;
+    if (btn) btn.innerHTML = `<i class="ph ph-play" aria-hidden="true"></i> تشغيل تلقائي`;
+  } else {
+    markModuleVisited('anim2');
+    if (btn) btn.innerHTML = `<i class="ph ph-pause" aria-hidden="true"></i> إيقاف مؤقت`;
+    dnsTimer = setInterval(function() {
+      setDnsStep((dnsStep + 1) % dnsCaptions.length);
+    }, 1600);
+  }
+}
+
+function setDnsPreset(val) {
+  const inp = document.getElementById('dns-input');
+  if (inp) {
+    inp.value = val;
+    runDnsLookup();
+    markModuleVisited('sim2');
+  }
+}
+
+function runDnsLookup() {
+  const inp = document.getElementById('dns-input');
+  const out = document.getElementById('dns-lookup-result');
+  if (!inp || !out) return;
+
+  const domain = (inp.value || '').trim().toLowerCase() || 'du.edu.eg';
+  appState.sim2.domain = domain;
+
+  // Deterministic pseudo-IP hash from domain string
+  let h = 42;
+  for (let i = 0; i < domain.length; i++) {
+    h = (h * 31 + domain.charCodeAt(i)) % 240;
+  }
+  const known = {
+    'du.edu.eg': '193.227.14.88',
+    'amazon.eg': '54.239.28.85',
+    'globalstore.com': '104.21.48.19'
+  };
+  const ip = known[domain] || `192.${(h % 200) + 20}.${((h * 3) % 210) + 10}.${((h * 7) % 230) + 12}`;
+  const isLocalEg = domain.endsWith('.eg');
+  const tldNote = isLocalEg
+    ? `نطاق محلي للدولة (<span class="en-term">.eg</span>): مثالي لجذب الجمهور المصري وقد يتطلب شروط تسجيل خاصة بالهيئة المحلية.`
+    : `نطاق عام (<span class="en-term">.com / .org / .net</span>): أنسب لاستهداف جمهور عالمي واسع.`;
+
+  out.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs); margin-bottom:var(--space-xs);">
+      <strong>العنوان الرقمي المُترجَم (<span class="en-term">IP</span>):</strong>
+      <span class="tag-chip is-positive tabular-num">${ip}</span>
+    </div>
+    <div style="font-size:0.9rem; color:var(--on-surface-variant);">${tldNote}</div>
+  `;
+  saveState();
+}
+
+function updateLaunchSim() {
+  const typeEl = document.getElementById('host-type');
+  const trafEl = document.getElementById('host-traffic');
+  const lblEl = document.getElementById('traffic-val-label');
+  const rwdEl = document.getElementById('chk-rwd');
+  const tstEl = document.getElementById('chk-test');
+  const out = document.getElementById('launch-sim-result');
+  if (!typeEl || !trafEl || !out) return;
+
+  const hType = typeEl.value;
+  const traffic = Number(trafEl.value);
+  const hasRwd = rwdEl ? rwdEl.checked : true;
+  const hasTest = tstEl ? tstEl.checked : true;
+
+  appState.sim2.host = hType;
+  appState.sim2.traffic = traffic;
+  appState.sim2.rwd = hasRwd;
+  appState.sim2.tested = hasTest;
+
+  if (lblEl) lblEl.textContent = traffic.toLocaleString('en-US');
+
+  let statusClass = 'is-positive';
+  let statusMsg = 'الموقع جاهز للنشر بثبات عالٍ!';
+  if (hType === 'shared' && traffic > 15000) {
+    statusClass = 'is-error';
+    statusMsg = 'تحذير: الاستضافة المشتركة لا تتحمل هذا الضغط؛ قيود RAM وCPU وBandwidth ستُبطئ الموقع. يُنصح بالترقية للاستضافة السحابية.';
+  } else if (!hasRwd || !hasTest) {
+    statusClass = 'is-warning';
+    statusMsg = 'تنبيه ما قبل النشر: تأكد من اجتياز مرحلة الاختبار وتفعيل RWD لخدمة عملاء الهواتف المحمولة.';
+  }
+
+  const spof = hType === 'cloud' ? 'لا توجد نقطة فشل واحدة (الأجهزة تتقاسم الحمل)' : 'موارد مشتركة مع مواقع أخرى';
+  const costModel = hType === 'cloud' ? 'الدفع مقابل الاستخدام (Pay-as-you-go)' : 'منخفضة ومناسبة للشركات الصغيرة والمتوسطة';
+
+  out.innerHTML = `
+    <div class="metric-row" style="margin-bottom:var(--space-sm);">
+      <div class="metric-tile">
+        <div class="metric-tile-label">الاعتمادية</div>
+        <div class="metric-tile-val" style="font-size:0.95rem;">${spof}</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-tile-label">نموذج التكلفة</div>
+        <div class="metric-tile-val" style="font-size:0.95rem;">${costModel}</div>
+      </div>
+    </div>
+    <div class="status-alert ${statusClass}">${statusMsg}</div>
+  `;
+  saveState();
+}
+
+// ============================================================
+// ANIMATION 3 & SIMULATOR 3: E-VIEWS 9 WORKFILE
+// ============================================================
+let evStep = 0;
+let evTimer = null;
+const evCaptions = [
+  `الخطوة 1: تجهيز وتفريغ بيانات المتغيرات الاقتصادية أولاً في برنامج <span class="en-term">Excel</span>.`,
+  `الخطوة 2: فتح <span class="en-term">File → New → Workfile</span> وتحديد نوع البيانات (<span class="en-term">Unstructured</span> للمقطعية أو <span class="en-term">Dated</span> للزمنية).`,
+  `الخطوة 3: فتح <span class="en-term">Quick → Empty Group</span> ولصق البيانات من <span class="en-term">Excel</span> داخل <span class="en-term">E-Views</span>.`,
+  `الخطوة 4: فحص السلاسل بـ <span class="en-term">Open → as a Group</span>، وعرض الإحصاء الوصفي <span class="en-term">Common Sample</span> والرسم البياني.`,
+  `الخطوة 5: تقدير المعادلة الاقتصادية (مثل دالة الاستهلاك) وحفظ النتائج في <span class="en-term">c</span> و<span class="en-term">resid</span>.`
+];
+
+function setEvStep(step) {
+  evStep = step;
+  const pills = document.querySelectorAll('[data-ev-step]');
+  for (let i = 0; i < pills.length; i++) {
+    pills[i].classList.toggle('is-active', Number(pills[i].getAttribute('data-ev-step')) === step);
+  }
+  for (let j = 0; j < 5; j++) {
+    const node = document.getElementById('ev-n' + j);
+    if (node) {
+      node.setAttribute('stroke', j === step ? 'var(--secondary)' : 'var(--outline-variant)');
+      node.setAttribute('fill', j === step ? 'var(--secondary-tint)' : 'var(--surface-container-low)');
+    }
+  }
+  const cap = document.getElementById('ev-anim-caption');
+  if (cap) cap.innerHTML = evCaptions[step];
+}
+
+function nextEvStep() {
+  setEvStep((evStep + 1) % evCaptions.length);
+  markModuleVisited('anim3');
+}
+
+function toggleEvAnim() {
+  const btn = document.getElementById('ev-anim-play');
+  if (evTimer) {
+    clearInterval(evTimer);
+    evTimer = null;
+    if (btn) btn.innerHTML = `<i class="ph ph-play" aria-hidden="true"></i> تشغيل تلقائي`;
+  } else {
+    markModuleVisited('anim3');
+    if (btn) btn.innerHTML = `<i class="ph ph-pause" aria-hidden="true"></i> إيقاف مؤقت`;
+    evTimer = setInterval(function() {
+      setEvStep((evStep + 1) % evCaptions.length);
+    }, 1600);
+  }
+}
+
+function toggleEviewsStructure() {
+  const sel = document.getElementById('ev-struct-type');
+  const datedBox = document.getElementById('ev-dated-fields');
+  const undatedBox = document.getElementById('ev-undated-fields');
+  if (!sel || !datedBox || !undatedBox) return;
+
+  const val = sel.value;
+  appState.sim3.struct = val;
+  datedBox.hidden = (val !== 'dated');
+  undatedBox.hidden = (val !== 'undated');
+  saveState();
+}
+
+function applyEviewsPreset(key) {
+  const sel = document.getElementById('ev-struct-type');
+  const freq = document.getElementById('ev-freq');
+  const start = document.getElementById('ev-start');
+  const end = document.getElementById('ev-end');
+  const obs = document.getElementById('ev-obs');
+  if (!sel || !freq || !start || !end || !obs) return;
+
+  if (key === 'cross') {
+    sel.value = 'undated';
+    obs.value = 31;
+  } else if (key === 'money') {
+    sel.value = 'dated';
+    freq.value = 'Annual';
+    start.value = 2006;
+    end.value = 2009;
+  } else {
+    sel.value = 'dated';
+    freq.value = 'Annual';
+    start.value = 1976;
+    end.value = 2006;
+  }
+  toggleEviewsStructure();
+  createEviewsWorkfile();
+}
+
+function createEviewsWorkfile() {
+  const sel = document.getElementById('ev-struct-type');
+  const freq = document.getElementById('ev-freq');
+  const start = document.getElementById('ev-start');
+  const end = document.getElementById('ev-end');
+  const obs = document.getElementById('ev-obs');
+  const wfRange = document.getElementById('ev-wf-range');
+  const wfTitle = document.getElementById('ev-wf-title');
+  const status = document.getElementById('ev-sim-file-status');
+  const insp = document.getElementById('ev-inspector-panel');
+
+  if (!sel || !wfRange) return;
+  appState.sim3.struct = sel.value;
+  appState.sim3.created = true;
+  appState.sim3.savedName = 'UNTITLED';
+
+  if (sel.value === 'undated') {
+    const n = Math.max(1, Number(obs ? obs.value : 31));
+    appState.sim3.obs = n;
+    wfRange.textContent = `Range: 1 ${n} (${n} obs — Unstructured)`;
+  } else {
+    const s = Number(start ? start.value : 1976);
+    const e = Math.max(s, Number(end ? end.value : 2006));
+    const f = freq ? freq.value : 'Annual';
+    appState.sim3.start = s;
+    appState.sim3.end = e;
+    appState.sim3.freq = f;
+    wfRange.textContent = `Range: ${s} ${e} (${e - s + 1} obs — ${f})`;
+  }
+  if (wfTitle) wfTitle.textContent = 'Workfile: UNTITLED';
+  if (status) status.textContent = 'Workfile Created (Unsaved)';
+  renderEvItems();
+  if (insp) {
+    insp.innerHTML = `تم إنشاء نافذة <span class="en-term">Workfile: UNTITLED</span> بنجاح لأن الملف لم يُحفظ بعد، وظهرت تلقائياً أيقونتا <strong>c</strong> و<strong>resid</strong>. جرب الآن لصق بيانات <span class="en-term">Excel</span> من شريط القوائم!`;
+  }
+  markModuleVisited('sim3');
+  saveState();
+}
+
+function saveEviewsWorkfile() {
+  appState.sim3.savedName = (appState.sim3.start === 2006 && appState.sim3.end === 2009) ? 'money_demand.wf1' : 'egypt_consumption.wf1';
+  const wfTitle = document.getElementById('ev-wf-title');
+  const status = document.getElementById('ev-sim-file-status');
+  if (wfTitle) wfTitle.textContent = 'Workfile: ' + appState.sim3.savedName;
+  if (status) status.textContent = 'Saved: ' + appState.sim3.savedName;
+  saveState();
+}
+
+function renderEvItems() {
+  const grid = document.getElementById('ev-items-grid');
+  if (!grid) return;
+  let html = `
+    <button type="button" class="eviews-item" onclick="inspectEvItem('c')">
+      <span class="eviews-icon-badge is-coef">β</span><span>c</span>
+    </button>
+    <button type="button" class="eviews-item" onclick="inspectEvItem('resid')">
+      <span class="eviews-icon-badge is-series">S</span><span>resid</span>
+    </button>
+  `;
+  if (appState.sim3.hasData) {
+    const vars = (appState.sim3.start === 2006 && appState.sim3.end === 2009)
+      ? ['GDP', 'M1', 'R', 'CPI', 'E']
+      : ['PC', 'GDP'];
+    for (let i = 0; i < vars.length; i++) {
+      html += `
+        <button type="button" class="eviews-item" onclick="inspectEvItem('${vars[i]}')">
+          <span class="eviews-icon-badge is-series">S</span><span>${vars[i]}</span>
+        </button>`;
+    }
+  }
+  grid.innerHTML = html;
+}
+
+function inspectEvItem(name) {
+  const insp = document.getElementById('ev-inspector-panel');
+  if (!insp) return;
+  const info = {
+    c: `<strong>أيقونة c (مصفوفة/متجه المعاملات):</strong> يخزن فيها <span class="en-term">E-Views</span> القيم المقدرة لمعلمات النموذج (<span class="en-term">&beta;<sub>1</sub>, &beta;<sub>2</sub></span>) بعد تشغيل الانحدار.`,
+    resid: `<strong>أيقونة resid (سلسلة البواقي):</strong> تخزن الفروق بين القيم الفعلية والمقدرة (<span class="en-term">&mu;</span>) لاختبار دقة النموذج.`,
+    GDP: `<strong>متغير GDP:</strong> الناتج المحلي الإجمالي — جاهز للعرض كجدول أو رسم بياني أو إدخاله كمتغير مستقل.`,
+    PC: `<strong>متغير Pc:</strong> الاستهلاك الكلي — المتغير التابع في دالة الاستهلاك (<span class="en-term">1976–2006</span>).`,
+    M1: `<strong>متغير M1:</strong> عرض النقود — جزء من ملف دراسة الطلب على النقود (<span class="en-term">money demand</span>).`,
+    R: `<strong>متغير R:</strong> سعر الفائدة.`,
+    CPI: `<strong>متغير CPI:</strong> الرقم القياسي لأسعار المستهلك.`,
+    E: `<strong>متغير E:</strong> سعر الصرف.`
+  };
+  insp.innerHTML = info[name] || '';
+}
+
+function evMenuAction(action) {
+  const insp = document.getElementById('ev-inspector-panel');
+  if (!insp) return;
+  markModuleVisited('sim3');
+
+  if (action === 'new') {
+    insp.innerHTML = `اختر نوع البنية (<span class="en-term">Unstructured/Undated</span> أو <span class="en-term">Dated - regular frequency</span>) من اللوحة اليسرى ثم اضغط <strong>OK</strong>.`;
+  } else if (action === 'paste') {
+    appState.sim3.hasData = true;
+    renderEvItems();
+    insp.innerHTML = `<strong>تم اللصق عبر <span class="en-term">Quick → Empty Group</span>:</strong> أضيفت المتغيرات الاقتصادية داخل نافذة <span class="en-term">Workfile</span>. يمكنك الآن فحصها عبر <span class="en-term">Open → as a Group</span> أو حساب الإحصاء الوصفي.`;
+    saveState();
+  } else if (action === 'stats') {
+    if (!appState.sim3.hasData) {
+      appState.sim3.hasData = true;
+      renderEvItems();
+    }
+    insp.innerHTML = `
+      <strong>Descriptive Statistics (Common Sample):</strong>
+      <div class="data-table-wrap" style="margin-top: var(--space-xs); direction: ltr; text-align: left;">
+        <table class="data-table" style="text-align: left; font-size: 0.82rem;">
+          <thead><tr><th>Statistic</th><th>GDP</th><th>M1 / Pc</th></tr></thead>
+          <tbody>
+            <tr><td>Mean</td><td class="tabular-num">512.40</td><td class="tabular-num">348.15</td></tr>
+            <tr><td>Median</td><td class="tabular-num">495.80</td><td class="tabular-num">339.20</td></tr>
+            <tr><td>Std. Dev.</td><td class="tabular-num">142.65</td><td class="tabular-num">98.40</td></tr>
+          </tbody>
+        </table>
+      </div>`;
+  } else if (action === 'graph') {
+    insp.innerHTML = `
+      <strong>View → Graph (Line &amp; Symbol):</strong> تمثيل خطي لاتجاه متغير <span class="en-term">GDP</span> عبر المشاهدات:
+      <svg class="anim-svg" viewBox="0 0 360 90" style="margin-top: var(--space-xs); max-height: 90px;" aria-label="رسم خطي تجريبي لمتغير GDP في E-Views">
+        <line x1="20" y1="75" x2="340" y2="75" stroke="var(--outline-variant)" stroke-width="1"/>
+        <polyline fill="none" stroke="var(--data-1)" stroke-width="2.5" points="25,68 85,59 145,52 205,40 265,28 330,15"/>
+        <circle cx="25" cy="68" r="3" fill="var(--data-1)"/><circle cx="145" cy="52" r="3" fill="var(--data-1)"/>
+        <circle cx="265" cy="28" r="3" fill="var(--data-1)"/><circle cx="330" cy="15" r="3.5" fill="var(--data-2)"/>
+      </svg>`;
+  } else if (action === 'ols') {
+    insp.innerHTML = `
+      <strong>تقدير معادلة الاستهلاك (<span class="en-term">Pc = β₁ + β₂GDP + μ</span>):</strong>
+      <div class="math-formula" style="margin-top: var(--space-xs); font-size: 0.9rem;">Pc = 18.42 + 0.74 GDP &nbsp;|&nbsp; R² = 0.96</div>
+      <div style="margin-top: var(--space-xs); font-size: 0.85rem; color: var(--on-surface-variant);">
+        تُخزَّن المعاملات <span class="en-term">(18.42, 0.74)</span> تلقائياً داخل أيقونة <strong>c</strong> والبواقي داخل <strong>resid</strong>.
+      </div>`;
+  }
+}
+
+// ============================================================
+// SIMULATOR 4A: INTERACTIVE EXCEL
+// ============================================================
+const defaultExcelCells = {
+  A1: 'المنتج / البند', B1: 'الإيرادات', C1: 'التكاليف', D1: 'صافي الربح',
+  A2: 'برمجيات محاسبية', B2: '45000', C2: '18000', D2: '=B2-C2',
+  A3: 'استشارات رقمية', B3: '32000', C3: '11000', D3: '=B3-C3',
+  A4: 'متجر إلكتروني', B4: '58000', C4: '24000', D4: '=B4-C4',
+  A5: 'تدريب عن بُعد', B5: '25000', C5: '9000', D5: '=B5-C5',
+  A6: 'الإجمالي (SUM)', B6: '=SUM(B2:B5)', C6: '=SUM(C2:C5)', D6: '=SUM(D2:D5)'
+};
+let excelCells = Object.assign({}, defaultExcelCells);
+let selectedCell = 'D2';
+let excelProtected = false;
+
+function evalExcelCell(ref, depth) {
+  if ((depth || 0) > 6) return '#REF!';
+  const raw = String(excelCells[ref] ?? '');
+  if (!raw.startsWith('=')) {
+    const n = Number(raw);
+    return (!isNaN(n) && raw.trim() !== '') ? n : raw;
+  }
+  const expr = raw.slice(1).trim().toUpperCase();
+
+  // Range functions: SUM, AVERAGE, MAX, MIN
+  const fnMatch = expr.match(/^(SUM|AVERAGE|MAX|MIN)\(([A-D][1-6]):([A-D][1-6])\)$/);
+  if (fnMatch) {
+    const fn = fnMatch[1];
+    const startCol = fnMatch[2][0];
+    const startRow = Number(fnMatch[2].slice(1));
+    const endCol = fnMatch[3][0];
+    const endRow = Number(fnMatch[3].slice(1));
+    const cols = ['A', 'B', 'C', 'D'];
+    const c1 = cols.indexOf(startCol);
+    const c2 = cols.indexOf(endCol);
+    const vals = [];
+    for (let c = Math.min(c1, c2); c <= Math.max(c1, c2); c++) {
+      for (let r = Math.min(startRow, endRow); r <= Math.max(startRow, endRow); r++) {
+        const v = Number(evalExcelCell(cols[c] + r, (depth || 0) + 1));
+        if (!isNaN(v)) vals.push(v);
+      }
+    }
+    if (vals.length === 0) return 0;
+    if (fn === 'SUM') return vals.reduce((a, b) => a + b, 0);
+    if (fn === 'AVERAGE') return Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 100) / 100;
+    if (fn === 'MAX') return Math.max.apply(null, vals);
+    if (fn === 'MIN') return Math.min.apply(null, vals);
+  }
+
+  // Binary arithmetic: e.g. B2-C2, B2+C2, B2*2
+  const binMatch = expr.match(/^([A-D][1-6]|\d+(?:\.\d+)?)\s*([+\-*/])\s*([A-D][1-6]|\d+(?:\.\d+)?)$/);
+  if (binMatch) {
+    const left = /^[A-D][1-6]$/.test(binMatch[1]) ? Number(evalExcelCell(binMatch[1], (depth || 0) + 1)) : Number(binMatch[1]);
+    const right = /^[A-D][1-6]$/.test(binMatch[3]) ? Number(evalExcelCell(binMatch[3], (depth || 0) + 1)) : Number(binMatch[3]);
+    if (isNaN(left) || isNaN(right)) return '#VALUE!';
+    if (binMatch[2] === '+') return left + right;
+    if (binMatch[2] === '-') return left - right;
+    if (binMatch[2] === '*') return left * right;
+    if (binMatch[2] === '/') return right === 0 ? '#DIV/0!' : Math.round((left / right) * 100) / 100;
+  }
+
+  return '#ERR';
+}
+
+function renderExcelGrid() {
+  const tbody = document.getElementById('excel-tbody');
+  if (!tbody) return;
+  const cols = ['A', 'B', 'C', 'D'];
+  let html = '';
+  for (let r = 1; r <= 6; r++) {
+    html += `<tr><th>${r}</th>`;
+    for (let c = 0; c < cols.length; c++) {
+      const ref = cols[c] + r;
+      const val = evalExcelCell(ref, 0);
+      const disp = (typeof val === 'number') ? val.toLocaleString('en-US') : val;
+      const cls = ['excel-cell-btn'];
+      if (r === 1 || r === 6) cls.push('is-header-cell');
+      if (ref === selectedCell) cls.push('is-selected');
+      html += `<td><button type="button" class="${cls.join(' ')}" onclick="selectExcelCell('${ref}')">${disp}</button></td>`;
+    }
+    html += `</tr>`;
+  }
+  tbody.innerHTML = html;
+}
+
+function selectExcelCell(ref) {
+  selectedCell = ref;
+  const nb = document.getElementById('excel-name-box');
+  const fb = document.getElementById('excel-formula-input');
+  if (nb) nb.textContent = ref;
+  if (fb) fb.value = excelCells[ref] ?? '';
+  renderExcelGrid();
+}
+
+function applyExcelFormula() {
+  const fb = document.getElementById('excel-formula-input');
+  const msg = document.getElementById('excel-status-msg');
+  if (!fb) return;
+
+  if (excelProtected) {
+    if (msg) {
+      msg.className = 'status-alert is-error';
+      msg.innerHTML = `<strong>الورقة محمية (Protection Active):</strong> لا يمكن تعديل الخلية <span class="en-term">${selectedCell}</span> قبل إلغاء حماية الورقة أولاً.`;
+    }
+    return;
+  }
+
+  excelCells[selectedCell] = fb.value.trim();
+  renderExcelGrid();
+  markModuleVisited('sim4');
+  if (msg) {
+    msg.className = 'status-alert is-positive';
+    msg.innerHTML = `تم تحديث الخلية <span class="en-term">${selectedCell}</span> وإعادة حساب كل المعادلات المرتبطة تلقائياً.`;
+  }
+}
+
+function applyQuickExcelOp(op) {
+  const fb = document.getElementById('excel-formula-input');
+  if (!fb) return;
+  if (op === 'sum') fb.value = '=SUM(B2:B5)';
+  if (op === 'avg') fb.value = '=AVERAGE(B2:B5)';
+  if (op === 'max') fb.value = '=MAX(D2:D5)';
+  applyExcelFormula();
+}
+
+function toggleExcelProtect() {
+  excelProtected = !excelProtected;
+  const btn = document.getElementById('excel-protect-btn');
+  const msg = document.getElementById('excel-status-msg');
+  if (btn) {
+    btn.innerHTML = excelProtected
+      ? `<i class="ph ph-lock" aria-hidden="true"></i> إلغاء Protection (الورقة محمية)`
+      : `<i class="ph ph-lock-open" aria-hidden="true"></i> تفعيل Protection (حماية الورقة)`;
+  }
+  if (msg) {
+    msg.className = excelProtected ? 'status-alert is-warning' : 'status-alert is-positive';
+    msg.innerHTML = excelProtected
+      ? `تم تفعيل حماية الورقة (<span class="en-term">Protect Sheet</span>) — حاول تعديل أي خلية الآن لاختبار الحماية.`
+      : `تم إلغاء الحماية؛ يمكنك الآن تعديل الخلايا والصيغ بحرية.`;
+  }
+  markModuleVisited('sim4');
+}
+
+function resetExcelSheet() {
+  excelCells = Object.assign({}, defaultExcelCells);
+  excelProtected = false;
+  const btn = document.getElementById('excel-protect-btn');
+  if (btn) btn.innerHTML = `<i class="ph ph-lock-open" aria-hidden="true"></i> تفعيل Protection (حماية الورقة)`;
+  selectExcelCell('D2');
+}
+
+// ============================================================
+// SIMULATOR 4B: POWERPOINT VIEWER WITH HYPERLINKS
+// ============================================================
+const pptSlides = [
+  {
+    kicker: 'Slide 01 · الشريحة الرئيسية',
+    title: 'تطبيقات الاقتصاد الرقمي والحاسب — كلية التجارة جامعة دمياط',
+    body: 'اضغط على أي ارتباط تشعبي (<span class="en-term">Hyperlink</span>) بالأسفل للقفز الفوري إلى الشريحة المطلوبة أثناء العرض:',
+    links: [
+      { label: 'انتقل إلى الاقتصاد الرقمي ↗', target: 1 },
+      { label: 'انتقل إلى التجارة الإلكترونية ↗', target: 2 },
+      { label: 'انتقل إلى خلاصة E-Views ↗', target: 3 }
+    ]
+  },
+  {
+    kicker: 'Slide 02 · الاقتصاد الرقمي',
+    title: 'قانون الأصول الرقمية وتزايد العوائد',
+    body: 'الأصول الرقمية لا تنضب بالاستخدام؛ تكلفة النسخة الأولى مرتفعة ولكن تكلفة النسخ التالية تقترب من الصفر، مما يخلق اقتصاد وفرة غير مقيد بزمان أو مكان.',
+    links: [
+      { label: 'التالي: التجارة الإلكترونية ↗', target: 2 },
+      { label: 'العودة للفهرس (Slide 1) ↩', target: 0 }
+    ]
+  },
+  {
+    kicker: 'Slide 03 · التجارة الإلكترونية',
+    title: 'من <span class="en-term">B2C</span> و<span class="en-term">B2B</span> إلى الحكومة الإلكترونية (<span class="en-term">G2C / G2B / G2G</span>)',
+    body: 'تشمل المعاملات الإلكترونية 9 قطاعات رئيسية بالإضافة إلى شبكة الموظفين الداخلية (<span class="en-term">E2E</span>)، وتدعمها قنوات المحمول (<span class="en-term">M-Commerce</span>).',
+    links: [
+      { label: 'التالي: خلاصة E-Views ↗', target: 3 },
+      { label: 'العودة للفهرس (Slide 1) ↩', target: 0 }
+    ]
+  },
+  {
+    kicker: 'Slide 04 · القياس الاقتصادي',
+    title: 'خطوات <span class="en-term">Workfile</span> ودالة الاستهلاك في <span class="en-term">E-Views 9</span>',
+    body: 'تُفرَّغ البيانات في <span class="en-term">Excel</span> ثم تُستورد إلى <span class="en-term">E-Views</span> بعد تحديد <span class="en-term">Unstructured</span> أو <span class="en-term">Dated</span>، مع حفظ المعاملات في <span class="en-term">c</span> والبواقي في <span class="en-term">resid</span>.',
+    links: [
+      { label: 'العودة للشريحة الرئيسية (Hyperlink) ↩', target: 0 }
+    ]
+  }
+];
+
+function goPptSlide(idx) {
+  appState.ppt.slide = idx;
+  const thumbs = document.querySelectorAll('.ppt-thumb');
+  for (let i = 0; i < thumbs.length; i++) {
+    thumbs[i].classList.toggle('is-active', Number(thumbs[i].getAttribute('data-slide')) === idx);
+  }
+  const ind = document.getElementById('ppt-slide-indicator');
+  if (ind) ind.textContent = `الشريحة ${idx + 1} من ${pptSlides.length}`;
+
+  renderPptStage();
+  markModuleVisited('sim4');
+  saveState();
+}
+
+function updatePptStyle() {
+  const th = document.getElementById('ppt-design-select');
+  if (th) appState.ppt.theme = th.value;
+  renderPptStage();
+  saveState();
+}
+
+function replayPptAnim() {
+  const an = document.getElementById('ppt-anim-select');
+  if (an) appState.ppt.anim = an.value;
+  renderPptStage();
+  saveState();
+}
+
+function renderPptStage() {
+  const stage = document.getElementById('ppt-stage');
+  if (!stage) return;
+  const s = pptSlides[appState.ppt.slide] || pptSlides[0];
+  const th = appState.ppt.theme || 'stone';
+  const an = appState.ppt.anim || 'fade';
+
+  stage.className = 'ppt-stage';
+  if (th === 'navy') stage.classList.add('theme-navy');
+  if (th === 'gold') stage.classList.add('theme-gold');
+
+  // Re-trigger animation cleanly
+  void stage.offsetWidth;
+  if (an === 'fade') stage.classList.add('ppt-anim-fade');
+  if (an === 'slide') stage.classList.add('ppt-anim-slide');
+  if (an === 'zoom') stage.classList.add('ppt-anim-zoom');
+
+  let linksHtml = '';
+  for (let i = 0; i < s.links.length; i++) {
+    const lk = s.links[i];
+    linksHtml += `<button type="button" class="ppt-hyperlink" onclick="goPptSlide(${lk.target})">${lk.label}</button>`;
+  }
+
+  stage.innerHTML = `
+    <div>
+      <div style="font-size: var(--label-size); font-weight: 700; opacity: 0.85;">${s.kicker}</div>
+      <h4 style="font-family: var(--font-headline); font-size: var(--headline-size); margin: var(--space-xs) 0 var(--space-sm) 0; line-height: 1.25;">${s.title}</h4>
+      <p style="margin: 0; max-width: 58ch; line-height: 1.6;">${s.body}</p>
+    </div>
+    <div class="toolbar-group" style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+      ${linksHtml}
+    </div>
+  `;
+}
+
+// ============================================================
+// SCROLL REVEAL & INITIALIZATION
+// ============================================================
+function setupRevealObserver() {
+  const els = document.querySelectorAll('.reveal-block');
+  if (!('IntersectionObserver' in window)) {
+    for (let i = 0; i < els.length; i++) els[i].classList.add('is-visible');
+    return;
+  }
+  const obs = new IntersectionObserver(function(entries, observer) {
+    for (let i = 0; i < entries.length; i++) {
+      if (entries[i].isIntersecting) {
+        entries[i].target.classList.add('is-visible');
+        observer.unobserve(entries[i].target);
+      }
+    }
+  }, { threshold: 0.1 });
+  for (let i = 0; i < els.length; i++) obs.observe(els[i]);
+}
+
+function restoreFromState(saved) {
+  if (!saved || typeof saved !== 'object') return;
+  if (saved.globalDepth) setGlobalDepth(saved.globalDepth);
+  if (saved.cardDepths) {
+    const keys = Object.keys(saved.cardDepths);
+    for (let i = 0; i < keys.length; i++) {
+      setCardDepth(keys[i], saved.cardDepths[keys[i]], true);
+    }
+  }
+  if (Array.isArray(saved.visitedModules)) {
+    appState.visitedModules = saved.visitedModules;
+    updateProgressUI();
+  }
+  if (saved.sim1) {
+    appState.sim1 = Object.assign(appState.sim1, saved.sim1);
+    const p = document.getElementById('sim1-product');
+    const pr = document.getElementById('sim1-process');
+    const a = document.getElementById('sim1-agent');
+    const d = document.getElementById('sim1-device');
+    if (p) p.value = appState.sim1.product;
+    if (pr) pr.value = appState.sim1.process;
+    if (a) a.value = appState.sim1.agent;
+    if (d) d.value = appState.sim1.device;
+    selectTxModel(appState.sim1.tx || 'B2C');
+    toggleRiskView(appState.sim1.riskView || 'benefits');
+  }
+  if (saved.sim2) {
+    appState.sim2 = Object.assign(appState.sim2, saved.sim2);
+    const di = document.getElementById('dns-input');
+    const ht = document.getElementById('host-type');
+    const tr = document.getElementById('host-traffic');
+    const rw = document.getElementById('chk-rwd');
+    const ts = document.getElementById('chk-test');
+    if (di) di.value = appState.sim2.domain;
+    if (ht) ht.value = appState.sim2.host;
+    if (tr) tr.value = appState.sim2.traffic;
+    if (rw) rw.checked = Boolean(appState.sim2.rwd);
+    if (ts) ts.checked = Boolean(appState.sim2.tested);
+    runDnsLookup();
+    updateLaunchSim();
+  }
+  if (saved.sim3) {
+    appState.sim3 = Object.assign(appState.sim3, saved.sim3);
+    const st = document.getElementById('ev-struct-type');
+    const fq = document.getElementById('ev-freq');
+    const sr = document.getElementById('ev-start');
+    const en = document.getElementById('ev-end');
+    const ob = document.getElementById('ev-obs');
+    if (st) st.value = appState.sim3.struct || 'dated';
+    if (fq) fq.value = appState.sim3.freq || 'Annual';
+    if (sr) sr.value = appState.sim3.start || 1976;
+    if (en) en.value = appState.sim3.end || 2006;
+    if (ob) ob.value = appState.sim3.obs || 31;
+    toggleEviewsStructure();
+    if (appState.sim3.created) {
+      const prevName = appState.sim3.savedName;
+      createEviewsWorkfile();
+      if (prevName && prevName !== 'UNTITLED') {
+        appState.sim3.savedName = prevName;
+        const wfTitle = document.getElementById('ev-wf-title');
+        const status = document.getElementById('ev-sim-file-status');
+        if (wfTitle) wfTitle.textContent = 'Workfile: ' + prevName;
+        if (status) status.textContent = 'Saved: ' + prevName;
+      }
+    }
+  }
+  if (saved.ppt) {
+    appState.ppt = Object.assign(appState.ppt, saved.ppt);
+    const ds = document.getElementById('ppt-design-select');
+    const an = document.getElementById('ppt-anim-select');
+    if (ds) ds.value = appState.ppt.theme || 'stone';
+    if (an) an.value = appState.ppt.anim || 'fade';
+    goPptSlide(appState.ppt.slide || 0);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async function() {
+  setupRevealObserver();
+  setNetStep(0);
+  setDnsStep(0);
+  setEvStep(0);
+  updateBizSimulator();
+  toggleRiskView('benefits');
+  runDnsLookup();
+  updateLaunchSim();
+  toggleEviewsStructure();
+  renderEvItems();
+  selectExcelCell('D2');
+  goPptSlide(0);
+  updateProgressUI();
+
+  if (window.notebookAppApi) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved) restoreFromState(saved);
+    } catch (e) {}
+    if (typeof window.notebookAppApi.notifyAppReady === 'function') {
+      window.notebookAppApi.notifyAppReady();
+    }
+  }
+});
+</script>
+</body>
+</html>

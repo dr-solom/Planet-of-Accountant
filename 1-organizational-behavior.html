@@ -1,0 +1,3032 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>السلوك التنظيمي — دليل تفاعلي شامل في ضوء الاتجاهات الحديثة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Supporting surface & badge tokens harmonized with Briefing */
+      --badge-amber-bg: #f5e6c4;
+      --badge-pine-bg: #e3f0ea;
+      --badge-slate-bg: #e4edf1;
+      --badge-brick-bg: #fae9e7;
+      --skin-light: #f3cbb2;
+      --skin-medium: #dca483;
+      --skin-deep: #b87e5c;
+      --hair-dark: #22252a;
+      --suit-slate: #2b4c5e;
+      --suit-pine: #2b6e52;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Arabic first + Briefing editorial pair + Geist Mono) */
+      --font-headline: 'Amiri', 'Source Serif 4', serif;
+      --font-body: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Cairo', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* 3. Shared semantic, focus, type scale, spacing & motion tokens */
+      --positive: #2b6e52;
+      --warning: #b37400;
+      --focus: #1f4e5f;
+
+      --display-size: clamp(2.15rem, 1.4rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.25vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: var(--label-tracking);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: lining-nums tabular-nums;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      line-height: 1.5;
+    }
+
+    .prose-lead {
+      max-width: 68ch;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 0;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.18rem 0.48rem;
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--outline-variant);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Navigation Anchor Strip (non-sticky static flow) */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      margin-top: var(--space-md);
+    }
+
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .nav-link-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.55rem 1.05rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+      font-weight: 700;
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--badge-amber-bg);
+    }
+
+    .btn-accent-pine {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .btn-accent-pine:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+
+    /* Hero Layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .hero-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .mini-kpi {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .mini-kpi-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.55rem;
+      color: var(--secondary);
+      line-height: 1.1;
+    }
+    .mini-kpi-label {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      margin-top: 0.2rem;
+    }
+
+    /* Level Tabs */
+    .level-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .level-tab {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .level-tab:hover { background: var(--surface-container); }
+    .level-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* SVG Stage & Animations */
+    .svg-stage {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes spinGear {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinGearReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseSignal {
+      0%, 100% { opacity: 0.35; transform: scale(0.97); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+    @keyframes celebrateHop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-10px) scale(1.03); }
+      70% { transform: translateY(-3px) scale(1.01); }
+    }
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .anim-float { animation: floatSlow 3.2s var(--ease-in-out) infinite; }
+    .anim-spin { transform-origin: center; transform-box: fill-box; animation: spinGear 8s linear infinite; }
+    .anim-spin-rev { transform-origin: center; transform-box: fill-box; animation: spinGearReverse 8s linear infinite; }
+    .anim-paused { animation-play-state: paused !important; }
+    .anim-pulse { transform-origin: center; transform-box: fill-box; animation: pulseSignal 2.2s var(--ease-in-out) infinite; }
+    .anim-celebrate { animation: celebrateHop 0.7s var(--ease-out) 2; }
+    .anim-shake { animation: gentleShake 0.4s var(--ease-in-out) 2; }
+
+    /* Simulator Grids */
+    .sim-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: var(--space-md);
+    }
+
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      height: 8px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .preset-btn {
+      min-height: 38px;
+      padding: 0.35rem 0.7rem;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn:hover { background: var(--surface-container-high); }
+
+    .gauge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .gauge-tile {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .gauge-bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: 0.4rem;
+    }
+    .gauge-bar-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Chapter Deck Controls */
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: 0.35rem;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    .chapters-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .chapter-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .chapter-card.is-completed {
+      border-right: 4px solid var(--positive);
+    }
+
+    .chapter-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .chapter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      margin-bottom: var(--space-xs);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.16rem 0.55rem;
+      border-radius: var(--badge-radius);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .tag-amber { background: var(--badge-amber-bg); color: var(--tertiary); }
+    .tag-slate { background: var(--badge-slate-bg); color: var(--secondary); }
+    .tag-pine { background: var(--badge-pine-bg); color: var(--positive); }
+    .tag-brick { background: var(--badge-brick-bg); color: var(--data-4); }
+
+    .chapter-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .summary-pill-box {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.9rem;
+    }
+    .summary-pill-box strong {
+      color: var(--secondary);
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .chapter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Progressive Disclosure Panel */
+    .chapter-details {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--section-rule);
+      display: none;
+    }
+    .chapter-details.is-open {
+      display: block;
+      animation: fadeSlideDown var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-block {
+      margin-bottom: var(--space-lg);
+    }
+    .detail-block h4 {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: 0.25rem;
+    }
+    .detail-block p {
+      margin: 0 0 var(--space-sm);
+      max-width: 72ch;
+    }
+    .detail-block ul, .detail-block ol {
+      margin: 0 0 var(--space-sm);
+      padding-right: 1.35rem;
+    }
+    .detail-block li {
+      margin-bottom: 0.35rem;
+    }
+
+    .formula-box {
+      background: var(--surface-container);
+      border-right: 4px solid var(--primary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      margin: var(--space-sm) 0;
+    }
+
+    /* Editorial Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.9rem;
+    }
+    table.briefing-table th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: right;
+      padding: 0.65rem 0.75rem;
+      border-bottom: var(--section-rule);
+    }
+    table.briefing-table td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    /* Chapter Case Study Box */
+    .case-box {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .case-answer {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-right: 3px solid var(--positive);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .case-answer.is-open { display: block; }
+
+    /* Leadership Simulator */
+    .scenario-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .scenario-opt-btn {
+      text-align: right;
+      min-height: 44px;
+      padding: 0.7rem 0.95rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .scenario-opt-btn:hover { background: var(--surface-container); border-color: var(--secondary); }
+    .scenario-opt-btn.selected {
+      background: var(--badge-slate-bg);
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+
+    /* Quiz Section */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .quiz-opt {
+      text-align: right;
+      min-height: 48px;
+      padding: 0.75rem 1rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) { background: var(--surface-container); border-color: var(--outline); }
+    .quiz-opt.is-correct { background: var(--badge-pine-bg); border-color: var(--positive); color: var(--on-surface); }
+    .quiz-opt.is-wrong { background: var(--badge-brick-bg); border-color: var(--error); color: var(--on-surface); }
+
+    .feedback-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-right: 4px solid var(--secondary);
+      background: var(--surface-container);
+      margin-top: var(--space-md);
+      display: none;
+    }
+    .feedback-banner.is-visible { display: block; }
+    .feedback-banner.is-success { border-right-color: var(--positive); background: var(--badge-pine-bg); }
+    .feedback-banner.is-error { border-right-color: var(--error); background: var(--badge-brick-bg); }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--positive);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Footer */
+    footer.dossier-footer {
+      border-top: var(--section-rule);
+      padding: var(--space-lg) 0 var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid, .sim-split, .quiz-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-metrics-row, .gauge-grid, .filter-toolbar {
+        grid-template-columns: 1fr;
+      }
+      .figure-card, .chapter-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER & OPENING BRIEFING -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">ملف المقرر التفاعلي</span>
+          <span class="dossier-meta">الاتجاهات الحديثة في السلوك التنظيمي • <bdi dir="ltr">Organizational Behavior</bdi></span>
+        </div>
+        <div class="dossier-bar-group">
+          <span class="dossier-meta" id="header-progress-text">الإنجاز: 0 / 11 فصلاً</span>
+        </div>
+      </div>
+
+      <h1 class="title">السلوك التنظيمي: من الدافعية الفردية إلى الفعالية التنظيمية</h1>
+      <p class="standfirst">
+        منصة تعليمية تفاعلية متكاملة تستند إلى كتاب الدكتور أمير شوشة (كلية التجارة — جامعة دمياط، 2015)، وتغطي الفصول الأحد عشر كاملةً ومستويات التحليل الثلاثة والمحاكيات السلوكية والتطبيقات العملية.
+      </p>
+
+      <nav class="quick-nav" aria-label="أقسام المقرر">
+        <a class="nav-link-btn" href="#levels-section"><i data-lucide="layers" aria-hidden="true"></i> مستويات التحليل</a>
+        <a class="nav-link-btn" href="#motivation-lab"><i data-lucide="sliders-horizontal" aria-hidden="true"></i> محاكي الدافعية والرضا</a>
+        <a class="nav-link-btn" href="#leadership-sim"><i data-lucide="users" aria-hidden="true"></i> محاكي القيادة والصراع</a>
+        <a class="nav-link-btn" href="#chapters-section"><i data-lucide="book-open" aria-hidden="true"></i> الفصول الـ 11 الكاملة</a>
+        <a class="nav-link-btn" href="#quiz-section"><i data-lucide="award" aria-hidden="true"></i> الاختبار التفاعلي</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: THREE LEVELS OF ANALYSIS + ANIMATED WORKPLACE CHARACTERS -->
+    <section id="levels-section" aria-labelledby="levels-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">01 • الإطار المرجعي</span>
+          <span class="dossier-meta"><bdi dir="ltr">Individual • Group • Organizational Levels</bdi></span>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="figure-card">
+          <h2 id="levels-heading" class="section-title">المستويات الثلاثة للتحليل في السلوك التنظيمي</h2>
+          <p class="prose-lead">
+            يسعى علم السلوك التنظيمي (<bdi dir="ltr">Organizational Behavior</bdi>) إلى وصف وفهم والتنبؤ بسلوك الإنسان وضبطه في البيئة التنظيمية. ولتحقيق الكفاءة (<bdi dir="ltr">Efficiency</bdi>) والفعالية (<bdi dir="ltr">Effectiveness</bdi>)، تتكامل موضوعات المقرر عبر ثلاثة مستويات مترابطة:
+          </p>
+
+          <div class="level-tabs" role="tablist" aria-label="اختر مستوى التحليل">
+            <button type="button" class="level-tab active" role="tab" aria-selected="true" id="tab-lvl-individual" onclick="selectAnalysisLevel('individual')">
+              <i data-lucide="user" aria-hidden="true"></i> المستوى الفردي
+            </button>
+            <button type="button" class="level-tab" role="tab" aria-selected="false" id="tab-lvl-group" onclick="selectAnalysisLevel('group')">
+              <i data-lucide="users" aria-hidden="true"></i> المستوى الجماعي
+            </button>
+            <button type="button" class="level-tab" role="tab" aria-selected="false" id="tab-lvl-org" onclick="selectAnalysisLevel('org')">
+              <i data-lucide="building-2" aria-hidden="true"></i> المستوى التنظيمي
+            </button>
+          </div>
+
+          <div id="level-detail-panel" class="aside-box">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="hero-metrics-row">
+            <div class="mini-kpi">
+              <div class="mini-kpi-val mono-num">11</div>
+              <div class="mini-kpi-label">فصلاً علمياً كاملاً بالشرح المفصل</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="mini-kpi-val mono-num" id="kpi-completed-count">0 / 11</div>
+              <div class="mini-kpi-label">فصول تمت مراجعتها</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="mini-kpi-val mono-num" id="kpi-quiz-score">0 / 22</div>
+              <div class="mini-kpi-label">رصيد الاختبار التفاعلي</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated SVG Workplace Ecosystem -->
+        <div class="figure-card">
+          <div class="dossier-bar">
+            <span class="dossier-meta">نموذج بيئة العمل المتحرك — متزامن مع مستوى التحليل</span>
+            <span class="tag-chip tag-amber" id="scene-badge">المستوى الفردي</span>
+          </div>
+
+          <div class="svg-stage" id="hero-svg-stage">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 270" aria-hidden="true" id="workplace-ecosystem-svg">
+              <!-- Background organizational frame -->
+              <rect x="12" y="14" width="436" height="242" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <!-- Organizational Culture Roof / Arch (highlighted in org level) -->
+              <g id="svg-org-arch" opacity="0.35">
+                <path d="M 35 62 Q 230 16 425 62" fill="none" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="6 4"/>
+                <rect x="155" y="20" width="150" height="22" rx="3" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.2"/>
+                <text x="230" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">الثقافة والهيكل التنظيمي</text>
+              </g>
+
+              <!-- Synchronized Communication Gears (highlighted in group level) -->
+              <g id="svg-sync-gears" opacity="0.45">
+                <g class="anim-spin" style="transform-origin: 230px 108px;">
+                  <circle cx="230" cy="108" r="22" fill="var(--badge-slate-bg)" stroke="var(--secondary)" stroke-width="2"/>
+                  <circle cx="230" cy="108" r="7" fill="var(--secondary)"/>
+                  <rect x="227" y="81" width="6" height="7" fill="var(--secondary)"/>
+                  <rect x="227" y="128" width="6" height="7" fill="var(--secondary)"/>
+                  <rect x="203" y="105" width="7" height="6" fill="var(--secondary)"/>
+                  <rect x="250" y="105" width="7" height="6" fill="var(--secondary)"/>
+                </g>
+                <g class="anim-spin-rev" style="transform-origin: 268px 132px;">
+                  <circle cx="268" cy="132" r="15" fill="var(--badge-amber-bg)" stroke="var(--tertiary)" stroke-width="2"/>
+                  <circle cx="268" cy="132" r="5" fill="var(--tertiary)"/>
+                  <rect x="266" y="113" width="4" height="5" fill="var(--tertiary)"/>
+                  <rect x="266" y="146" width="4" height="5" fill="var(--tertiary)"/>
+                  <rect x="249" y="130" width="5" height="4" fill="var(--tertiary)"/>
+                  <rect x="282" y="130" width="5" height="4" fill="var(--tertiary)"/>
+                </g>
+                <!-- Communication flow waves -->
+                <path class="anim-pulse" d="M 148 135 Q 230 95 315 135" fill="none" stroke="var(--positive)" stroke-width="2" stroke-dasharray="4 4"/>
+              </g>
+
+              <!-- Leader Character (Left/Right side) -->
+              <g id="svg-hero-leader" class="anim-float">
+                <rect x="44" y="182" width="84" height="54" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.2"/>
+                <circle cx="86" cy="126" r="17" fill="var(--skin-medium)"/>
+                <path d="M 69 124 Q 86 105 103 124 L 101 116 Q 86 104 71 116 Z" fill="var(--hair-dark)"/>
+                <circle cx="80" cy="126" r="2" fill="var(--on-surface)"/>
+                <circle cx="92" cy="126" r="2" fill="var(--on-surface)"/>
+                <path d="M 81 134 Q 86 138 91 134" fill="none" stroke="var(--on-surface)" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M 63 182 L 66 149 Q 86 143 106 149 L 109 182 Z" fill="var(--suit-slate)"/>
+                <polygon points="86,149 82,168 86,174 90,168" fill="var(--primary-container)"/>
+                <text x="86" y="213" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">القائد التنظيمي</text>
+              </g>
+
+              <!-- Individual Employee Character (Center-Right, climbs Maslow steps) -->
+              <g id="svg-hero-employee" class="anim-float" style="animation-delay: 0.4s;">
+                <!-- Mini Maslow steps under employee -->
+                <rect x="172" y="218" width="116" height="18" rx="2" fill="var(--surface-container-high)" stroke="var(--outline-variant)"/>
+                <rect x="184" y="200" width="92" height="18" rx="2" fill="var(--badge-slate-bg)" stroke="var(--outline-variant)"/>
+                <rect x="198" y="182" width="64" height="18" rx="2" fill="var(--badge-amber-bg)" stroke="var(--outline-variant)"/>
+                <circle cx="230" cy="138" r="15" fill="var(--skin-light)"/>
+                <path d="M 215 135 Q 230 118 245 135 L 243 127 Q 230 116 217 127 Z" fill="var(--hair-dark)"/>
+                <circle cx="225" cy="138" r="1.8" fill="var(--on-surface)"/>
+                <circle cx="235" cy="138" r="1.8" fill="var(--on-surface)"/>
+                <path d="M 225 145 Q 230 149 235 145" fill="none" stroke="var(--on-surface)" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M 212 182 L 215 156 Q 230 151 245 156 L 248 182 Z" fill="var(--suit-pine)"/>
+                <text x="230" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">الموظف والدافعية</text>
+              </g>
+
+              <!-- Team Group Characters (Right) -->
+              <g id="svg-hero-team" class="anim-float" style="animation-delay: 0.8s;">
+                <rect x="330" y="182" width="96" height="54" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.2"/>
+                <!-- Member 1 -->
+                <circle cx="358" cy="136" r="13" fill="var(--skin-deep)"/>
+                <path d="M 345 134 Q 358 120 371 134 Z" fill="var(--hair-dark)"/>
+                <path d="M 344 182 L 347 153 Q 358 148 369 153 L 372 182 Z" fill="var(--secondary)"/>
+                <!-- Member 2 -->
+                <circle cx="396" cy="136" r="13" fill="var(--skin-light)"/>
+                <path d="M 383 134 Q 396 118 409 134 L 407 126 Q 396 116 385 126 Z" fill="var(--hair-dark)"/>
+                <path d="M 382 182 L 385 153 Q 396 148 407 153 L 410 182 Z" fill="var(--data-2)"/>
+                <text x="378" y="213" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">فريق العمل</text>
+              </g>
+            </svg>
+            <p class="dossier-meta" id="scene-caption" style="margin: var(--space-sm) 0 0;">
+              المستوى الفردي يفسر الدافعية، الحاجات، الرضا الوظيفي، التمكين النفسي، وإبداعية الموظف.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE MOTIVATION, SATISFACTION & MPS SIMULATOR -->
+    <section id="motivation-lab" aria-labelledby="mot-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">02 • المحاكي التفاعلي الأول</span>
+          <span class="dossier-meta"><bdi dir="ltr">Maslow • Herzberg Two-Factor • Job Characteristics MPS</bdi></span>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <h2 id="mot-heading" class="section-title">محاكي دافعية العمل والرضا الوظيفي والقدرة التحفيزية للوظيفة</h2>
+        <p class="prose-lead">
+          عدّل عوامل الوقاية (<bdi dir="ltr">Hygiene Factors</bdi>) والعوامل الدافعة وخصائص الوظيفة (<bdi dir="ltr">Job Characteristics</bdi>) لمراقبة صعود الموظف على سلم حاجات ماسلو وتغيّر مؤشر القدرة التحفيزية (<bdi dir="ltr">MPS</bdi>) والروح المعنوية والأداء في الوقت الفعلي.
+        </p>
+
+        <div class="preset-row" style="margin-top: var(--space-md);">
+          <button type="button" class="preset-btn" onclick="applyMotPreset('theoryX')">سيناريو: إدارة بنظرية X ووقاية منخفضة</button>
+          <button type="button" class="preset-btn" onclick="applyMotPreset('hygieneOnly')">سيناريو: راتب جيد وعمل روتيني بلا تمكين</button>
+          <button type="button" class="preset-btn" onclick="applyMotPreset('enriched')">سيناريو: إثراء وظيفي ونظرية Y المثالية</button>
+        </div>
+
+        <div class="sim-split">
+          <!-- Controls -->
+          <div>
+            <div class="aside-box" style="margin-bottom: var(--space-md); border-radius: var(--rounded);">
+              <strong style="color: var(--secondary); display: block; margin-bottom: var(--space-sm);">أولاً: عوامل الوقاية والبيئة (Herzberg Hygiene &amp; Environment)</strong>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="sim-salary">الراتب والأمان الوظيفي (الفسيولوجية والأمن)</label>
+                  <span class="mono-num" id="val-salary">60%</span>
+                </div>
+                <input type="range" id="sim-salary" min="1" max="100" value="60" oninput="updateMotivationSim()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="sim-env">بيئة العمل والعلاقات الإشرافية (الانتماء والوقاية)</label>
+                  <span class="mono-num" id="val-env">55%</span>
+                </div>
+                <input type="range" id="sim-env" min="1" max="100" value="55" oninput="updateMotivationSim()">
+              </div>
+
+              <div class="control-group" style="margin-bottom: 0;">
+                <div class="control-label-row">
+                  <label for="sim-ability">القدرة والمهارة المكتسبة بالتدريب (معادلة الأداء)</label>
+                  <span class="mono-num" id="val-ability">70%</span>
+                </div>
+                <input type="range" id="sim-ability" min="1" max="100" value="70" oninput="updateMotivationSim()">
+              </div>
+            </div>
+
+            <div class="aside-box" style="border-radius: var(--rounded); border-top-color: var(--secondary);">
+              <strong style="color: var(--secondary); display: block; margin-bottom: var(--space-sm);">ثانياً: العوامل الدافعة وخصائص الوظيفة (Hackman &amp; Oldham 1–7)</strong>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="sim-variety">التنوع المهاري (<bdi dir="ltr">Skill Variety</bdi>)</label>
+                  <span class="mono-num" id="val-variety">4 / 7</span>
+                </div>
+                <input type="range" id="sim-variety" min="1" max="7" value="4" oninput="updateMotivationSim()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="sim-identity">هوية المهمة (<bdi dir="ltr">Task Identity</bdi>)</label>
+                  <span class="mono-num" id="val-identity">4 / 7</span>
+                </div>
+                <input type="range" id="sim-identity" min="1" max="7" value="4" oninput="updateMotivationSim()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="sim-significance">أهمية المهمة (<bdi dir="ltr">Task Significance</bdi>)</label>
+                  <span class="mono-num" id="val-significance">5 / 7</span>
+                </div>
+                <input type="range" id="sim-significance" min="1" max="7" value="5" oninput="updateMotivationSim()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="sim-autonomy">الاستقلالية والتمكين (<bdi dir="ltr">Autonomy</bdi>)</label>
+                  <span class="mono-num" id="val-autonomy">4 / 7</span>
+                </div>
+                <input type="range" id="sim-autonomy" min="1" max="7" value="4" oninput="updateMotivationSim()">
+              </div>
+
+              <div class="control-group" style="margin-bottom: 0;">
+                <div class="control-label-row">
+                  <label for="sim-feedback">التقييم الذاتي والتقدير (<bdi dir="ltr">Feedback</bdi>)</label>
+                  <span class="mono-num" id="val-feedback">4 / 7</span>
+                </div>
+                <input type="range" id="sim-feedback" min="1" max="7" value="4" oninput="updateMotivationSim()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated Maslow Staircase + Employee Character + Live Metrics -->
+          <div>
+            <div class="svg-stage" style="min-height: 360px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+                <span class="tag-chip tag-amber" id="maslow-level-badge">المستوى 3: حاجات الانتماء</span>
+                <span class="dossier-meta" id="herzberg-status-text">توازن نسبي — قابل للتحفيز الأعلى</span>
+              </div>
+
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 285" aria-hidden="true" id="maslow-svg">
+                <!-- 5 Maslow Steps (Bottom right to top left / stair progression) -->
+                <!-- Step 1: Physiological -->
+                <rect x="20" y="230" width="420" height="42" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" id="step-bg-1"/>
+                <text x="425" y="256" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">1. الحاجات الفسيولوجية (الماء، الغذاء، الأجر الأساسي)</text>
+
+                <!-- Step 2: Safety -->
+                <rect x="55" y="184" width="350" height="42" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" id="step-bg-2"/>
+                <text x="390" y="210" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">2. حاجات الأمن (الأمان الوظيفي، التأمين الصحي)</text>
+
+                <!-- Step 3: Belonging -->
+                <rect x="95" y="138" width="270" height="42" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" id="step-bg-3"/>
+                <text x="350" y="164" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">3. حاجات الانتماء (جماعة العمل، القبول)</text>
+
+                <!-- Step 4: Esteem -->
+                <rect x="135" y="92" width="190" height="42" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" id="step-bg-4"/>
+                <text x="310" y="118" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">4. حاجات التقدير (الاحترام، المكانة)</text>
+
+                <!-- Step 5: Self-Actualization -->
+                <rect x="170" y="46" width="120" height="42" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" id="step-bg-5"/>
+                <text x="275" y="72" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">5. تأكيد الذات</text>
+
+                <!-- Animated Climbing Employee Avatar -->
+                <g id="maslow-climber" style="transition: transform 420ms var(--ease-out);">
+                  <!-- Aura ring when self-actualized -->
+                  <circle cx="52" cy="186" r="26" fill="var(--primary-container)" opacity="0" id="climber-aura"/>
+                  <!-- Body -->
+                  <path d="M 38 228 L 41 200 Q 52 195 63 200 L 66 228 Z" fill="var(--secondary)" id="climber-torso"/>
+                  <!-- Raised celebratory arms when high -->
+                  <path d="M 40 205 L 30 194" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round" id="climber-arm-l"/>
+                  <path d="M 64 205 L 74 194" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round" id="climber-arm-r"/>
+                  <!-- Head -->
+                  <circle cx="52" cy="184" r="13" fill="var(--skin-light)"/>
+                  <path d="M 39 182 Q 52 167 65 182 L 63 175 Q 52 165 41 175 Z" fill="var(--hair-dark)"/>
+                  <circle cx="47" cy="184" r="1.7" fill="var(--on-surface)"/>
+                  <circle cx="57" cy="184" r="1.7" fill="var(--on-surface)"/>
+                  <!-- Dynamic mouth path -->
+                  <path d="M 47 190 Q 52 194 57 190" fill="none" stroke="var(--on-surface)" stroke-width="1.7" stroke-linecap="round" id="climber-mouth"/>
+                </g>
+              </svg>
+
+              <p class="dossier-meta" id="maslow-interpretation" style="margin: var(--space-sm) 0 0;">
+                تفسير هيرزبرج: عوامل الوقاية تمنع عدم الرضا، بينما العوامل الدافعة وخصائص الوظيفة هي التي تصنع الرضا الحقيقي وتطلق الدافعية الداخلية.
+              </p>
+            </div>
+
+            <div class="gauge-grid">
+              <div class="gauge-tile">
+                <div class="control-label-row">
+                  <span>تجنب عدم الرضا (عوامل الوقاية)</span>
+                  <span class="mono-num" id="out-hygiene">58%</span>
+                </div>
+                <div class="gauge-bar-track">
+                  <div class="gauge-bar-fill" id="bar-hygiene" style="width: 58%; background: var(--data-1);"></div>
+                </div>
+              </div>
+
+              <div class="gauge-tile">
+                <div class="control-label-row">
+                  <span>الرضا الوظيفي والروح المعنوية</span>
+                  <span class="mono-num" id="out-satisfaction">61%</span>
+                </div>
+                <div class="gauge-bar-track">
+                  <div class="gauge-bar-fill" id="bar-satisfaction" style="width: 61%; background: var(--data-3);"></div>
+                </div>
+              </div>
+
+              <div class="gauge-tile">
+                <div class="control-label-row">
+                  <span>القدرة التحفيزية (<bdi dir="ltr">MPS</bdi> من 343)</span>
+                  <span class="mono-num" id="out-mps">69.3</span>
+                </div>
+                <div class="gauge-bar-track">
+                  <div class="gauge-bar-fill" id="bar-mps" style="width: 20%; background: var(--data-2);"></div>
+                </div>
+              </div>
+
+              <div class="gauge-tile">
+                <div class="control-label-row">
+                  <span>الأداء المتوقع (الدافع × القدرة × البيئة)</span>
+                  <span class="mono-num" id="out-perf">64%</span>
+                </div>
+                <div class="gauge-bar-track">
+                  <div class="gauge-bar-fill" id="bar-perf" style="width: 64%; background: var(--positive);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: LEADERSHIP, DECISION & CONFLICT SIMULATOR -->
+    <section id="leadership-sim" aria-labelledby="lead-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">03 • المحاكي التفاعلي الثاني</span>
+          <span class="dossier-meta"><bdi dir="ltr">Leadership Styles • Conflict &amp; Problem Response • Group Dynamics</bdi></span>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <h2 id="lead-heading" class="section-title">محاكي سيناريوهات القيادة وصنع القرار وإدارة الصراع</h2>
+        <p class="prose-lead">
+          اختر أحد المواقف التنظيمية الواقعية، ثم اتخذ قرارك القيادي لترى التحول الفوري في هيئة وسلوك القائد وتفاعل فريق العمل المتحرك واستقرار التروس التنظيمية.
+        </p>
+
+        <div class="level-tabs" style="margin-top: var(--space-md);" id="scenario-selector-tabs">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="sim-split">
+          <div>
+            <div class="aside-box" style="border-radius: var(--rounded);">
+              <span class="index-num" id="sc-index-badge">SCENARIO 01</span>
+              <h3 id="sc-title" style="margin: var(--space-xs) 0; font-family: var(--font-headline); font-size: 1.35rem;"></h3>
+              <p id="sc-desc" style="margin: 0;"></p>
+            </div>
+
+            <div class="scenario-options" id="sc-options-list">
+              <!-- Options populated by JS -->
+            </div>
+
+            <div class="feedback-banner" id="sc-feedback-box">
+              <strong id="sc-feedback-title" style="display: block; margin-bottom: 0.25rem;"></strong>
+              <p id="sc-feedback-body" style="margin: 0;"></p>
+            </div>
+          </div>
+
+          <!-- Animated Leader & Team Transformation Stage -->
+          <div class="svg-stage" style="min-height: 350px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="tag-chip tag-slate" id="lead-style-badge">في انتظار اختيارك القيادي</span>
+              <span class="dossier-meta mono-num" id="team-cohesion-metric">التوافق: --%</span>
+            </div>
+
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 265" aria-hidden="true" id="leadership-svg">
+              <rect x="10" y="10" width="440" height="245" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+
+              <!-- Connection / Conflict Line between Leader & Team -->
+              <line x1="150" y1="135" x2="290" y2="135" stroke="var(--outline-variant)" stroke-width="3" stroke-dasharray="6 4" id="lead-link-line"/>
+
+              <!-- Sync Gear in Middle -->
+              <g id="lead-gear-group" class="anim-spin" style="transform-origin: 220px 135px;">
+                <circle cx="220" cy="135" r="20" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2.5" id="lead-gear-circle"/>
+                <circle cx="220" cy="135" r="6" fill="var(--secondary)" id="lead-gear-core"/>
+                <rect x="217" y="110" width="6" height="6" fill="var(--secondary)"/>
+                <rect x="217" y="154" width="6" height="6" fill="var(--secondary)"/>
+                <rect x="195" y="132" width="6" height="6" fill="var(--secondary)"/>
+                <rect x="239" y="132" width="6" height="6" fill="var(--secondary)"/>
+              </g>
+
+              <!-- Leader Figure (Right side in RTL visual flow) -->
+              <g id="sim-leader-char">
+                <!-- Aura / Halo for Transformational or Servant -->
+                <circle cx="355" cy="126" r="52" fill="var(--primary-container)" opacity="0" id="sim-leader-aura"/>
+                <!-- Podium / Desk -->
+                <rect x="315" y="176" width="80" height="58" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+                <!-- Torso -->
+                <path d="M 332 176 L 336 140 Q 355 133 374 140 L 378 176 Z" fill="var(--suit-slate)" id="sim-leader-suit"/>
+                <!-- Head -->
+                <circle cx="355" cy="116" r="18" fill="var(--skin-medium)"/>
+                <path d="M 337 114 Q 355 95 373 114 L 370 104 Q 355 92 340 104 Z" fill="var(--hair-dark)"/>
+                <!-- Eyes & Brows -->
+                <line x1="346" y1="109" x2="352" y2="109" stroke="var(--on-surface)" stroke-width="2" id="sim-leader-brow-l"/>
+                <line x1="358" y1="109" x2="364" y2="109" stroke="var(--on-surface)" stroke-width="2" id="sim-leader-brow-r"/>
+                <circle cx="349" cy="115" r="2" fill="var(--on-surface)"/>
+                <circle cx="361" cy="115" r="2" fill="var(--on-surface)"/>
+                <path d="M 349 124 Q 355 127 361 124" fill="none" stroke="var(--on-surface)" stroke-width="1.8" stroke-linecap="round" id="sim-leader-mouth"/>
+                <!-- Status prop (Megaphone / Vision Star / Support Shield) -->
+                <g id="sim-leader-prop" opacity="0">
+                  <polygon points="355,66 359,75 368,75 361,81 363,90 355,85 347,90 349,81 342,75 351,75" fill="var(--primary-container)" stroke="var(--outline)"/>
+                </g>
+                <text x="355" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">القائد / المدير</text>
+              </g>
+
+              <!-- Team Group (Left side) -->
+              <g id="sim-team-group">
+                <rect x="30" y="176" width="128" height="58" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+                <!-- Team Member A -->
+                <circle cx="65" cy="126" r="14" fill="var(--skin-light)"/>
+                <path d="M 51 124 Q 65 109 79 124 Z" fill="var(--hair-dark)"/>
+                <path d="M 50 176 L 53 145 Q 65 140 77 145 L 80 176 Z" fill="var(--suit-pine)" id="team-a-suit"/>
+                <path d="M 60 132 Q 65 135 70 132" fill="none" stroke="var(--on-surface)" stroke-width="1.6" id="team-a-mouth"/>
+                <!-- Team Member B -->
+                <circle cx="122" cy="126" r="14" fill="var(--skin-deep)"/>
+                <path d="M 108 124 Q 122 108 136 124 L 134 116 Q 122 106 110 116 Z" fill="var(--hair-dark)"/>
+                <path d="M 107 176 L 110 145 Q 122 140 134 145 L 137 176 Z" fill="var(--secondary)" id="team-b-suit"/>
+                <path d="M 117 132 Q 122 135 127 132" fill="none" stroke="var(--on-surface)" stroke-width="1.6" id="team-b-mouth"/>
+                <text x="94" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">فريق العمل التنظيمي</text>
+              </g>
+            </svg>
+
+            <p class="dossier-meta" id="sim-scene-caption" style="margin: var(--space-sm) 0 0;">
+              اختر أحد القرارات لمحاكاة التفاعل بين القائد والتابعين (<bdi dir="ltr">LMX &amp; Group Dynamics</bdi>).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ALL 11 CHAPTERS WITH PROGRESSIVE DISCLOSURE -->
+    <section id="chapters-section" aria-labelledby="chapters-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">04 • المحتوى العلمي الكامل</span>
+          <span class="dossier-meta">الفصول الأحد عشر + التطبيقات العملية</span>
+        </div>
+        <div class="dossier-bar-group">
+          <button type="button" class="btn btn-secondary" onclick="expandAllChapters(true)">فتح جميع الفصول</button>
+          <button type="button" class="btn btn-secondary" onclick="expandAllChapters(false)">طي جميع الفصول</button>
+        </div>
+      </div>
+
+      <h2 id="chapters-heading" class="section-title">فصول كتاب «الاتجاهات الحديثة في السلوك التنظيمي»</h2>
+      <p class="prose-lead">
+        كل فصل معروض في بطاقة موجزة أنيقة؛ اضغط على زر <strong>«عرض الشرح المفصل الكامل»</strong> لقراءة المادة العلمية كاملة دون اختصار، بما في ذلك النظريات والمعادلات والجداول المقارنة والحالة التطبيقية وأسئلة الكتاب.
+      </p>
+
+      <div class="filter-toolbar" style="margin: var(--space-md) 0 var(--space-lg);">
+        <div>
+          <label for="chapter-search" class="field-label">ابحث في الفصول أو النظريات أو المصطلحات الإنجليزية</label>
+          <input type="search" id="chapter-search" class="text-input" placeholder="مثال: ماسلو، هيرزبرج، Denison، التمكين، المواطنة التنظيمية، LMX..." oninput="filterChapters()">
+        </div>
+        <div>
+          <span class="field-label">تصفية حسب مستوى التحليل</span>
+          <div class="level-tabs" style="margin-bottom: 0;">
+            <button type="button" class="level-tab active" id="flt-all" onclick="setChapterFilter('all')">الكل (11)</button>
+            <button type="button" class="level-tab" id="flt-individual" onclick="setChapterFilter('individual')">الفردي</button>
+            <button type="button" class="level-tab" id="flt-group" onclick="setChapterFilter('group')">الجماعي</button>
+            <button type="button" class="level-tab" id="flt-org" onclick="setChapterFilter('org')">التنظيمي</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapters-stack" id="chapters-container">
+        <!-- All 11 full chapters injected here -->
+      </div>
+    </section>
+
+    <!-- SECTION 5: GAMIFIED MCQ ASSESSMENT & CHARACTER CELEBRATION -->
+    <section id="quiz-section" aria-labelledby="quiz-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">05 • التقييم التطبيقي التفاعلي</span>
+          <span class="dossier-meta"><bdi dir="ltr">22 Questions • Instant Theoretical Feedback</bdi></span>
+        </div>
+        <div class="dossier-bar-group">
+          <button type="button" class="btn btn-secondary" onclick="exportProgressReport()"><i data-lucide="download" aria-hidden="true"></i> تصدير التقرير</button>
+          <button type="button" class="btn btn-secondary" id="btn-reset-quiz" onclick="handleResetQuiz(this)">إعادة ضبط الاختبار</button>
+        </div>
+      </div>
+
+      <h2 id="quiz-heading" class="section-title">بنك الأسئلة التطبيقية والاختبار التفاعلي الشامل</h2>
+      <p class="prose-lead">
+        اختبر استيعابك لجميع الفصول الأحد عشر عبر 22 سؤالاً تطبيقياً ونظرياً، مع تغذية راجعة فورية وتفاعل الشخصيات المتحركة.
+      </p>
+
+      <div class="quiz-grid" style="margin-top: var(--space-md);">
+        <div class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <span class="index-num" id="quiz-q-counter">Q 01 / 22</span>
+            <span class="tag-chip tag-slate" id="quiz-chapter-tag">الفصل الأول</span>
+          </div>
+
+          <div class="progress-track" style="margin-bottom: var(--space-md);">
+            <div class="progress-fill" id="quiz-progress-bar" style="width: 4.5%;"></div>
+          </div>
+
+          <h3 id="quiz-question-text" style="font-family: var(--font-headline); font-size: 1.3rem; margin: 0 0 var(--space-md);"></h3>
+
+          <div class="quiz-options" id="quiz-options-container">
+            <!-- Options rendered dynamically -->
+          </div>
+
+          <div class="feedback-banner" id="quiz-feedback-banner">
+            <strong id="quiz-feedback-title" style="display: block; margin-bottom: 0.25rem;"></strong>
+            <p id="quiz-feedback-text" style="margin: 0;"></p>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-md); gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="prevQuestion()">السؤال السابق</button>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuestion()">السؤال التالي</button>
+          </div>
+        </div>
+
+        <!-- Quiz Mascot Reaction & Scoreboard -->
+        <div class="figure-card">
+          <div class="dossier-bar">
+            <span class="dossier-meta">استجابة الشخصية التنظيمية</span>
+            <span class="tag-chip tag-amber mono-num" id="quiz-streak-badge">تتابع الإجابات: 0</span>
+          </div>
+
+          <div class="svg-stage" style="min-height: 240px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" aria-hidden="true" id="quiz-mascot-svg">
+              <rect x="8" y="8" width="304" height="194" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+              <!-- Celebration stars (hidden unless correct) -->
+              <g id="quiz-stars" opacity="0">
+                <polygon points="65,42 68,50 76,50 70,55 72,63 65,58 58,63 60,55 54,50 62,50" fill="var(--primary-container)"/>
+                <polygon points="255,42 258,50 266,50 260,55 262,63 255,58 248,63 250,55 244,50 252,50" fill="var(--primary-container)"/>
+                <circle cx="110" cy="36" r="4" fill="var(--positive)"/>
+                <circle cx="210" cy="36" r="4" fill="var(--secondary)"/>
+              </g>
+              <!-- Mascot Character -->
+              <g id="quiz-mascot-body">
+                <rect x="105" y="154" width="110" height="40" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+                <path d="M 134 154 L 138 116 Q 160 109 182 116 L 186 154 Z" fill="var(--secondary)"/>
+                <path d="M 138 122 L 122 138" stroke="var(--secondary)" stroke-width="5" stroke-linecap="round" id="quiz-arm-l"/>
+                <path d="M 182 122 L 198 138" stroke="var(--secondary)" stroke-width="5" stroke-linecap="round" id="quiz-arm-r"/>
+                <circle cx="160" cy="92" r="19" fill="var(--skin-medium)"/>
+                <path d="M 141 90 Q 160 70 179 90 L 176 80 Q 160 67 144 80 Z" fill="var(--hair-dark)"/>
+                <circle cx="153" cy="91" r="2.2" fill="var(--on-surface)"/>
+                <circle cx="167" cy="91" r="2.2" fill="var(--on-surface)"/>
+                <path d="M 153 100 Q 160 103 167 100" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round" id="quiz-mouth"/>
+              </g>
+              <text x="160" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)" id="quiz-mascot-label">مستعد للتحدي</text>
+            </svg>
+          </div>
+
+          <div class="aside-box" style="margin-top: var(--space-md); border-radius: var(--rounded);">
+            <div class="control-label-row">
+              <span>الدرجة الحالية</span>
+              <span class="mono-num" id="quiz-score-display">0 / 22</span>
+            </div>
+            <div class="control-label-row" style="margin-top: 0.35rem;">
+              <span>الأسئلة المجابة</span>
+              <span class="mono-num" id="quiz-answered-display">0 / 22</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="dossier-footer">
+      <strong>المصدر العلمي:</strong> كتاب «الاتجاهات الحديثة في السلوك التنظيمي» — تأليف الدكتور أمير شوشة، أستاذ إدارة الأعمال المشارك، كلية التجارة، جامعة دمياط، الطبعة الأولى 2015. صُممت هذه المنصة التعليمية التفاعلية لتغطية كافة الفصول الـ 11 والنظريات والمحاكيات التطبيقية دون اختصار.
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. STATE & DATA DEFINITIONS (Backtick template literals throughout)
+    // =========================================================================
+    var appState = {
+      activeLevel: 'individual',
+      chapterFilter: 'all',
+      searchQuery: '',
+      expandedChapters: ['ch1'],
+      completedChapters: [],
+      motSim: {
+        salary: 60,
+        env: 55,
+        ability: 70,
+        variety: 4,
+        identity: 4,
+        significance: 5,
+        autonomy: 4,
+        feedback: 4
+      },
+      activeScenarioId: 0,
+      scenarioChoices: {},
+      quiz: {
+        currentIdx: 0,
+        answers: {},
+        streak: 0
+      }
+    };
+
+    var LEVEL_DATA = {
+      individual: {
+        badge: `المستوى الفردي`,
+        title: `المستوى الفردي (<bdi dir="ltr">Individual Level</bdi>)`,
+        desc: `يركز على الفرد بوصفه حجر الأساس في المنظمة؛ فيدرس كيف تتشكل قدراته واتجاهاته، وما الذي يحرك دافعيته للعمل (<bdi dir="ltr">Motivation</bdi>)، وكيف يبني رضاه الوظيفي (<bdi dir="ltr">Job Satisfaction</bdi>) وشعوره بالتمكين النفسي، وصولاً إلى إطلاق إبداعيته الذاتية وتحسين أدائه الفردي.`,
+        chapters: `الفصول المرتبطة: الفصل 1 (المفاهيم والاتجاهات)، الفصل 2 (الدافعية)، الفصل 3 (الرضا الوظيفي)، الفصل 6 (التمكين النفسي)، الفصل 7 (المقدمات الذاتية للإبداعية)، الفصل 8 (أداء المهمة).`,
+        caption: `المستوى الفردي: يركز على الدافعية الذاتية، سلم الحاجات لماسلو، والتمكين النفسي للموظف.`
+      },
+      group: {
+        badge: `المستوى الجماعي`,
+        title: `المستوى الجماعي (<bdi dir="ltr">Group Level</bdi>)`,
+        desc: `يدرس تفاعل الأفراد داخل جماعات العمل الرسمية وغير الرسمية (<bdi dir="ltr">Group Dynamics</bdi>)، وكيفية ممارسة القيادة وتأثير القائد في تابعيه، وآليات المشاركة في صنع القرار، وتدفق الاتصالات الإدارية اللفظية وغير اللفظية، وسلوكيات المواطنة التنظيمية والإيثار والتعاون.`,
+        chapters: `الفصول المرتبطة: الفصل 5 (المشاركة في صنع القرار)، الفصل 8 (سلوكيات المواطنة وعضو الفريق)، الفصل 9 (نظريات القيادة و<bdi dir="ltr">LMX</bdi>)، الفصل 10 (الاتصال الإداري ومهاراته).`,
+        caption: `المستوى الجماعي: تتزامن تروس التنسيق وموجات الاتصال بين القائد وأعضاء الفريق.`
+      },
+      org: {
+        badge: `المستوى التنظيمي`,
+        title: `المستوى التنظيمي (<bdi dir="ltr">Organizational Level</bdi>)`,
+        desc: `يتناول المنظمة كنظام اجتماعي مفتوح (<bdi dir="ltr">Open System</bdi>) يتفاعل مع بيئته؛ فيحلل الهيكل التنظيمي (المركزي واللامركزي والمفرطح)، والثقافة التنظيمية ونموذج دينيسون (<bdi dir="ltr">Denison Model</bdi>)، ونظم التمكين والتفويض، وتحويل إبداع العاملين إلى إبداع تنظيمي، والدعم والالتزام التنظيمي ونموذج <bdi dir="ltr">JD-R</bdi>.`,
+        chapters: `الفصول المرتبطة: الفصل 1 (الهيكل ونظرية الإدارة)، الفصل 4 (الثقافة التنظيمية)، الفصل 6 (التمكين التنظيمي)، الفصل 7 (الإبداع التنظيمي)، الفصل 11 (الدعم والالتزام والتفاني ونموذج <bdi dir="ltr">JD-R</bdi>).`,
+        caption: `المستوى التنظيمي: الثقافة التنظيمية والهيكل ونظم الدعم تحيط وتوجه سلوكيات الأفراد والفرق.`
+      }
+    };
+
+    var SCENARIOS = [
+      {
+        id: 0,
+        title: `تراجع جودة الإنتاج وارتفاع غياب الموظفين في مصنع نمطي`,
+        desc: `لاحظ مشرف الإنتاج ارتفاع معدلات الغياب والتأخير وتنفيذ العاملين للمهام بالحد الأدنى فقط، رغم وجود لوائح صارمة ومراقبة لصيقة. ما الأسلوب القيادي والإداري الأنسب لمعالجة الموقف؟`,
+        options: [
+          {
+            label: `تشديد الرقابة اللصيقة وتطبيق الخصومات الفورية وفق افتراضات نظرية X والنمط الأوتوقراطي`,
+            style: `autocratic`,
+            styleName: `النمط الأوتوقراطي (نظرية X)`,
+            cohesion: 38,
+            title: `امتثال مؤقت مصحوب بمقاومة خفية`,
+            body: `وفقاً للفصل الثاني والتاسع، فإن الاعتماد الدائم على الحوافز السلبية والإشراف اللصيق يولد أجواء عدم الثقة والكراهية تجاه المدير، ويفشل في معالجة مسببات السلوك الجوهرية.`
+          },
+          {
+            label: `إشراك العاملين في تشخيص المشكلة وإعادة تصميم الوظيفة لزيادة الاستقلالية والثقة (نظرية Y والديمقراطية)`,
+            style: `democratic`,
+            styleName: `القيادة الديمقراطية (نظرية Y)`,
+            cohesion: 84,
+            title: `توافق تشاركي وتحسن في الرضا والأداء`,
+            body: `إعمال نظرية Y (ماكجريجور) ونظرية خصائص الوظيفة (هاكمان وأولدهام) يمنح العاملين مساحة للمشاركة في صنع القرار (الفصل الخامس) ويزيد من انتمائهم التنظيمي.`
+          },
+          {
+            label: `تقديم رؤية ملهمة وتحفيز العاملين على تجاوز مصالحهم الشخصية نحو التميز والابتكار (القيادة التحويلية)`,
+            style: `transformational`,
+            styleName: `القيادة التحويلية (Transformational)`,
+            cohesion: 93,
+            title: `طفرة في الحماس وسلوكيات المواطنة التنظيمية`,
+            body: `تنجح القيادة التحويلية في الارتقاء باهتمامات التابعين من الحاجات الدنيا إلى التقدير وتأكيد الذات، ما يطلق سلوكيات الدور الإضافي والمبادرة الإبداعية.`
+          }
+        ]
+      },
+      {
+        id: 1,
+        title: `تعارض وصراع تنظيمي بين إدارة المبيعات وإدارة الإنتاج`,
+        desc: `تضغط إدارة المبيعات لتسريع التسليم بمواصفات متغيرة للعملاء، بينما تتمسك إدارة الإنتاج بمعايير الجودة الصارمة والجداول الثابتة، وبدأ الطرفان في تبادل اللوم وتأجيل الحلول.`,
+        options: [
+          {
+            label: `الاستجابة السلبية أو الدفاعية: إنكار وجود أزمة وتوجيه اللوم لأحد القسمين`,
+            style: `autocratic`,
+            styleName: `استجابة سلبية / دفاعية (الفصل 5)`,
+            cohesion: 28,
+            title: `تفاقم الصراع وتعميق الفجوة بين الإدارات`,
+            body: `يشير الفصل الخامس إلى أن إنكار المشكلة (Obstructive) أو الاكتفاء بالدفاع وتبادل اللوم يحول المؤشرات البسيطة إلى أزمات تقوض كفاءة المنظمة وتزيد الضوضاء الاتصالية.`
+          },
+          {
+            label: `الاستجابة الاستيعابية والمبادرة: عقد جلسة اتصال أفقي متكافئ لتشخيص المشكلة وتكامل الأهداف`,
+            style: `democratic`,
+            styleName: `استجابة مبادرة واتصال أفقي فعال`,
+            cohesion: 88,
+            title: `تحويل الصراع إلى تنسيق وتكامل داخلي (Denison)`,
+            body: `تطبيق سمة «الاتساق الداخلي والتنسيق والتكامل» عند دينيسون (الفصل 4) مع فتح قنوات الاتصال الأفقي ومهارة الإنصات (الفصل 10) يحل المشكلة من جذورها.`
+          },
+          {
+            label: `تبني القيادة الخادمة: إزالة المعوقات وتوفير موارد إضافية وإطلاق فرق عمل مشتركة`,
+            style: `servant`,
+            styleName: `القيادة الخادمة (Servant Leadership)`,
+            cohesion: 91,
+            title: `ثقة متبادلة وتعاون تلقائي بين الإدارتين`,
+            body: `القائد الخادم يضع احتياجات فرق العمل وتمكينهم في المقام الأول (الفصل 6 و9)، ما يعزز الدعم التنظيمي المدرك (POS) ويقضي على التنافر.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: `احتراق وظيفي لموظف مبدع بسبب ارتفاع متطلبات الوظيفة`,
+        desc: `موظف متميز في قسم التطوير بدأ يعاني من الإرهاق والانسحاب النفسي نتيجة زيادة عبء العمل دون منحه صلاحيات أو تقدير كافٍ لمجهوده.`,
+        options: [
+          {
+            label: `الاعتماد على التبادل الاقتصادي الضيق والالتزام الحرفي ببطاقة الوصف الوظيفي`,
+            style: `autocratic`,
+            styleName: `مرحلة تنفيذ الدور الضيقة (LMX مبكر)`,
+            cohesion: 42,
+            title: `انطفاء الإبداعية وتراجع التفاني الوظيفي`,
+            body: `وفق نموذج موارد ومتطلبات الوظيفة JD-R (الفصل 11)، يؤدي ارتفاع المتطلبات مع غياب الموارد إلى عملية «إنهاك» تستنزف طاقات العامل وتفقده إبداعه.`
+          },
+          {
+            label: `تفعيل موارد الوظيفة: التمكين النفسي (المعنى والتأثير) وتوفير الدعم التنظيمي المدرك (POS)`,
+            style: `transformational`,
+            styleName: `تمكين ودعم تنظيمي عالٍ`,
+            cohesion: 95,
+            title: `استعادة الحيوية والتفاني الوظيفي (Work Engagement)`,
+            body: `موارد الوظيفة والدعم التنظيمي (Eisenberger) تخففان أثر عبء العمل وتنشطان العملية الدافعية، فتعود الإبداعية وسلوكيات المواطنة التنظيمية.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: `إطلاق مبادرة تحول رقمي وسط ثقافة تقليدية تخشى المخاطرة`,
+        desc: `تعتزم الإدارة تطبيق نظام عمل ذكي جديد، لكن الموظفين يقاومون التغيير خوفاً من العقاب عند الخطأ ولأن المعلومات محجوبة في المستويات العليا.`,
+        options: [
+          {
+            label: `فرض النظام بقرار فردي علوي دون شرح أو تدريب أو تفويض`,
+            style: `autocratic`,
+            styleName: `قرار فردي غير مبرمج قسري`,
+            cohesion: 31,
+            title: `مقاومة حادة وانهيار جودة التنفيذ`,
+            body: `تؤكد فصول القرار والتمكين أن القرار الفردي في الثقافات عالية التفاوت في القوة يواجه مقاومة عند التنفيذ ويكبت المبادرات.`
+          },
+          {
+            label: `بناء ثقافة موجهة بالتعلم التنظيمي والمخاطرة المحسوبة مع إتاحة المعلومات والتفويض`,
+            style: `servant`,
+            styleName: `ثقافة تعلم وتمكين وتواصل مساند`,
+            cohesion: 90,
+            title: `احتضان التغيير وتدفق الأفكار الإبداعية`,
+            body: `تجمع هذه الاستراتيجية بين بعد «التكيف والتعلم التنظيمي» عند دينيسون، و«الاتصالات المساندة» عند رايس (2006)، و«القرار بالمشاركة» لتسهيل التحول.`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. COMPLETE 11 CHAPTERS DATA (Faithful, Exhaustive, No Omissions)
+    // =========================================================================
+    var CHAPTERS_DATA = [
+      {
+        id: `ch1`,
+        num: `01`,
+        level: `individual`,
+        levelLabel: `المستوى الفردي والتنظيمي`,
+        title: `مدخل لدراسة السلوك التنظيمي`,
+        enTitle: `Introduction to Organizational Behavior`,
+        pages: `ص 11 – 28`,
+        tags: [`المفاهيم الأساسية`, `الكفاءة والفعالية`, `نظريات الإدارة`],
+        summaryCards: [
+          { k: `المفهوم المحوري`, v: `تصرفات واتجاهات الأفراد والمجموعات وتأثيرها على كفاءة وفعالية المنظمة.` },
+          { k: `معادلة الكفاءة`, v: `(الوقت القياسي ÷ الوقت المستغرق) أو قياس الأداء مقارنة بالمعيار (مثال 80%).` },
+          { k: `أبرز الرواد`, v: `تايلور (الإدارة العلمية 1911)، فورد، بيتر دراكر (MBO)، ووليام أوتشي (نظرية Z).` }
+        ],
+        detailsHtml: `
+          <div class="detail-block">
+            <h4>1. المفاهيم الأساسية ولغة السلوك التنظيمي</h4>
+            <ul>
+              <li><strong>المنظمة (<bdi dir="ltr">Organization</bdi>):</strong> نظام اجتماعي يعمل بشكل منهجي منظم لتلبية حاجات أو تحقيق أهداف جماعية بشكل مستمر، ويتسم بكونه <strong>نظاماً مفتوحاً</strong> يؤثر في بيئته ويتأثر بها.</li>
+              <li><strong>السلوك (<bdi dir="ltr">Behavior</bdi>) والمثير (<bdi dir="ltr">Stimulus</bdi>):</strong> السلوك هو استجابة فرد أو مجموعة لمثير معين؛ والمثير هو أي شيء يشجع أو يحفز القيام بنشاط (تصرف، بيئة، شخص، حدث).</li>
+              <li><strong>النشاط (<bdi dir="ltr">Activity</bdi>):</strong> هو المهمة أو مقدار العمل الذي يُؤدى لتحويل مدخلات إلى مخرجات، ويتصف بأربع خصائص: (محدد بإطار زمني، يرتبط بالتكلفة مباشرة، يرتبط بعلاقات منطقية مع أنشطة أخرى، ويستهلك موارد الفرد والمنظمة).</li>
+              <li><strong>الموارد (<bdi dir="ltr">Resources</bdi>):</strong> اقتصادياً تشمل الأرض والعمل ورأس المال، ويضيف الإداريون إليها: الطاقة البشرية والآلية، القدرات الإدارية، المعلومات، الخبرة، والوقت.</li>
+              <li><strong>السلوك الإنساني (<bdi dir="ltr">Human Behavior</bdi>) والقدرة (<bdi dir="ltr">Ability</bdi>):</strong> السلوك الإنساني هو القدرات العقلية والأنشطة الجسدية والعاطفية والاجتماعية للفرد في إطار ثقافي ومجتمعي. والقدرة هي كل ما يدعم الفرد لأداء مهمة بنجاح (مكتسبة بالتعليم والتدريب والممارسة أو فطرية كالموهبة).</li>
+              <li><strong>السلوك التنظيمي (<bdi dir="ltr">Organizational Behavior</bdi>) والاتجاهات (<bdi dir="ltr">Attitudes</bdi>):</strong> السلوك التنظيمي هو تصرفات أو اتجاهات الأفراد أو المجموعات تجاه بعضهم البعض وتجاه المنظمة ككل وتأثيراتها على كفاءة وفعالية المنظمة. والاتجاهات هي ميول الفرد الإيجابية أو السلبية نحو فكرة أو شخص أو موقف، وتؤثر على خيارات تصرفه.</li>
+            </ul>
+          </div>
+
+          <div class="detail-block">
+            <h4>2. التمييز بين الكفاءة والفعالية والإنتاجية، وبيئة العمل والوظيفة والدور</h4>
+            <div class="formula-box">
+              مثال تطبيقي للكفاءة (<bdi dir="ltr">Efficiency</bdi>): إذا كان الوقت القياسي لإنجاز مهمة 4 ساعات وأنجزها العامل في 5 ساعات، فإن نسبة كفاءته = <bdi dir="ltr">4 / 5 × 100 = 80%</bdi> (معبراً عنها بتعظيم المخرجات مقارنة بالمدخلات).
+            </div>
+            <ul>
+              <li><strong>الكفاءة (<bdi dir="ltr">Efficiency</bdi>):</strong> تحقيق أقصى منفعة ممكنة من استهلاك الموارد (فعل الشيء بطريقة صحيحة). والإنتاجية (<bdi dir="ltr">Productivity</bdi>) مقياس لكفاءة الشخص أو الآلة أو المصنع.</li>
+              <li><strong>الفعالية (<bdi dir="ltr">Effectiveness</bdi>):</strong> مدى قدرة المنظمة على تحقيق الأهداف وحل المشكلات دون النظر للموارد المستهلكة (فعل الشيء الصحيح).</li>
+              <li><strong>بيئة العمل (<bdi dir="ltr">Work Environment</bdi>):</strong> لا تقتصر على الموقع الجغرافي المادي، بل تشمل التهوية، الضوضاء، والمزايا الإضافية كرعاية الأطفال ومواقف السيارات.</li>
+              <li><strong>الوظيفة (<bdi dir="ltr">Job</bdi>) مقابل الدور (<bdi dir="ltr">Role</bdi>):</strong> الوظيفة مجموعة مهام متجانسة يؤديها العامل مقابل أجر ومزايا (عناصر الأداء فيها: معرفة ومحددة، قابلة للإنجاز، قابلة للقياس، قابلة للترتيب). أما <strong>الدور</strong> فهو السلوكيات الموصّفة أو المتوقعة من مركز وظيفي معين.</li>
+            </ul>
+          </div>
+
+          <div class="detail-block">
+            <h4>3. أهداف دراسة السلوك التنظيمي ومبرراته</h4>
+            <p>تتطلب تحديات الإدارة الحديثة (تفسير تباين حماس الموظفين، ارتفاع معدلات الغياب، تعثر الاتصالات، وارتفاع تكاليف دوران العمالة) دراسة السلوك التنظيمي بوصفه «المعرفة التي تهتم بوصف وفهم والتنبؤ بالسلوك الإنساني وضبطه في البيئة التنظيمية» لتحقيق أربعة أهداف:</p>
+            <ol>
+              <li>رصد سلوكيات العاملين وتحليلها والتعرف على مسبباتها.</li>
+              <li>التنبؤ بسلوكيات العاملين من خلال معرفة مسبباتها.</li>
+              <li>توجيه سلوكيات العاملين والتحكم فيها عبر التأثير في مسبباتها.</li>
+              <li>تأسيس علاقات بين اتجاهات العاملين وسلوكياتهم المفيدة للمنظمة.</li>
+            </ol>
+          </div>
+
+          <div class="detail-block">
+            <h4>4. نظرية الإدارة وتطورها وعلاقتها بالسلوك التنظيمي</h4>
+            <div class="table-wrap">
+              <table class="briefing-table">
+                <thead>
+                  <tr>
+                    <th>المدرسة / الرائد</th>
+                    <th>الأفكار الأساسية</th>
+                    <th>الأثر على السلوك التنظيمي</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>الهيكل التنظيمي (<bdi dir="ltr">Structure</bdi>)</strong></td>
+                    <td>هرمي، مركزي (سلطة في الإدارة العليا) أو لا مركزي (توزيع السلطة)، يعبر عنه بالخريطة التنظيمية.</td>
+                    <td>يحدد خطوط السلطة والاتصال والأدوار وتدفق المعلومات.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الإدارة العلمية — تايلور (1911)</strong></td>
+                    <td>تجزئة العمل، خطوط التجميع، دراسات الوقت والحركة، فصل التخطيط عن التنفيذ، الأجر بالإنتاج.</td>
+                    <td>تناسب المهام الروتينية، وركزت على الكفاءة المادية دون الجوانب الاجتماعية.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>فلسفة هنري فورد (<bdi dir="ltr">Ford</bdi>)</strong></td>
+                    <td>تنميط المخرجات عبر خطوط الإنتاج والتعامل مع العامل والآلة كوحدة واحدة، وتدنية التكاليف.</td>
+                    <td>طورت الإنتاج الكمي ودفعت لاحقاً لرد فعل إنساني يهتم بنفسية العامل.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الإدارة بالأهداف — دراكر (<bdi dir="ltr">MBO</bdi>)</strong></td>
+                    <td>اتفاق الرؤساء والمرؤوسين على أهداف واضحة (مرتبة، كمية، واقعية، متوافقة مع السياسات ومع بعضها) وتقييم النتائج النهائية.</td>
+                    <td>عظّمت دافعية والتزام العاملين عبر إشراكهم في التخطيط للنتائج لا المهام.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>نظرية <bdi dir="ltr">Z</bdi> — وليام أوتشي</strong></td>
+                    <td>نموذج ياباني يقوم على الأمان الوظيفي، التناوب الوظيفي، القيم العائلية والولاء، وصنع القرار بالإجماع.</td>
+                    <td>أبرزت دور الدعم والثقة والعلاقات طويلة الأمد في الالتزام الذاتي.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الكلاسيكية / السلوكية / الموقفية</strong></td>
+                    <td>الكلاسيكية حصرت الحاجات في الاقتصادية والجسدية؛ السلوكية استخدمت التحفيز النفسي؛ الموقفية أكدت أن الإدارة «حالة بحالة».</td>
+                    <td>مهّدت لظهور السلوك التنظيمي كعلم متكامل يربط الحاجات بالمواقف.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `,
+        caseQuestion: `تطبيق عملي (الفصل الأول): اشتكى مشرف إنتاج من التزام العاملين بالإجراءات شكلياً لكنهم يحققون كفاءة 80% فقط وتغيب عنهم المبادرة. قارن في تشخيصك بين الكفاءة والفعالية وبين الوظيفة والدور، وكيف تعالج فلسفة بيتر دراكر (MBO) هذه المشكلة؟`,
+        caseAnswer: `الكفاءة تتعلق بنسبة المخرجات إلى المدخلات (80% تعني هدراً في الوقت القياسي)، أما الفعالية فهي تحقيق الأهداف الكلية وحل المشكلات. والوظيفة هي المهام المحددة في الوصف الوظيفي، بينما الدور هو السلوكيات المتوقعة. بتطبيق الإدارة بالأهداف (MBO)، يشارك المشرف المرؤوسين في صياغة أهداف كمية واقعية ومتفق عليها، ويركز التقييم على النتائج النهائية وتخصيص المكافآت بناءً عليها، مما يرفع الدافعية والالتزام.`
+      },
+      {
+        id: `ch2`,
+        num: `02`,
+        level: `individual`,
+        levelLabel: `المستوى الفردي`,
+        title: `الدافعية والتحفيز`,
+        enTitle: `Motivation &amp; Incentives`,
+        pages: `ص 29 – 54`,
+        tags: [`نظرية X و Y`, `هرم ماسلو`, `الدوافع الداخلية والخارجية`],
+        summaryCards: [
+          { k: `معادلة الأداء`, v: `الأداء الوظيفي = الدافعية × القدرة × البيئة (Moorhead & Griffin, 1998).` },
+          { k: `نظريات كبرى`, v: `ماكجريجور (X و Y)، ماسلو (الحاجات الخمس)، الدوافع الإيجابية والسلبية، الداخلية والخارجية.` },
+          { k: `الفرق الجوهري`, v: `الدافع ينبع من داخل الفرد، والحافز عامل خارجي يقع أولاً ليستثير الدافع.` }
+        ],
+        detailsHtml: `
+          <div class="detail-block">
+            <h4>1. مفهوم الدافعية وعناصر الأداء</h4>
+            <p>يُشتق مصطلح <bdi dir="ltr">Motivation</bdi> من الكلمة اللاتينية <bdi dir="ltr">Movere</bdi> بمعنى «التحرك». عرفه <strong>كرايتنر (1986)</strong> بأنه العملية النفسية التي تمنح السلوك غرضاً واتجاهاً، وعرفه <strong>مورهيد وجريفين (1998)</strong> بأنه القوى التي تشجع الناس على الانخراط في سلوك معين بدلاً من بدائل أخرى.</p>
+            <div class="formula-box">
+              الأداء الوظيفي = الدافعية (يريد) × القدرة (يستطيع) × البيئة (الموارد والمعدات)
+            </div>
+            <p>وتعد <strong>الدافعية</strong> أصعب العناصر الثلاثة في الإدارة لتعقد اتجاهات البشر، بينما يمكن معالجة القدرة بالتدريب والبيئة بتوفير الموارد.</p>
+          </div>
+
+          <div class="detail-block">
+            <h4>2. نظرية <bdi dir="ltr">X</bdi> ونظرية <bdi dir="ltr">Y</bdi> (دوغلاس ماكجريجور 1960)</h4>
+            <div class="table-wrap">
+              <table class="briefing-table">
+                <thead>
+                  <tr>
+                    <th>وجه المقارنة</th>
+                    <th>نظرية <bdi dir="ltr">X</bdi> (نظرة تشاؤمية تقليدية)</th>
+                    <th>نظرية <bdi dir="ltr">Y</bdi> (نظرة إنسانية حديثة)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>النظرة للعامل</strong></td>
+                    <td>كسول بطبيعته، يكره العمل، يتجنب المسؤولية، غرضه الوحيد المال.</td>
+                    <td>طموح، يستمتع بالعمل، يمارس الرقابة والتوجيه الذاتي، وقادر على الابتكار.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الهيكل والإشراف</strong></td>
+                    <td>هيكل هرمي، نطاق إشراف ضيق، إشراف لصيق، سياسة العصا والجزرة.</td>
+                    <td>ثقة متبادلة، تفويض السلطة، تمكين العاملين، تقاسم صنع القرار.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <h4>3. نظرية الحاجات لإبراهام ماسلو (1943 / كتاب الدافعية والشخصية 1954)</h4>
+            <p>الحاجات غير المشبعة هي محركات السلوك، وتنتظم في خمسة مستويات مترابطة (رغم أن ماسلو لم يرسم الشكل الهرمي بنفسه في كتاباته):</p>
+            <ol>
+              <li><strong>الحاجات الفسيولوجية (<bdi dir="ltr">Physiological</bdi>):</strong> الهواء، الماء، الغذاء، الملبس، المأوى، والغريزة؛ وهي أول ما يجب إشباعه.</li>
+              <li><strong>حاجات الأمن (<bdi dir="ltr">Safety</bdi>):</strong> الأمن الجسدي، والأمن الوظيفي والاقتصادي (الادخار والتأمين)، والأمن الصحي.</li>
+              <li><strong>حاجات الانتماء (<bdi dir="ltr">Belonging</bdi>):</strong> القبول الاجتماعي، الصداقات، الأندية والنقابات وزملاء العمل (وقد تظهر حتى مع نقص الأمن كما في التمسك الأسري).</li>
+              <li><strong>حاجات التقدير (<bdi dir="ltr">Esteem</bdi>):</strong> وتأخذ نموذجين: <em>نموذج منخفض</em> (طلب احترام الآخرين عبر المنصب والشهرة) و<em>نموذج مرتفع</em> (احترام الذات عبر الجدارة والكفاءة الذاتية والاستقلالية).</li>
+              <li><strong>حاجات تأكيد الذات (<bdi dir="ltr">Self-Actualization</bdi>):</strong> استغلال الطاقات الكاملة لإنجاز كل ما يمكن تحقيقه (الأبوة المثالية، الإبداع الفني، الاختراع، وحل المشكلات بعيداً عن التحيز).</li>
+            </ol>
+          </div>
+
+          <div class="detail-block">
+            <h4>4. الدوافع الإيجابية والسلبية، والدافعية الداخلية والخارجية</h4>
+            <ul>
+              <li><strong>الدافع الإيجابي مقابل السلبي:</strong> الإيجابي يتوقع مكافأة (علاوة، ترقية) ولا آثار جانبية له على المدى الطويل؛ أما السلبي فيتوقع عقاباً أو حرماناً (لوم، خصم)، ولا يجوز استخدامه إلا بتوافر الموارد والمهارات والتدريب وفرصة الإفلات من العقاب. والجمع بينهما يسمى «سياسة العصا والجزرة».</li>
+              <li><strong>الدافع الخارجي (<bdi dir="ltr">Extrinsic</bdi>) مقابل الداخلي (<bdi dir="ltr">Intrinsic</bdi>):</strong> الخارجي هدفه مكافأة أو تجنب عقاب؛ الداخلي ينشأ من متعة النشاط لذاته.</li>
+              <li><strong>الاستنتاجات الثلاثة لتفاعل الدافعين:</strong> (1) كثرة المكافآت الخارجية على المهام البسيطة تخفض الدافع الذاتي، (2) المكافآت الخارجية غير المتوقعة لا تضر الدافع الذاتي، (3) الثناء والتقدير عند التفوق يزيدان الدافع الذاتي. وينتج عن تقاطع النظريتين أربعة مواقف (داخلي إيجابي، خارجي إيجابي، داخلي سلبي، خارجي سلبي).</li>
+            </ul>
+          </div>
+
+          <div class="detail-block">
+            <h4>5. العلاقة بين الدافع والحافز وأنواع الحوافز</h4>
+            <p>نميز بينهما بمعيارين: <strong>المصدر</strong> (الدافع داخلي والحافز خارجي من البيئة)، و<strong>الترتيب الزمني</strong> (الحافز يقع أولاً ليستثير الدافع وينشطه، كما عرفه د. علي السلمي 1984). وتنقسم الحوافز إلى: <strong>مادية</strong> (أجر، سكن، تأمين)، <strong>معنوية</strong> (ثناء، أوسمة، شهادات — تشبع التقدير وتأكيد الذات)، <strong>مزدوجة</strong> (الترقية، التدريب، الرحلات)، <strong>إيجابية/سلبية</strong>، و<strong>فردية</strong> (تثير التنافس) مقابل <strong>جماعية</strong> (تنمي روح الفريق).</p>
+          </div>
+        `,
+        caseQuestion: `تطبيق عملي (الفصل الثاني): موظف يؤدي عملاً إبداعياً يستمتع به ذاتياً، فقررت الإدارة منحه مكافأة مالية ثابتة على كل خطوة روتينية يقوم بها. ما الأثر المتوقع وفق نظرية الدافعية الداخلية والخارجية؟ وما البديل الأفضل؟`,
+        caseAnswer: `منح المكافآت الخارجية بكثرة أو على المهام البسيطة يخفض الدافعية الذاتية لدى الموظف. البديل الأفضل هو الحوافز المعنوية كالثناء والتقدير على التميز، أو منح مكافآت غير متوقعة عند تحقيق إنجاز نوعي استثنائي، لأنها لا تضعف الدافع الذاتي بل تعززه.`
+      },
+      {
+        id: `ch3`,
+        num: `03`,
+        level: `individual`,
+        levelLabel: `المستوى الفردي`,
+        title: `الرضا الوظيفي`,
+        enTitle: `Job Satisfaction`,
+        pages: `ص 55 – 82`,
+        tags: [`خصائص الوظيفة`, `معادلة MPS`, `هيرزبرج`, `العدالة والتوقع`],
+        summaryCards: [
+          { k: `تعريفه متعدد الأبعاد`, v: `حالة عاطفية إيجابية (Locke 1976)، واستجابة ذات بعد إدراكي وعاطفي وسلوكي (Moorman 1993).` },
+          { k: `النظريات الخمس`, v: `الحاجات، خصائص الوظيفة (Hackman & Oldham)، Herzberg، العدالة (Adams)، التوقع (Vroom).` },
+          { k: `الرضا والأداء`, v: `ارتباط إيجابي بمتوسط 0.60 عبر 74 دراسة، وأقوى التفسيرات أن العلاقة بينهما تبادلية.` }
+        ],
+        detailsHtml: `
+          <div class="detail-block">
+            <h4>1. مفهوم الرضا الوظيفي</h4>
+            <p>يعبر عن سعادة العاملين وقناعتهم بوظيفتهم ومدى وفائها باحتياجاتهم. عرفه <strong>Locke (1976)</strong> بأنه حالة عاطفية إيجابية تتكون لدى الفرد بمناسبة تقييمه لوظيفته، وعرفه <strong>Kuhlen (1963)</strong> و<strong>Worf (1970)</strong> من منظور إشباع الحاجات الجسدية والنفسية، ورأى <strong>Organ (1990)</strong> أنه اتجاهات ومعتقدات إيجابية نحو ملامح الوظيفة، بينما حدد <strong>Moorman (1993)</strong> له ثلاثة أبعاد: <strong>عاطفي</strong> (الشعور)، <strong>إدراكي</strong> (تقييم موضوعي مقارنة بالأهداف)، و<strong>سلوكي</strong> (مؤشرات جودة حياة العمل والرفاهية).</p>
+          </div>
+
+          <div class="detail-block">
+            <h4>2. نظريات تفسير الرضا الوظيفي</h4>
+            <ul>
+              <li><strong>أولاً: نظرية الحاجات (ماسلو):</strong> تسهم الوظيفة في إشباع المستويات الخمسة (الراتب للفسيولوجية، الأمان الوظيفي والتأمين للأمن، جماعة العمل غير الرسمية والأندية للانتماء، المكانة المهنية كالقضاء والطب للتقدير، ووظائف البحث والتطوير لتأكيد الذات)، وتفسر اختلاف أهمية الحاجات تفاوت الرضا بين موظفين في نفس الوظيفة.</li>
+              <li><strong>ثانياً: نظرية خصائص الوظيفة (<bdi dir="ltr">Hackman &amp; Oldham, 1976 / 2005</bdi>):</strong> تقوم على أن موارد الوظيفة تخفف إنهاك المتطلبات وتحفز التفاني (نظرية حماية الموارد)، وأن للوظيفة خمس خصائص جوهرية: (1) <strong>التنوع المهاري</strong> (<bdi dir="ltr">Skill Variety</bdi>)، (2) <strong>هوية المهمة</strong> (<bdi dir="ltr">Task Identity</bdi> — إتمام وحدة كاملة من البداية للنهاية)، (3) <strong>أهمية المهمة</strong> (<bdi dir="ltr">Task Significance</bdi>)، (4) <strong>الاستقلالية</strong> (<bdi dir="ltr">Autonomy</bdi>)، (5) <strong>التقييم الذاتي</strong> (<bdi dir="ltr">Feedback</bdi>). وتعمل «الحاجة للنمو» كمتغير معدل يقوي أثر هذه الخصائص.</li>
+            </ul>
+            <div class="formula-box">
+              القدرة التحفيزية للوظيفة (<bdi dir="ltr">MPS</bdi>) = [(التنوع المهاري + هوية المهمة + أهمية المهمة) ÷ 3] × الاستقلالية × التقييم الذاتي
+            </div>
+            <ul>
+              <li><strong>ثالثاً: نظرية <bdi dir="ltr">Herzberg</bdi> (العاملين):</strong> الرضا وعدم الرضا ليسا طرفي مقياس واحد؛ فـ<strong>عوامل الوقاية</strong> (<bdi dir="ltr">Hygiene</bdi>) تمنع عدم الرضا فقط، أما <strong>العوامل الدافعة</strong> (<bdi dir="ltr">Motivating Factors</bdi>) السبعة فهي التي تخلق الرضا: الشعور بالإنجاز الشخصي، المكانة الاجتماعية، التقدير، استثارة التحدي، المسؤولية، فرص النمو والتطور، وفرص الترقي.</li>
+              <li><strong>رابعاً: نظرية العدالة (<bdi dir="ltr">Adams, 1963</bdi>):</strong> يقارن الموظف نسبة مدخلاته إلى مخرجاته مع نسبة مدخلات ومخرجات الآخرين؛ فالشعور بعدالة التوزيع يحقق الرضا.</li>
+              <li><strong>خامساً: نظرية التوقع (<bdi dir="ltr">Vroom, 1964</bdi> و <bdi dir="ltr">Porter &amp; Lawler, 1968</bdi>):</strong> ترتبط دافعية الفرد ورضاه بجاذبية المكافآت وعدالة توزيعها، مع توافر القدرة وإدراك الدور.</li>
+            </ul>
+          </div>
+
+          <div class="detail-block">
+            <h4>3. طبيعة العلاقة بين الرضا الوظيفي والأداء</h4>
+            <p>أثبتت مراجعة <strong>74 دراسة</strong> وجود ارتباط إيجابي قوي نسبياً بمتوسط <bdi dir="ltr">r = 0.6</bdi>، وتتنازع تفسيره ثلاثة اتجاهات: (1) الرضا (اتجاه) يؤدي للأداء (سلوك) وفق <bdi dir="ltr">Fishbein &amp; Ajzen (1975)</bdi>، (2) الأداء يؤدي للرضا عندما يُكافأ الأداء بعدالة (نظرية التوقع)، و(3) <strong>العلاقة التبادلية (<bdi dir="ltr">Reciprocal</bdi>)</strong> التي يرجحها المؤلف؛ فالرضا يرفع الأداء، والأداء يجلب مكافآت وتقديراً يغذيان الرضا في حلقة متصلة.</p>
+          </div>
+        `,
+        caseQuestion: `تطبيق عملي (الفصل الثالث): وظيفة إدخال بيانات تحصل على تقييم 6/7 في التنوع والهوية والأهمية، ولكن استقلاليتها 1/7 وتقييمها الذاتي 1/7. احسب القدرة التحفيزية (MPS) وفسر النتيجة وفق هيرزبرج وهاكمان وأولدهام.`,
+        caseAnswer: `بحسب المعادلة: MPS = ((6+6+6)/3) × 1 × 1 = 6 فقط (من أصل 343)! لأن الاستقلالية والتقييم الذاتي مضروبان في المعادلة، فإن غياب أي منهما يهوي بالقدرة التحفيزية للوظيفة مهما ارتفعت بقية الخصائص، وهو ما يتوافق مع افتقار الوظيفة لعوامل هيرزبرج الدافعة كالمسؤولية والتغذية العكسية.`
+      },
+      {
+        id: `ch4`,
+        num: `04`,
+        level: `org`,
+        levelLabel: `المستوى التنظيمي`,
+        title: `الثقافة التنظيمية`,
+        enTitle: `Organizational Culture`,
+        pages: `ص 83 – 112`,
+        tags: [`نموذج Denison`, `الظاهرة والضمنية`, `التوجهات العشرة`],
+        summaryCards: [
+          { k: `تعريف المؤلف`, v: `مزيج المعتقدات والقيم المشتركة التي تؤسس الاتجاهات وتوجه السلوكيات وتحكم عليها.` },
+          { k: `نموذج دينيسون`, v: `4 سمات رئيسية (المشاركة، الاتساق، التكيف، الرسالة) تقاس عبر 12 بُعداً.` },
+          { k: `تصنيفات الثقافة`, v: `الظاهرة والضمنية، العامة والفرعية، القوية والضعيفة (بالإجماع والحدة)، و10 توجهات.` }
+        ],
+        detailsHtml: `
+          <div class="detail-block">
+            <h4>1. مفهوم الثقافة التنظيمية ومكوناتها وأنواعها</h4>
+            <p>استعرض المؤلف تعريفات <strong>Yilmaz &amp; Ergun (2008)</strong> و<strong>Schein (1985)</strong> (التكامل الداخلي والتكيف الخارجي) و<strong>Refaeli &amp; Worline (2000)</strong> (الرموز والشارات والعلامات التجارية)، وخلُص إلى أن الثقافة مركب من <strong>المعتقدات</strong> و<strong>القيم</strong> و<strong>الاتجاهات</strong>. وتنقسم إلى:</p>
+            <ul>
+              <li><strong>ظاهرة (<bdi dir="ltr">Explicit</bdi>) وضمنية (<bdi dir="ltr">Implicit</bdi>):</strong> الظاهرة تتجلى في الهيكل والسياسات والاتصالات الرسمية، والضمنية يُستدل عليها من تصرفات الإدارة والعاملين.</li>
+              <li><strong>عامة (<bdi dir="ltr">Overall</bdi>) وفرعية (<bdi dir="ltr">Subcultures</bdi>):</strong> العامة يشترك فيها جميع الأعضاء، والفرعية تخص قسماً أو مستوى إدارياً دون انفصال كامل عن الثقافة العامة.</li>
+              <li><strong>قوية (<bdi dir="ltr">Strong</bdi>) وضعيفة (<bdi dir="ltr">Weak</bdi>):</strong> تُقاس ببُعدَي <strong>الإجماع (<bdi dir="ltr">Consensus</bdi>)</strong> على القيم و<strong>الحدة (<bdi dir="ltr">Intensity</bdi>)</strong> في التمسك بها.</li>
+            </ul>
+          </div>
+
+          <div class="detail-block">
+            <h4>2. نظرية <bdi dir="ltr">Denison</bdi> للثقافة التنظيمية</h4>
+            <p>ميز دينيسون بين مستوى عميق (المعتقدات والمثل) ومستوى سطحي قابل للقياس (القيم والممارسات)، وربط الفعالية التنظيمية بأربع سمات و12 بُعداً:</p>
+            <div class="table-wrap">
+              <table class="briefing-table">
+                <thead>
+                  <tr>
+                    <th>السمة الثقافية</th>
+                    <th>التركيز</th>
+                    <th>الأبعاد الثلاثة للقياس</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. مشاركة العاملين</strong></td>
+                    <td>المرونة والتكامل الداخلي عبر المسؤولية</td>
+                    <td>تمكين العاملين، التوجه بالفريق، تنمية وتطوير القدرات.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. الاتساق الداخلي</strong></td>
+                    <td>الاستقرار والتنسيق بين الوحدات</td>
+                    <td>القيم الأساسية، الاتفاق وتسوية الخلافات، التنسيق والتكامل.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. التكيف</strong></td>
+                    <td>الاستجابة لتغيرات البيئة الخارجية</td>
+                    <td>إحداث التغيير، التوجه بالعميل، التعلم التنظيمي.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. الرسالة (التوجه الاستراتيجي)</strong></td>
+                    <td>منح العمل غرضاً ومغزى ورؤية مستقبلية</td>
+                    <td>التوجه الاستراتيجي والنية، الأهداف والغايات، الرؤية.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>وقد وجد دينيسون تبايناً عبر الثقافات: ففي <strong>روسيا</strong> كان البعد الأكثر تأثيراً على الفعالية هو <strong>التكيف</strong>، بينما في <strong>الولايات المتحدة</strong> كان الأكثر تأثيراً هو <strong>الرسالة</strong>.</p>
+          </div>
+
+          <div class="detail-block">
+            <h4>3. الأبعاد العشرة لتصنيف الثقافات التنظيمية</h4>
+            <p>يستعرض الفصل عشرة معايير/توجهات لتصنيف ثقافة أي منظمة: (1) <strong>التوجه بالقوة</strong> (<bdi dir="ltr">Power Distance</bdi>: تفاوت مرتفع يفرز هياكل هرمية وقيادة أوتوقراطية، أو تفاوت منخفض يدعم التمكين)، (2) <strong>التوجه بالأداء</strong>، (3) <strong>التوجه بالعاملين</strong> (اعتبارهم ميزة تنافسية والاستثمار في تدريبهم كما عند <bdi dir="ltr">Fey &amp; Denison 2003</bdi>)، (4) <strong>التوجه بالفريق</strong>، (5) <strong>التوجه بالعميل</strong>، (6) <strong>التوجه بالابتكار</strong> (الاستقلال والتشجيع والتقدير عند <bdi dir="ltr">Giugni 2004</bdi> و<bdi dir="ltr">Amabile</bdi>)، (7) <strong>التوجه بالمخاطرة</strong> (تحمل المخاطرة لدعم الإبداع وفق <bdi dir="ltr">Rice 2006</bdi> مقابل ثقافات غير موجهة بالمخاطرة)، (8) <strong>التوجه بالمستقبل</strong>، (9) <strong>التوجه بالمكافأة</strong>، و(10) <strong>التوجه بالتعلم التنظيمي</strong>.</p>
+          </div>
+        `,
+        caseQuestion: `تطبيق عملي (الفصل الرابع): شركة لديها لوائح مكتوبة تدعو للابتكار (ثقافة ظاهرة)، لكن المديرين يعاقبون أي موظف يخطئ أثناء تجربة فكرة جديدة. ما التشخيص الثقافي الصحيح وفق الفصل الرابع؟`,
+        caseAnswer: `هناك فجوة بين الثقافة الظاهرة (المعلنة في اللوائح) والثقافة الضمنية (المستنتجة من سلوك المديرين الفعلي)، كما تصنف المنظمة في بُعد «تجنب المخاطرة» وفي بُعد «التفاوت المرتفع في القوة»، مما يضعف الإجماع والحدة ويجعل الثقافة ضعيفة في دعم الابتكار وفق دراسات Rice (2006) ودينيسون.`
+      },
+      {
+        id: `ch5`,
+        num: `05`,
+        level: `group`,
+        levelLabel: `المستوى الجماعي والتنظيمي`,
+        title: `صناعة القرار`,
+        enTitle: `Decision-Making Process`,
+        pages: `ص 113 – 140`,
+        tags: [`استجابات المديرين`, `صنع vs اتخاذ`, `المشاركة في القرار`],
+        summaryCards: [
+          { k: `الفرق الجوهري`, v: `صنع القرار عملية شاملة تبدأ بالتشخيص؛ واتخاذ القرار (Decision-Taking) هو مرحلة اختيار البديل الأنسب.` },
+          { k: `أنواع القرارات`, v: `مبرمجة vs غير مبرمجة (الهيكلة)، واستراتيجية vs تكتيكية vs تشغيلية (المستوى الإداري).` },
+          { k: `أنماط المشاركة`, v: `القرار الفردي (أوتوقراطي)، القرار بالمشاركة (ديمقراطي)، القرار الجماعي (لا قيادة).` }
+        ],
+        detailsHtml: `
+          <div class="detail-block">
+            <h4>1. أهمية القرارات، المشكلة، وأساليب استجابة المديرين</h4>
+            <p>صنع القرار هو جوهر عمل المديرين في التخطيط والتنظيم والتوجيه والرقابة وحل المشكلات. ويجب عدم الخلط بين <strong>المشكلة</strong> ومؤشراتها أو ظواهرها. وقد رصد الفصل أربعة أساليب لاستجابة المديرين للمشكلات:</p>
+            <ol>
+              <li><strong>الاستجابة السلبية (<bdi dir="ltr">Obstructive</bdi>):</strong> إنكار المشكلة أو إخفاء مظاهرها أو تأجيل ظهورها.</li>
+              <li><strong>الاستجابة الدفاعية (<bdi dir="ltr">Defensive</bdi>):</strong> الاعتراف بوقوع أخطاء واتخاذ خطوات تقليدية.</li>
+              <li><strong>الاستجابة الاستيعابية (<bdi dir="ltr">Accommodating</bdi>):</strong> قبول المسؤولية تجاه الآخرين واتخاذ خطوات فعالة للحل.</li>
+              <li><strong>الاستجابة بالمبادرة (<bdi dir="ltr">Initiative</bdi>):</strong> توقع المشكلات قبل وقوعها وتغيير أساليب الإدارة لمنع حدوثها.</li>
+            </ol>
+          </div>
+
+          <div class="detail-block">
+            <h4>2. مراحل عملية صنع القرار وتنفيذه وتقييمه</h4>
+            <p>تمر عملية صنع القرار (<bdi dir="ltr">Decision-Making</bdi>) بأربع مراحل رئيسية تسبق التنفيذ والتقييم:</p>
+            <ol>
+              <li><strong>تشخيص المشكلة:</strong> الاكتشاف المبكر للمؤشرات وتحليل الأسباب الحقيقية بدلاً من إنكارها.</li>
+              <li><strong>تنمية بدائل الحل:</strong> طرح بدائل تقليدية وابتكارية (مثل توظيف تقنية <strong>العصف الذهني</strong>).</li>
+              <li><strong>تقييم البدائل:</strong> غربلة البدائل لاستبعاد غير القابل للتطبيق، وجمع بيانات المنافع والتكاليف للممكنة.</li>
+              <li><strong>اختيار البديل المناسب — اتخاذ القرار (<bdi dir="ltr">Decision-Taking</bdi>):</strong> اختيار الإدارة العليا للبديل الأنسب من القائمة المرتبة (ولا يشترط أن يكون رقم 1 وفق رؤية الفريق).</li>
+            </ol>
+            <p>تلي ذلك <strong>عملية تنفيذ القرار</strong> (التخطيط للمراحل والزمن والموارد والأدوار في المستويات الأدنى) ثم <strong>عملية تقييم القرار</strong> (قياس الانحرافات والمنافع الفعلية واستخلاص <strong>الدروس المستفادة</strong>).</p>
+          </div>
+
+          <div class="detail-block">
+            <h4>3. تصنيفات القرارات ومستويات المشاركة</h4>
+            <div class="table-wrap">
+              <table class="briefing-table">
+                <thead>
+                  <tr>
+                    <th>المعيار</th>
+                    <th>الأنواع والتفاصيل</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>مدى الهيكلة والتكرار</strong></td>
+                    <td><strong>مبرمجة:</strong> مشكلات روتينية متكررة مهيكلة، في الإدارة الدنيا، بظروف التأكد (إعادة طلب المخزون).<br><strong>غير مبرمجة:</strong> متفردة غير مهيكلة، طويلة الأجل، في الإدارة العليا (بناء مصنع، استحواذ، تحالف استراتيجي).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>المستوى الإداري</strong></td>
+                    <td><strong>استراتيجية:</strong> الإدارة العليا (نحو 5 سنوات، تحدد الرؤية والرسالة).<br><strong>تكتيكية:</strong> الإدارة الوسطى (1–3 سنوات، السياسات التشغيلية للوحدات).<br><strong>تشغيلية:</strong> الإدارة المباشرة (أقل من سنة، أهداف الأقسام).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>درجة المشاركة</strong></td>
+                    <td><strong>الفردي:</strong> ينفرد الرئيس بالصنع والاتخاذ (القيادة الديكتاتورية) وقد يسوّقه لتقليل المقاومة.<br><strong>بالمشاركة:</strong> يشارك المرؤوسون في التشخيص وطرح البدائل وتقييمها ويتخذ المدير القرار (القيادة الديمقراطية).<br><strong>الجماعي:</strong> يشارك الجميع في كافة المراحل بما فيها التصويت على اتخاذ القرار كأفراد متساوين (القيادة السلبية / اللاقيادة — وقد يجر للإدارة الفوضوية).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `,
+        caseQuestion: `تطبيق عملي (الفصل الخامس — صح أم خطأ مع التعليل): «يُقصد بالقرار بالمشاركة أن يشارك المرؤوسون الرئيس في كافة مراحل صنع القرار بدءاً من استكشاف المشكلة وحتى اتخاذ القرار».`,
+        caseAnswer: `العبارة خاطئة؛ فهذا تعريف «نمط القرار الجماعي» الذي يشارك فيه المرؤوسون حتى في اتخاذ القرار نفسه ويسود غالباً في نمط اللاقيادة. أما «القرار بالمشاركة» فيشارك فيه المرؤوسون في التشخيص وطرح البدائل وتقييمها، بينما يحتفظ المدير بسلطة اتخاذ القرار منفرداً في ضوء رؤيته وخبرته.`
+      },
+      {
+        id: `ch6`,
+        num: `06`,
+        level: `individual`,
+        levelLabel: `المستوى الفردي والتنظيمي`,
+        title: `تمكين العاملين`,
+        enTitle: `Employee Empowerment`,
+        pages: `ص 141 – 168`,
+        tags: [`التمكين التنظيمي`, `التمكين النفسي`, `التفويض والتمكين`],
+        summaryCards: [
+          { k: `المدخل التنظيمي`, v: `ممارسات إدارية تفكك الهياكل الهرمية (Blanchard 1997) وتنقل السلطة والمعلومات للمستوى المباشر.` },
+          { k: `المدخل النفسي`, v: `إدراك الفرد لقوته بأربعة أبعاد: أهمية العمل، الكفاءة الذاتية، الاستقلالية، والتأثير.` },
+          { k: `آثار التمكين`, v: `تسريع القرار، تحسين جودة الخدمات والأداء، وتعزيز السلوك الإبداعي (Chang & Liu 2008).` }
+        ],
+        detailsHtml: `
+          <div class="detail-block">
+            <h4>1. التمكين التنظيمي (<bdi dir="ltr">Organizational Empowerment</bdi>) وأبعاده</h4>
+            <p>يركز على تهيئة المناخ التنظيمي (البيئة الداخلية) لمنح العاملين حرية صنع القرار قريباً من مراكز النشاط (<bdi dir="ltr">Vogt 1997; McEwan &amp; Sackett 1998</bdi>)، وتفكيك الهياكل الهرمية نحو الهياكل المفرطحة (<bdi dir="ltr">Blanchard 1997</bdi>)، ونقل السلطة الرسمية إلى مستويات الإدارة المباشرة (<bdi dir="ltr">Niehoff et al. 2001</bdi>). وتشمل أبعاده الأكثر شيوعاً (<bdi dir="ltr">Wei et al. 2010; Chang &amp; Liu 2008</bdi>):</p>
+            <ul>
+              <li>الاستقلال في نطاق العمل والمشاركة في صنع القرار ووضع الأهداف.</li>
+              <li>إتاحة المعلومات والموارد الضرورية لأداء المهام.</li>
+              <li>العمل الجماعي والمسؤولية الجماعية وتوافر الدعم والمساندة وفرص التعلم والنمو.</li>
+            </ul>
+          </div>
+
+          <div class="detail-block">
+            <h4>2. التمكين النفسي (<bdi dir="ltr">Psychological Empowerment</bdi>) وأبعاده الأربعة</h4>
+            <p>انطلق مع تساؤلات <strong>Conger &amp; Kanungo (1988)</strong>: هل يُمكَّن العاملون بمجرد منحهم السلطة إن لم يدركوا ذلك؟ فعُرّف التمكين النفسي بأنه نشر الشعور بالكفاءة الذاتية ومركب دافعي يظهر في مدركات العاملين (<bdi dir="ltr">Spreitzer 1995; Menon 2001</bdi>)، ويتكون من أربعة أبعاد متفق عليها:</p>
+            <ol>
+              <li><strong>الشعور بأهمية العمل (<bdi dir="ltr">Meaningful</bdi>):</strong> إدراك قيمة المهمة والغاية من العمل وفق قيم الفرد (<bdi dir="ltr">Thomas &amp; Velthouse 1990</bdi>).</li>
+              <li><strong>الكفاءة الذاتية (<bdi dir="ltr">Self-Efficacy / Competence</bdi>):</strong> إيمان الفرد بقدرته على أداء عمله بكفاءة (<bdi dir="ltr">Choi 2006</bdi>).</li>
+              <li><strong>الاستقلالية (<bdi dir="ltr">Self-Determination</bdi>):</strong> الشعور بحرية الاختيار والمبادرة في تنفيذ العمل.</li>
+              <li><strong>التأثير (<bdi dir="ltr">Impact</bdi>):</strong> إدراك الفرد أن سلوكياته تحدث فروقاً جوهرية في النتائج الاستراتيجية والتكتيكية والتشغيلية للمنظمة (<bdi dir="ltr">Aryee &amp; Chen 2006</bdi>).</li>
+            </ol>
+          </div>
+
+          <div class="detail-block">
+            <h4>3. الثقافة، التفويض مقابل التمكين، والآثار والآليات</h4>
+            <ul>
+              <li><strong>الثقافة والتمكين:</strong> يزدهر التمكين في الثقافات منخفضة التفاوت في توزيع القوة، ويتعثر في الثقافات عالية التفاوت في القوة.</li>
+              <li><strong>التفويض (<bdi dir="ltr">Delegation</bdi>) والتمكين:</strong> التفويض منح مؤقت أو محدد لسلطة أداء مهمة معينة من الرئيس للمرؤوس وفق قواعد واضحة (تحديد المهام، توازن السلطة والمسؤولية، محاسبة المفوَّض) وله مزايا (تخفيف العبء، تنمية الصف الثاني) ومعوقات (خوف المدير من فقدان السيطرة أو تهرب المرؤوس). أما <strong>التمكين</strong> فأوسع وأعمق لأنه يغير الثقافة والهيكل ويبني إدراكاً نفسياً دائماً بالملكية والاستقلالية والكفاءة.</li>
+              <li><strong>الآثار والآليات:</strong> يرفع التمكين التنظيمي والنفسي الرضا الوظيفي ورضا العملاء والأداء والسلوك الإبداعي (أكدت دراسة <strong>Chang &amp; Liu 2008</strong> على 576 ممرضة في تايوان أثره الإيجابي على الإبداع والإنتاجية). ومن آليات تفعيله (<bdi dir="ltr">Luthans 1992; Spreitzer 1995</bdi>): تأسيس فرق العمل بدلاً من الهرمية، إثراء الوظيفة، مشاركة المعلومات، وبناء الثقة.</li>
+            </ul>
+          </div>
+        `,
+        caseQuestion: `تطبيق عملي (الفصل السادس): فوض مدير لأحد موظفيه مهمة إعداد جدول العمل، لكنه لم يزوده بالمعلومات اللازمة وظل يتدخل في كل خطوة. لماذا لم يتحقق التمكين رغم وجود التفويض الشكلي؟`,
+        caseAnswer: `لأن التفويض هنا افتقد قواعده الأساسية (توافر المعلومات والموارد وتوازن السلطة)، كما غاب عنه المدخل النفسي للتمكين: فلم يشعر الموظف بالاستقلالية أو التأثير أو الكفاءة الذاتية، وظلت البنية الهرمية المتفاوتة في القوة تعيق تمكينه الحقيقي.`
+      },
+      {
+        id: `ch7`,
+        num: `07`,
+        level: `individual`,
+        levelLabel: `المستوى الفردي والتنظيمي`,
+        title: `إبداعية العاملين`,
+        enTitle: `Employee Creativity &amp; Organizational Innovation`,
+        pages: `ص 169 – 194`,
+        tags: [`المقدمات الذاتية`, `المناخ الإبداعي`, `الإبداع التنظيمي`],
+        summaryCards: [
+          { k: `المفهوم`, v: `تشخيص المشكلة ودمج المعلومات لتوليد أفكار أو منتجات أو إجراءات جديدة ومفيدة (Woodman, Tierney, Tsaur).` },
+          { k: `سمات المبدع`, v: `كثرة الاستفسار، روح الدعابة والنقد البناء، المرونة، والجرأة في طرح البدائل.` },
+          { k: `من الفرد للمنظمة`, v: `إبداعية العاملين هي «المادة الخام» للإبداع التنظيمي، لكنها لا تتحقق بلا بيئة داعمة.` }
+        ],
+        detailsHtml: `
+          <div class="detail-block">
+            <h4>1. مفهوم إبداعية العاملين والمقدمات الذاتية</h4>
+            <p>عرفها <strong>Baughman &amp; Mumford (1995)</strong> بأنها تشخيص العامل لمشكلة وجمع ودمج المعلومات لإنتاج أفكار جديدة تحلها، وعرفها <strong>Woodman (1993)</strong> بأنها أداء شيء لأول مرة، و<strong>Tierney et al. (1999)</strong> و<strong>Tsaur et al. (2010)</strong> بأنها توليد نواتج وأفكار وإجراءات جديدة ومفيدة. ومن أبرز سمات الشخصية الإبداعية (المقدمات الذاتية): <strong>كثرة الاستفسار</strong> وتلقي الأوامر بالتساؤل، و<strong>التمتع بروح الدعابة والسخرية الانتقادية</strong> التي ترى المألوف من زاوية غير تقليدية.</p>
+          </div>
+
+          <div class="detail-block">
+            <h4>2. العوامل التنظيمية الداعمة لإبداعية العاملين</h4>
+            <ul>
+              <li><strong>الثقافة التنظيمية:</strong> أربعة أبعاد عند <strong>Giugni (2004)</strong> (الاستقلال، التشجيع، التقدير، الرغبة في الإنجاز)؛ والاتصالات المساندة والتوجه بالمخاطرة وجو الثقة والرعاية عند <strong>Rice (2006)</strong>؛ والتدفق النشط للأفكار ومعايير الحكم العادلة عند <strong>Amabile (1998)</strong>.</li>
+              <li><strong>خصائص الوظيفة (<bdi dir="ltr">Tsaur et al. 2011</bdi>):</strong> وجود علاقة إيجابية قوية بين <strong>هوية الوظيفة</strong> (إتمام عملية كاملة) و<strong>استقلال الوظيفة</strong> وبين إبداعية العاملين.</li>
+              <li><strong>فرق العمل والقيادة والتحفيز:</strong> نشر قيم الحرية والتجريب وتحمل المخاطر في الفريق (<bdi dir="ltr">Scott &amp; Bruce 1994</bdi>) يدعم الإبداع، بعكس القواعد الروتينية الجامدة.</li>
+            </ul>
+          </div>
+
+          <div class="detail-block">
+            <h4>3. مراحل العملية الإبداعية والتحول إلى الإبداع التنظيمي</h4>
+            <p>تتبع الإبداعية مراحل متدرجة من الإحساس بالمشكلة وجمع المعلومات والاختمار وتوليد الفكرة وتقييمها. ويؤكد <strong>Zhou &amp; Shalley (2008)</strong> أن إبداعية العاملين هي <strong>المادة الخام</strong> للإبداع التنظيمي (الذي يعني تنفيذ الأفكار فعلياً في منتجات أو أساليب إدارية جديدة). وإذا أعاق المناخ التنظيمي هذه الأفكار فستبحث عن طريق لها خارج المنظمة؛ علماً أن الإبداعية الداخلية ليست المصدر الوحيد، فهناك مصدر خارجي يتمثل في <strong>نقل التكنولوجيا</strong> وتبني الأفكار الخارجية.</p>
+          </div>
+        `,
+        caseQuestion: `تطبيق عملي (الفصل السابع): لماذا تفقد بعض المنظمات أفكارها الإبداعية رغم توظيفها لأفراد مبدعين كثيري التساؤل والمرونة الفكرية؟`,
+        caseAnswer: `لأن إبداعية الفرد هي مجرد «المادة الخام» أو نقطة البداية؛ فإذا افتقدت المنظمة المقدمات التنظيمية (ثقافة مساندة للمخاطرة عند Rice 2006، استقلالية وهوية وظيفة واضحة عند Tsaur 2011، وتدفق أفكار حر عند Amabile)، فإن تلك الأفكار تُكبت أو تهاجر إلى منظمات أخرى.`
+      },
+      {
+        id: `ch8`,
+        num: `08`,
+        level: `group`,
+        levelLabel: `المستوى الفردي والجماعي`,
+        title: `الأداء الوظيفي وسلوكيات المواطنة التنظيمية`,
+        enTitle: `Job Performance &amp; Organizational Citizenship Behavior (OCB)`,
+        pages: `ص 195 – 222`,
+        tags: [`المنظور الحديث`, `نموذج Griffin`, `المواطنة التنظيمية OCB`],
+        summaryCards: [
+          { k: `التقليدي vs الحديث`, v: `التقليدي يركز على أداء المهمة الرسمية؛ الحديث يضيف الدور الإضافي وسلوكيات المواطنة.` },
+          { k: `نموذج Griffin 2007`, v: `3 أبعاد (الكفاءة، التكيف، المبادرة) × 3 مستويات (الفرد، الفريق، المنظمة).` },
+          { k: `أبعاد المواطنة OCB`, v: `7 أبعاد اختيارية وتفاعلية لا تدخل في المكافآت الرسمية وترفع فعالية المنظمة.` }
+        ],
+        detailsHtml: `
+          <div class="detail-block">
+            <h4>1. تطور مفهوم الأداء الوظيفي ومحدداته</h4>
+            <p>الأداء استهلاك الطاقات الجسدية والذهنية والعاطفية في أنشطة موجهة نحو الوظيفة. ويحدد <strong>Campbell</strong> محدداته المباشرة (الكفاءة والمعرفة، المهارة المكتسبة بالممارسة، والدافعية)، بينما تشمل مقدماته التدريب وسلوكيات القائد والزملاء والسمات الشخصية.</p>
+            <ul>
+              <li><strong>المنظور التقليدي:</strong> يركز على الكفاءة (<bdi dir="ltr">Proficiency</bdi>) وأداء المهمة (<bdi dir="ltr">Task Performance</bdi>) الموثق في بطاقة الوصف الوظيفي (<bdi dir="ltr">Borman &amp; Motowidlo 1993; Murphy &amp; Jackson 1999</bdi>).</li>
+              <li><strong>المنظور الحديث:</strong> انطلق مع <strong>Katz (1964)</strong> الذي ربط بقاء المنظمة بثلاثة سلوكيات، ثالثها «المبادرة بسلوكيات تتجاوز الأدوار الرسمية». وعرفه <strong>Kahn (1990)</strong> ليشمل الدور الرسمي والدور الإضافي معاً.</li>
+            </ul>
+          </div>
+
+          <div class="detail-block">
+            <h4>2. مصفوفة نموذج <bdi dir="ltr">Griffin (2007)</bdi> للأداء الوظيفي</h4>
+            <div class="table-wrap">
+              <table class="briefing-table">
+                <thead>
+                  <tr>
+                    <th>مستوى الدور</th>
+                    <th>الكفاءة (إنجاز المتطلبات الرسمية)</th>
+                    <th>التكيف (الاستجابة للتغيير ودعمه)</th>
+                    <th>المبادرة (البدء بالتغيير والتطوير)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>سلوكيات المهمة (الفرد)</strong></td>
+                    <td>الوفاء بالتوقعات الرسمية للدور.</td>
+                    <td>التكيف مع المعدات والإجراءات الجديدة.</td>
+                    <td>تطوير طرق أفضل لأداء المهام.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>سلوكيات عضو الفريق</strong></td>
+                    <td>تنسيق العمل مع أعضاء الفريق.</td>
+                    <td>استيعاب الأعضاء الجدد وتغيرات الفريق.</td>
+                    <td>ابتكار طرق لتحسين أداء الفريق.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>سلوكيات عضو المنظمة</strong></td>
+                    <td>التحدث عن المنظمة بإيجابية.</td>
+                    <td>الاستجابة للتغيرات في عمليات المنظمة.</td>
+                    <td>تقديم اقتراحات لتحسين الكفاءة الكلية.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <h4>3. سلوكيات المواطنة التنظيمية (<bdi dir="ltr">OCB</bdi>) ومحددات الأداء</h4>
+            <p>قدم <strong>Organ (1988)</strong> أشهر تعريف لـ <bdi dir="ltr">OCB</bdi> بأنها: «سلوكيات فردية اختيارية، غير مرتبطة بشكل مباشر بنظام المكافآت الرسمي، وتسهم في تحقيق فعالية المنظمة». وتتميز بأربع خصائص: (1) اختيارية لا يعاقب تاركها، (2) تفاعلية تجعل بيئة العمل جذابة، (3) غير مقيدة بنظم تقييم الأداء الرسمية (وإن أمكن رد الجميل عنها)، (4) ضرورية لفعالية المنظمة. وتشمل سبعة أبعاد:</p>
+            <ol>
+              <li><strong>المساعدة / الإيثار (<bdi dir="ltr">Altruism</bdi>):</strong> مساعدة الزملاء والرؤساء (<bdi dir="ltr">Smith 1983</bdi>).</li>
+              <li><strong>الروح الرياضية (<bdi dir="ltr">Sportsmanship</bdi>):</strong> تحمل ضغوط العمل دون شكوى.</li>
+              <li><strong>الولاء للمنظمة (<bdi dir="ltr">Loyalty</bdi>):</strong> التمثيل الإيجابي والدفاع عن سمعة المنظمة.</li>
+              <li><strong>الطاعة التنظيمية (<bdi dir="ltr">Compliance</bdi>):</strong> الالتزام بالقواعد واللوائح حتى في غياب الرقابة.</li>
+              <li><strong>المبادرة الفردية / الوعي:</strong> بذل جهود إضافية وتطوير طرق العمل فوق المتوقع.</li>
+              <li><strong>المشاركة الإيجابية (<bdi dir="ltr">Civic Virtue</bdi>):</strong> المشاركة الفاعلة في الاجتماعات وحماية المنظمة (<bdi dir="ltr">Graham; George &amp; Brief</bdi>).</li>
+              <li><strong>التطوير الذاتي (<bdi dir="ltr">Self-Development</bdi>):</strong> تنمية المعارف والمهارات تطوعياً لخدمة المنظمة.</li>
+            </ol>
+            <p>وتؤدي المواطنة التنظيمية (التي ترتبط بالرضا بمعامل <bdi dir="ltr">0.4</bdi> عند Organ) إلى استقرار الأداء والتكيف مع البيئة. كما يعتمد الأداء الكلي على محددات أساسية منها: <strong>الاستغراق الوظيفي (<bdi dir="ltr">Brown 1996</bdi>)</strong>، و<strong>الانتماء التنظيمي</strong> (الاستمراري، العاطفي، المعياري عند <strong>Meyer &amp; Allen 1987</strong>)، و<strong>الرضا الوظيفي</strong>.</p>
+          </div>
+        `,
+        caseQuestion: `تطبيق عملي (الفصل الثامن): موظف يحضر في موعده بالضبط ولا يتطوع لمساعدة زميله الجديد ولا يقدم أي مقترحات لتطوير الإدارة بحجة أن ذلك غير مكتوب في عقد التوظيف. كيف تصنف سلوكه وفق المنظورين التقليدي والحديث؟`,
+        caseAnswer: `وفق المنظور التقليدي (أداء المهمة) يؤدي الموظف دوره الرسمي، لكن وفق المنظور الحديث (Katz 1964 و Organ 1988) يفتقر الموظف إلى سلوكيات الدور الإضافي والمواطنة التنظيمية (كالإيثار والمبادرة الفردية)، وهي السلوكيات التي لا تستطيع المنظمة تحقيق الفعالية الكاملة بدونها.`
+      },
+      {
+        id: `ch9`,
+        num: `09`,
+        level: `group`,
+        levelLabel: `المستوى الجماعي`,
+        title: `نظرية القيادة`,
+        enTitle: `Leadership Theories &amp; Styles`,
+        pages: `ص 223 – 262`,
+        tags: [`مصادر القوة`, `التقليدية والموقفية`, `التحويلية والخادمة و LMX`],
+        summaryCards: [
+          { k: `مفهوم المؤلف`, v: `القيادة هي قدرة القائد على التأثير في اتجاهات وسلوكيات تابعيه لتحقيق الأهداف.` },
+          { k: `النظريات التقليدية`, v: `السمات، سلوك القائد (الشبكة الإدارية)، فيدلر، الوصول للهدف، نضج العاملين، والأنماط الثلاثة.` },
+          { k: `النظريات الحديثة`, v: `القيادة التحويلية، القيادة التبادلية، القيادة الخادمة، وجودة العلاقة بين القائد والتابع (LMX).` }
+        ],
+        detailsHtml: `
+          <div class="detail-block">
+            <h4>1. مفهوم القيادة وأدواتها ومصادر قوة القائد</h4>
+            <p>تعددت تعريفات القيادة عند <strong>Gibb</strong> و<strong>Fiedler</strong> و<strong>Weihrich &amp; Massarik</strong>، ويعرفها المؤلف بأنها «قدرة القائد على التأثير في اتجاهات وسلوكيات تابعيه». وتستند القيادة إلى <strong>التأثير والاتصال</strong> كأداة رئيسية، وتستمد قدرتها من خمسة مصادر للقوة: (1) <strong>القوة الشرعية/الرسمية</strong> (المنصب)، (2) <strong>قوة المكافأة</strong>، (3) <strong>قوة الإكراه/العقاب</strong>، (4) <strong>قوة الخبرة</strong> (المعرفة والمهارة)، و(5) <strong>القوة المرجعية</strong> (الجاذبية الشخصية واحترام التابعين).</p>
+          </div>
+
+          <div class="detail-block">
+            <h4>2. النظريات التقليدية والموقفية والأنماط القيادية</h4>
+            <ul>
+              <li><strong>نظرية السمات (<bdi dir="ltr">Trait Theory</bdi>):</strong> افترضت وجود سمات جسمية وذهنية وشخصية فطرية تميز القادة عن غيرهم.</li>
+              <li><strong>نظرية سلوك القائد والشبكة الإدارية (<bdi dir="ltr">Managerial Grid</bdi>):</strong> صنفت القادة على محورين: الاهتمام بالإنتاج مقابل الاهتمام بالأفراد (القيادة المتساهلة، المتشددة، المتوازنة، السلبية، وقيادة الفريق المثالية 9-9).</li>
+              <li><strong>نموذج <bdi dir="ltr">Fiedler</bdi>:</strong> ربط فعالية القيادة بالتوافق بين نمط القائد (موجه بالمهمة أم بالعلاقات) وملاءمة الموقف (العلاقة مع التابعين، هيكلة المهمة، قوة المنصب).</li>
+              <li><strong>نظرية الوصول للهدف (<bdi dir="ltr">Path-Goal</bdi>):</strong> يوضح القائد المسار ويزيل العقبات ويكيف أسلوبه (موجّه، داعم، تشاركي، موجه بالإنجاز) حسب خصائص التابعين والبيئة.</li>
+              <li><strong>نظرية مستوى نضج العاملين (<bdi dir="ltr">Hersey &amp; Blanchard</bdi>):</strong> يختار القائد بين الإخبار (<bdi dir="ltr">Telling</bdi>) أو البيع/الإقناع (<bdi dir="ltr">Selling</bdi>) أو المشاركة (<bdi dir="ltr">Participating</bdi>) أو التفويض (<bdi dir="ltr">Delegating</bdi>) وفق قدرة واستعداد (نضج) المرؤوسين.</li>
+              <li><strong>الأنماط الثلاثة:</strong> <strong>الديمقراطي</strong> (يشرك التابعين)، <strong>الأوتوقراطي</strong> (ينفرد بالسلطة والقرار)، و<strong>البيروقراطي</strong> (يلتزم حرفياً باللوائح والإجراءات).</li>
+            </ul>
+          </div>
+
+          <div class="detail-block">
+            <h4>3. النظريات الحديثة في القيادة</h4>
+            <div class="table-wrap">
+              <table class="briefing-table">
+                <thead>
+                  <tr>
+                    <th>النظرية الحديثة</th>
+                    <th>الفلسفة والأبعاد الأساسية</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>القيادة التحويلية (<bdi dir="ltr">Transformational</bdi>)</strong></td>
+                    <td>تلهم التابعين لتجاوز مصالحهم الشخصية عبر التأثير المثالي (الكاريزما)، الإلهام التحفيزي، الاستثارة الفكرية، والاهتمام الفردي.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>القيادة التبادلية (<bdi dir="ltr">Transactional</bdi>)</strong></td>
+                    <td>تقوم على علاقة تبادلية واضحة بين الأداء والمكافأة المشروطة والإدارة بالاستثناء للحفاظ على الوضع القائم.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>القيادة الخادمة (<bdi dir="ltr">Servant Leadership</bdi>)</strong></td>
+                    <td>تجعل خدمة التابعين وتلبية احتياجات نموهم وتمكينهم غاية القيادة الأولى لكي يبدعوا ويحققوا أهداف المنظمة.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>جودة العلاقة بين القائد والتابع (<bdi dir="ltr">LMX</bdi>)</strong></td>
+                    <td>تتطور العلاقة عبر مراحل: (1) <strong>تنفيذ الدور (<bdi dir="ltr">Role Taking</bdi>)</strong> بتبادل اقتصادي ومعلومات محدودة، (2) <strong>صناعة الدور (<bdi dir="ltr">Role Making</bdi>)</strong> ببناء ثقة سلوكية وجودة عالية مع بعض التابعين، ثم الروتين.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `,
+        caseQuestion: `تطبيق عملي (الفصل التاسع): قارن بين القائد التحويلي والقائد التبادلي، وبين كيف تنعكس نظرية LMX في مرحلة صناعة الدور على سلوك التابع؟`,
+        caseAnswer: `القائد التبادلي يدير بالصفقة والمكافأة المشروطة وتصحيح الانحرافات للحفاظ على الأداء الروتيني، بينما القائد التحويلي يغير القيم والطموحات عبر الرؤية الملهمة والاستثارة الفكرية والاهتمام الفردي. وفي مرحلة «صناعة الدور» (LMX)، تتجاوز العلاقة التبادل الاقتصادي المحدود إلى ثقة سلوكية قوية وتبادل تفاعلي مرتفع الجودة يدفع التابع إلى أداء يفوق المتطلبات الرسمية.`
+      },
+      {
+        id: `ch10`,
+        num: `10`,
+        level: `group`,
+        levelLabel: `المستوى الجماعي والتنظيمي`,
+        title: `الاتصال الإداري`,
+        enTitle: `Administrative Communication`,
+        pages: `ص 263 – 288`,
+        tags: [`عناصر الاتصال`, `اللفظي وغير اللفظي`, `المهارات والمعوقات`],
+        summaryCards: [
+          { k: `عناصر العملية`, v: `المرسل، الترميز، الرسالة، القناة، المستقبل، فك الترميز، التغذية العكسية، والضوضاء.` },
+          { k: `صياغة الرسالة`, v: `الاتصال اللفظي (الشفهي والمكتوب) والاتصال غير اللفظي (لغة الجسد وتعبيرات الوجه).` },
+          { k: `قنوات ومهارات`, v: `هابطة، صاعدة، أفقية، وغير رسمية؛ ومهارات الإقناع والإنصات ودعم الحوار.` }
+        ],
+        detailsHtml: `
+          <div class="detail-block">
+            <h4>1. مفهوم الاتصالات الإدارية ومكوناتها ووظائفها</h4>
+            <p>الاتصال الإداري هو عملية نقل وتبادل المعلومات والأفكار والمشاعر بين الأطراف داخل المنظمة وخارجها لتحقيق الفهم المشترك وتنسيق الجهود. وتمر العملية بثمانية مكونات مترابطة: <strong>المرسل</strong> ← <strong>الترميز</strong> ← <strong>الرسالة</strong> ← <strong>القناة</strong> ← <strong>المستقبل</strong> ← <strong>فك الترميز</strong> ← <strong>التغذية العكسية (<bdi dir="ltr">Feedback</bdi>)</strong> وسط احتمالية وجود <strong>ضوضاء/تشويش (<bdi dir="ltr">Noise</bdi>)</strong>. وتؤدي أربع وظائف كبرى: الرقابة، التحفيز، التعبير العاطفي، وتوفير المعلومات لصنع القرار.</p>
+          </div>
+
+          <div class="detail-block">
+            <h4>2. وسائل صياغة الرسالة وقنوات الاتصال ومهاراته</h4>
+            <ul>
+              <li><strong>الاتصال اللفظي (<bdi dir="ltr">Verbal</bdi>):</strong> يشمل الشفهي (اللقاءات والاجتماعات — يمتاز بالسرعة والفورية في التغذية العكسية) والمكتوب (التقارير والمذكرات — يمتاز بالدقة والتوثيق الرسمي).</li>
+              <li><strong>الاتصال غير اللفظي (<bdi dir="ltr">Non-Verbal</bdi>):</strong> لغة الجسد، تعبيرات الوجه، نبرة الصوت، الإيماءات، والمسافات المكانية؛ وغالباً ما يكشف المشاعر الحقيقية ويعزز الرسالة اللفظية أو يناقضها.</li>
+              <li><strong>قنوات الاتصال في المنظمات:</strong> رسمية (<strong>هابطة</strong> للتعليمات والسياسات، <strong>صاعدة</strong> للتقارير والمقترحات والشكاوى، <strong>أفقية</strong> للتنسيق بين الإدارات) وغير رسمية (الشبكات الاجتماعية غير الرسمية التي تنقل الأخبار بسرعة).</li>
+              <li><strong>مهارات الاتصال:</strong> للمرسل (مهارة صياغة الرسالة بوضوح وإيجاز ومهارة الإقناع)، وللمستقبل (مهارة الإنصات الفعال ومهارة دعم الحوار وتجنب المقاطعة).</li>
+            </ul>
+          </div>
+
+          <div class="detail-block">
+            <h4>3. معوقات الاتصال ومواصفات الرسالة الفعالة</h4>
+            <p>تنقسم معوقات الاتصال إلى: معوقات <strong>تنظيمية</strong> (طول السلسلة الهرمية، تعدد المستويات، احتكار المعلومات)، <strong>نفسية وإدراكية</strong> (انعدام الثقة، الانتقائية، التحيز، التهديد)، <strong>لغوية</strong> (اختلاف المصطلحات والغموض)، و<strong>مادية</strong> (الضجيج، سوء الوسيلة). ولتحقيق اتصالات فعالة يجب أن تتسم الرسالة بالوضوح والدقة والاختصار والاكتمال والملاءمة لمستوى المستقبل مع تفعيل التغذية العكسية.</p>
+          </div>
+        `,
+        caseQuestion: `تطبيق عملي (الفصل العاشر): أرسلت الإدارة تعميماً مكتوباً بلغة قانونية معقدة عبر 5 مستويات إدارية دون طلب أي ردود أو استفسارات، ففهمه الموظفون بشكل خاطئ. حدد نوع القناة وأربعة معوقات حدثت في هذه الحالة.`,
+        caseAnswer: `القناة المستخدمة قناة رسمية هابطة مكتوبة. ومن أبرز المعوقات التي وقعت: (1) معوقات تنظيمية بسبب طول التسلسل الهرمي (5 مستويات)، (2) معوقات لغوية لتعقد الصياغة، (3) غياب التغذية العكسية (Feedback) التي تتحقق من صحة فك الترميز، (4) غياب مهارة صياغة الرسالة الملائمة لمستوى المستقبلين.`
+      },
+      {
+        id: `ch11`,
+        num: `11`,
+        level: `org`,
+        levelLabel: `المستوى التنظيمي`,
+        title: `موضوعات متقدمة في السلوك التنظيمي`,
+        enTitle: `POS, Organizational Commitment, Engagement &amp; JD-R`,
+        pages: `ص 289 – 312`,
+        tags: [`الدعم التنظيمي POS`, `الالتزام الثلاثي`, `التفاني ونموذج JD-R`],
+        summaryCards: [
+          { k: `الدعم التنظيمي (POS)`, v: `إدراك العامل لتقدير المنظمة لإسهاماته ورعايتها لرفاهيته (Eisenberger 1986, 2002).` },
+          { k: `الالتزام التنظيمي`, v: `التزام عاطفي (رغبة)، استمراري (حاجة/تفادي خسائر)، ومعياري (واجب أخلاقي).` },
+          { k: `التفاني ونموذج JD-R`, v: `الحيوية والتفاني والاستغراق، وتوازن متطلبات الوظيفة (إنهاك) مع مواردها (دافعية).` }
+        ],
+        detailsHtml: `
+          <div class="detail-block">
+            <h4>1. الدعم التنظيمي المدرك (<bdi dir="ltr">Perceived Organizational Support - POS</bdi>)</h4>
+            <p>لاحظ الباحثون أن المديرين يهتمون بالتزام العاملين نحو المنظمة بينما يهم العاملين التزام المنظمة نحوهم (<bdi dir="ltr">Eisenberger et al., 1986</bdi>). ويعني الدعم التنظيمي تشكل إدراك عام لدى العاملين بأن المنظمة تقدر إسهاماتهم وتحرص على رعايتهم ورفاهيتهم. ومن أهم نتائجه (<bdi dir="ltr">Eisenberger 1997, 2001; Rhoades &amp; Eisenberger 2002; Asgari 2008</bdi>): إشباع حاجات التقدير والهوية الاجتماعية، توقع مكافأة الأداء المتميز، والأهم أن تأثيره المباشر على <strong>سلوكيات الدور الإضافي والمواطنة التنظيمية</strong> أقوى من تأثيره على الأداء الرسمي التقليدي.</p>
+          </div>
+
+          <div class="detail-block">
+            <h4>2. الالتزام التنظيمي (<bdi dir="ltr">Organizational Commitment</bdi>)</h4>
+            <p>اختلف الباحثون حول مفهومه لتداخل أبعاده السلوكية والاتجاهية، إلا أنه يتبلور في ثلاثة مستويات/مكونات رئيسية:</p>
+            <ul>
+              <li><strong>الالتزام العاطفي (<bdi dir="ltr">Affective</bdi>):</strong> الارتباط النفسي والوجداني ورغبة الفرد في البقاء لتوافق قيمه مع قيم المنظمة (وهو الأعلى أثراً في الأداء).</li>
+              <li><strong>الالتزام الاستمراري (<bdi dir="ltr">Continuance</bdi>):</strong> بقاء الفرد لتفادي الخسائر المادية أو المهنية المترتبة على ترك المنظمة.</li>
+              <li><strong>الالتزام المعياري (<bdi dir="ltr">Normative</bdi>):</strong> تعهد الفرد الأدبي والأخلاقي بالبقاء تقديراً لما قدمته المنظمة له.</li>
+            </ul>
+          </div>
+
+          <div class="detail-block">
+            <h4>3. التفاني الوظيفي (<bdi dir="ltr">Work Engagement</bdi>) ونموذج متطلبات وموارد الوظيفة (<bdi dir="ltr">JD-R</bdi>)</h4>
+            <p>يُعد <strong>التفاني الوظيفي</strong> مصدراً رئيسياً للميزة التنافسية وتحقيق الفعالية تلقائياً، ويظهر في أبعاد مثل الحيوية والطاقة، التفاني والحماس، والاستغراق العميق في العمل، مع تدقيق تمييزه عن الرضا والالتزام. ويرتبط ارتباطاً وثيقاً بنموذج <strong>متطلبات وموارد الوظيفة (<bdi dir="ltr">Job Demands-Resources Model - JD-R</bdi>)</strong>:</p>
+            <div class="formula-box">
+              نموذج <bdi dir="ltr">JD-R</bdi>: ارتفاع المتطلبات (عبء العمل والضغوط) ينشط «عملية الإنهاك»؛ بينما وفرة الموارد (الدعم، الاستقلالية، فرص التعلم) تنشط «العملية الدافعية والتفاني الوظيفي» وتخفف أثر الإنهاك خاصة عند ارتفاع المتطلبات.
+            </div>
+          </div>
+        `,
+        caseQuestion: `تطبيق عملي (الفصل الحادي عشر): لماذا يحقق الموظفون ذوو الدعم التنظيمي المرتفع (POS) مستويات أعلى من سلوكيات المواطنة التنظيمية، وكيف يشرح نموذج JD-R صمودهم أمام ضغوط العمل؟`,
+        caseAnswer: `وفق Eisenberger & Rhoades (2002)، يولد الدعم التنظيمي التزاماً بالمساعدة المتبادلة وتوقعاً بتقدير الجهود غير الرسمية، فيبادر الموظف بسلوكيات المواطنة (الدور الإضافي). ووفق نموذج JD-R، يعمل الدعم والتقدير والاستقلالية كـ «موارد وظيفية» تحمي طاقة الموظف وتمنع تحول متطلبات العمل المرتفعة إلى احتراق وإنهاك، محولةً إياها إلى تفانٍ وظيفي.`
+      }
+    ];
+
+    // =========================================================================
+    // 3. GAMIFIED QUIZ QUESTIONS (22 Questions across all 11 Chapters)
+    // =========================================================================
+    var QUIZ_DATA = [
+      { ch: `الفصل 1`, q: `أنجز موظف مهمة في 5 ساعات بينما الوقت القياسي لها 4 ساعات. ما نسبة كفاءته؟`, opts: [`125%`, `80%`, `90%`, `75%`], ans: 1, exp: `الكفاءة = (الوقت القياسي ÷ الوقت المستغرق) × 100 = (4 ÷ 5) × 100 = 80%؛ أي أنه حقق 80% من المعيار القياسي للكفاءة.` },
+      { ch: `الفصل 1`, q: `أي من الفلاسفة الإداريين قدم «الإدارة بالأهداف (MBO)» التي تعتمد على مشاركة المرؤوسين في وضع أهداف كمية وتقييم النتائج؟`, opts: [`فريدريك تايلور`, `هنري فورد`, `بيتر دراكر`, `وليام أوتشي`], ans: 2, exp: `قدم بيتر دراكر الإدارة بالأهداف (MBO) في مطلع الخمسينيات للتخطيط للنتائج بدلاً من المهام.` },
+      { ch: `الفصل 2`, q: `وفقاً لمعادلة مورهيد وجريفين (1998)، ما العوامل الثلاثة التي تحدد مستوى الأداء الوظيفي؟`, opts: [`الراتب + الترقية + الإشراف`, `الدافعية × القدرة × البيئة`, `الخبرة + الموهبة + الهيكل`, `التدريب × الحافز المادي × الرقابة`], ans: 1, exp: `الأداء الوظيفي = الدافعية × القدرة × البيئة، وأي قصور في أحدها يخفض الأداء، وتظل الدافعية أصعبها إدارة.` },
+      { ch: `الفصل 2`, q: `ماذا يحدث للدافعية الذاتية عندما تمنح الإدارة مكافآت خارجية بكثرة لمجرد إتمام مهمة بسيطة؟`, opts: [`ترتفع الدافعية الذاتية دائماً`, `تنخفض الدافعية الذاتية`, `لا تتأثر مطلقاً`, `تتحول تلقائياً إلى تفويض`], ans: 1, exp: `من الاستنتاجات الثلاثة لتأثير الدوافع الخارجية أن كثرة المكافآت على المهام البسيطة تخفض الدافعية الذاتية.` },
+      { ch: `الفصل 3`, q: `في معادلة القدرة التحفيزية للوظيفة (MPS) عند هاكمان وأولدهام، أي خاصيتين تسببان انهيار النتيجة إذا اقتربت إحداهما من الصفر؟`, opts: [`التنوع المهاري وأهمية المهمة`, `هوية المهمة والتنوع المهاري`, `الاستقلالية والتقييم الذاتي`, `الأمان الوظيفي والراتب`], ans: 2, exp: `لأن الاستقلالية والتقييم الذاتي يدخلان في المعادلة بالضرب وليس بالجمع المتوسط، فانخفاض أي منهما يهوي بمؤشر MPS.` },
+      { ch: `الفصل 3`, q: `كيف خلصت نظرية هيرزبرج (Herzberg) إلى العلاقة بين عوامل الوقاية والعوامل الدافعة؟`, opts: [`عوامل الوقاية تصنع الرضا القوي`, `الرضا وعدم الرضا طرفا خط واحد`, `عوامل الوقاية تمنع عدم الرضا فقط، والدافعة هي التي تخلق الرضا`, `الراتب هو العامل الدافع الوحيد`], ans: 2, exp: `الرضا وعدم الرضا حالتان منفصلتان؛ فعوامل الوقاية تمنع عدم الرضا، أما التقدير والإنجاز والمسؤولية والنمو فهي التي تحفز الرضا.` },
+      { ch: `الفصل 4`, q: `وفقاً لنموذج دينيسون (Denison) في الثقافة التنظيمية، ما البُعدان اللذان يقيس بهما قوة الثقافة عموماً قبل التطرق لسماته الأربع؟`, opts: [`الإجماع والحدة`, `المركزية والهرمية`, `الربحية والمنافسة`, `الحوافز والعقوبات`], ans: 0, exp: `تنقسم الثقافة إلى قوية وضعيفة وفق بُعدي الإجماع (توافق الأعضاء) والحدة (شدة التمسك بالقيم).` },
+      { ch: `الفصل 4`, q: `في دراسة دينيسون المقارنة بين الولايات المتحدة وروسيا، أي سمة ثقافية كانت الأكثر تأثيراً في الفعالية في الولايات المتحدة؟`, opts: [`التكيف`, `الاتساق الداخلي`, `الرسالة`, `التوجه بالقوة`], ans: 2, exp: `أظهرت نتائج دينيسون أن سمة «التكيف» كانت الأكثر تأثيراً في روسيا، بينما كانت سمة «الرسالة» الأكثر تأثيراً في الولايات المتحدة.` },
+      { ch: `الفصل 5`, q: `ما الفارق الدقيق بين «صنع القرار» (Decision-Making) و«اتخاذ القرار» (Decision-Taking)؟`, opts: [`لا فرق بينهما مطلقاً`, `اتخاذ القرار أعم من صنع القرار`, `صنع القرار أعم ويشمل التشخيص وتنمية البدائل وتقييمها لينتهي باتخاذ القرار`, `اتخاذ القرار يقتصر على الإدارة الدنيا`], ans: 2, exp: `صنع القرار عملية شاملة تبدأ بتشخيص المشكلة وتنتهي باختيار البديل الأنسب وهو «اتخاذ القرار».` },
+      { ch: `الفصل 5`, q: `في أي نمط من أنماط المشاركة يشارك المرؤوسون في تشخيص المشكلة وطرح البدائل وتقييمها بينما يتخذ المدير القرار منفرداً؟`, opts: [`القرار الفردي`, `القرار بالمشاركة`, `القرار الجماعي`, `القرار المبرمج`], ans: 1, exp: `في نمط «القرار بالمشاركة» (المقترن بالقيادة الديمقراطية) يسهم المرؤوسون حتى تقييم البدائل ويتخذ المدير القرار النهائي.` },
+      { ch: `الفصل 6`, q: `أي مما يلي ليس من الأبعاد الأربعة للتمكين النفسي عند توماس وفيلتهاوس وسبريتزر؟`, opts: [`الشعور بأهمية العمل`, `الكفاءة الذاتية`, `الإشراف اللصيق`, `التأثير`], ans: 2, exp: `أبعاد التمكين النفسي الأربعة هي: الشعور بأهمية العمل، الكفاءة الذاتية، الاستقلالية، والتأثير.` },
+      { ch: `الفصل 6`, q: `ماذا يقصد بلانشارد (Blanchard 1997) بالتمكين التنظيمي من زاوية الهياكل؟`, opts: [`زيادة المستويات الإدارية`, `تفكيك الهياكل الهرمية التقليدية والتوجه نحو الهياكل المفرطحة`, `تقييد التفويض بالإدارة العليا`, `فصل التخطيط عن التنفيذ`], ans: 1, exp: `يركز التمكين عند بلانشارد على تقليل المستويات الإدارية لتصبح الهياكل مفرطحة قريبة من مراكز النشاط.` },
+      { ch: `الفصل 7`, q: `كيف وصف كل من (Zhou & Shalley, 2008) علاقة إبداعية العاملين بالإبداع التنظيمي؟`, opts: [`إبداعية العاملين تغني عن البيئة التنظيمية`, `إبداعية العاملين هي «المادة الخام» للإبداع التنظيمي`, `الإبداع التنظيمي يسبق إبداعية الفرد`, `لا علاقة بينهما`], ans: 1, exp: `إبداعية العاملين هي المادة الخام التي لا تباع ولا تشترى، وتحتاج مناخاً تنظيمياً داعماً لتتحول إلى إبداع تنظيمي.` },
+      { ch: `الفصل 7`, q: `توصلت دراسة Tsaur وزملائه (2011) إلى وجود علاقة إيجابية بين إبداعية العاملين وخاصيتين وظيفيتين هما:`, opts: [`الراتب والخصم`, `هوية الوظيفة واستقلال الوظيفة`, `طول ساعات العمل والرقابة`, `المركزية والبيروقراطية`], ans: 1, exp: `كلما اتضحت هوية الوظيفة (إتمام عملية كاملة) وزاد استقلالها، ارتفعت إبداعية شاغلها.` },
+      { ch: `الفصل 8`, q: `ما السمات الأربع لسلوكيات المواطنة التنظيمية (OCB) كما حددها Organ (1988)؟`, opts: [`إلزامية، فردية منعزلة، مأجورة مباشرة، شكلية`, `اختيارية، تفاعلية، غير مرتبطة بنظم المكافآت الرسمية، تسهم في فعالية المنظمة`, `تعاقدية، مبرمجة، عقابية، روتينية`, `مقتصرة على المديرين فقط`], ans: 1, exp: `المواطنة التنظيمية سلوكيات اختيارية تفاعلية خارج الوصف الوظيفي ونظم المكافآت الرسمية وترفع فعالية المنظمة.` },
+      { ch: `الفصل 8`, q: `في مصفوفة Griffin (2007) للأداء الوظيفي، ما الأبعاد الثلاثة التي تتقاطع مع مستويات الفرد والفريق والمنظمة؟`, opts: [`الراتب، الترقية، الأمان`, `الكفاءة، التكيف، المبادرة`, `السمات، السلوك، الموقف`, `التخطيط، التنفيذ، الرقابة`], ans: 1, exp: `يقيس نموذج جريفين سلوكيات الدور عبر الكفاءة والتكيف والمبادرة في مستويات الفرد والفريق والمنظمة.` },
+      { ch: `الفصل 9`, q: `في نظرية جودة العلاقة بين القائد والتابع (LMX)، ما الذي يميز المرحلة الثانية «صناعة الدور» عن المرحلة الأولى «تنفيذ الدور»؟`, opts: [`يبقى التبادل اقتصادياً بحتاً بمعلومات محدودة`, `تنمو علاقات تفاعلية عالية الجودة وتتحول الثقة إلى ثقة سلوكية قوية`, `ينقطع الاتصال بين القائد والتابع`, `يستخدم القائد قوة الإكراه فقط`], ans: 1, exp: `تنتقل العلاقة في مرحلة صناعة الدور إلى جودة مرتفعة وثقة سلوكية قوية تنعكس على دعم القائد للتابع.` },
+      { ch: `الفصل 9`, q: `أي نظرية قيادية ترى أن خدمة التابعين وتلبية احتياجاتهم وتمكينهم هو الهدف الأساسي للقائد؟`, opts: [`القيادة الأوتوقراطية`, `القيادة البيروقراطية`, `القيادة الخادمة (Servant Leadership)`, `نظرية السمات`], ans: 2, exp: `ترتكز القيادة الخادمة على وضع نمو التابعين وخدمتهم وتمكينهم في قلب فلسفة القيادة.` },
+      { ch: `الفصل 10`, q: `أي مما يلي يُعد من مهارات «المستقبل» الأساسية في عملية الاتصال الإداري؟`, opts: [`ترميز الرسالة`, `الإقناع اللفظي`, `الإنصات ودعم الحوار`, `إصدار الأوامر الهابطة`], ans: 2, exp: `يمتلك المرسل مهارات الصياغة والإقناع، بينما يمتلك المستقبل مهارات الإنصات ودعم الحوار.` },
+      { ch: `الفصل 10`, q: `ما نوع القناة التي تُستخدم عندما يتواصل مدير إدارة التسويق مع مدير إدارة الإنتاج لتنسيق خطة طرح منتج جديد؟`, opts: [`اتصال هابط`, `اتصال صاعد`, `اتصال أفقي`, `اتصال غير لفظي صامت`], ans: 2, exp: `الاتصال بين إدارات في نفس المستوى التنظيمي يُعد اتصالاً أفقياً هدفه التنسيق وتكامل الجهود.` },
+      { ch: `الفصل 11`, q: `أثبتت دراسات Rhoades &amp; Eisenberger (2002) أن تأثير الدعم التنظيمي المدرك (POS) يكون مباشراً وأكثر قوة على:`, opts: [`الغياب الاضطراري فقط`, `سلوكيات الدور الإضافي والمواطنة التنظيمية`, `تجزئة العمل الروتيني`, `زيادة التفاوت في القوة`], ans: 1, exp: `إدراك الموظف لرعاية المنظمة وتقديرها له يدفعه لمبادلتها بسلوكيات تطوعية في الدور الإضافي تتجاوز المهام الرسمية.` },
+      { ch: `الفصل 11`, q: `في نموذج متطلبات وموارد الوظيفة (JD-R)، متى تؤدي موارد الوظيفة إلى تنشيط التفاني الوظيفي بقوة خاصة؟`, opts: [`عندما تنعدم المهام تماماً`, `عندما تكون متطلبات الوظيفة مرتفعة`, `عند غياب التقييم الذاتي`, `عند اقتصار العمل على العقوبات`], ans: 1, exp: `وفق نظرية حماية الموارد ونموذج JD-R، تكسب الموارد العاملين طاقة تحفيزية وتخفف الإنهاك خاصة حين تكون متطلبات الوظيفة مرتفعة.` }
+    ];
+
+    // =========================================================================
+    // 4. RENDERING & INTERACTIVE HANDLERS (All hoisted function declarations)
+    // =========================================================================
+
+    function selectAnalysisLevel(lvl) {
+      appState.activeLevel = lvl;
+      var ids = ['individual', 'group', 'org'];
+      for (var i = 0; i < ids.length; i++) {
+        var btn = document.getElementById('tab-lvl-' + ids[i]);
+        if (btn) {
+          var isAct = ids[i] === lvl;
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        }
+      }
+      var data = LEVEL_DATA[lvl];
+      var panel = document.getElementById('level-detail-panel');
+      if (panel && data) {
+        panel.innerHTML = `<h3 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline); font-size: 1.3rem;">${data.title}</h3><p style="margin: 0 0 var(--space-sm);">${data.desc}</p><p class="dossier-meta" style="margin: 0; color: var(--secondary);">${data.chapters}</p>`;
+      }
+      var badge = document.getElementById('scene-badge');
+      if (badge && data) badge.textContent = data.badge;
+      var caption = document.getElementById('scene-caption');
+      if (caption && data) caption.textContent = data.caption;
+
+      // Sync SVG highlights
+      var arch = document.getElementById('svg-org-arch');
+      var gears = document.getElementById('svg-sync-gears');
+      var emp = document.getElementById('svg-hero-employee');
+      var team = document.getElementById('svg-hero-team');
+      if (arch) arch.setAttribute('opacity', lvl === 'org' ? '1' : '0.35');
+      if (gears) gears.setAttribute('opacity', lvl === 'group' ? '1' : '0.45');
+      if (emp) emp.setAttribute('opacity', lvl === 'individual' ? '1' : '0.72');
+      if (team) team.setAttribute('opacity', lvl === 'group' || lvl === 'org' ? '1' : '0.65');
+
+      persistState();
+    }
+
+    function applyMotPreset(preset) {
+      var presets = {
+        theoryX: { salary: 32, env: 25, ability: 65, variety: 1, identity: 2, significance: 2, autonomy: 1, feedback: 1 },
+        hygieneOnly: { salary: 88, env: 82, ability: 75, variety: 2, identity: 2, significance: 3, autonomy: 1, feedback: 2 },
+        enriched: { salary: 85, env: 90, ability: 90, variety: 6, identity: 6, significance: 7, autonomy: 6, feedback: 6 }
+      };
+      var p = presets[preset];
+      if (!p) return;
+      appState.motSim = Object.assign({}, p);
+      var map = {
+        'sim-salary': p.salary,
+        'sim-env': p.env,
+        'sim-ability': p.ability,
+        'sim-variety': p.variety,
+        'sim-identity': p.identity,
+        'sim-significance': p.significance,
+        'sim-autonomy': p.autonomy,
+        'sim-feedback': p.feedback
+      };
+      for (var k in map) {
+        var el = document.getElementById(k);
+        if (el) el.value = map[k];
+      }
+      updateMotivationSim();
+    }
+
+    function updateMotivationSim() {
+      var sEl = document.getElementById('sim-salary');
+      var eEl = document.getElementById('sim-env');
+      var aEl = document.getElementById('sim-ability');
+      var vEl = document.getElementById('sim-variety');
+      var iEl = document.getElementById('sim-identity');
+      var sigEl = document.getElementById('sim-significance');
+      var auEl = document.getElementById('sim-autonomy');
+      var fEl = document.getElementById('sim-feedback');
+      if (!sEl || !eEl || !aEl || !vEl || !iEl || !sigEl || !auEl || !fEl) return;
+
+      var salary = Number(sEl.value);
+      var env = Number(eEl.value);
+      var ability = Number(aEl.value);
+      var variety = Number(vEl.value);
+      var identity = Number(iEl.value);
+      var significance = Number(sigEl.value);
+      var autonomy = Number(auEl.value);
+      var feedback = Number(fEl.value);
+
+      appState.motSim = { salary: salary, env: env, ability: ability, variety: variety, identity: identity, significance: significance, autonomy: autonomy, feedback: feedback };
+
+      var setTxt = function(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
+      setTxt('val-salary', salary + '%');
+      setTxt('val-env', env + '%');
+      setTxt('val-ability', ability + '%');
+      setTxt('val-variety', variety + ' / 7');
+      setTxt('val-identity', identity + ' / 7');
+      setTxt('val-significance', significance + ' / 7');
+      setTxt('val-autonomy', autonomy + ' / 7');
+      setTxt('val-feedback', feedback + ' / 7');
+
+      // Calculations grounded in Hackman & Oldham + Herzberg + Moorhead & Griffin
+      var hygiene = Math.round((salary * 0.55) + (env * 0.45));
+      var mps = ((variety + identity + significance) / 3) * autonomy * feedback;
+      var mpsPct = Math.min(100, Math.round((mps / 343) * 100));
+      var motivatorRaw = Math.round((((variety + identity + significance) / 21) * 35) + ((autonomy / 7) * 35) + ((feedback / 7) * 30));
+      var satisfaction = Math.round((hygiene * 0.35) + (motivatorRaw * 0.65));
+      var motivation = Math.round((satisfaction * 0.7) + (mpsPct * 0.3));
+      var performance = Math.round(Math.pow((motivation / 100) * (ability / 100) * ((env + salary) / 200), 1 / 3) * 100);
+
+      setTxt('out-hygiene', hygiene + '%');
+      setTxt('out-satisfaction', satisfaction + '%');
+      setTxt('out-mps', mps.toFixed(1));
+      setTxt('out-perf', performance + '%');
+
+      var setBar = function(id, pct, colorVar) {
+        var b = document.getElementById(id);
+        if (b) {
+          b.style.width = Math.max(4, Math.min(100, pct)) + '%';
+          b.style.backgroundColor = colorVar;
+        }
+      };
+      setBar('bar-hygiene', hygiene, hygiene < 45 ? 'var(--error)' : 'var(--data-1)');
+      setBar('bar-satisfaction', satisfaction, satisfaction < 45 ? 'var(--error)' : (satisfaction >= 75 ? 'var(--positive)' : 'var(--data-3)'));
+      setBar('bar-mps', mpsPct, 'var(--data-2)');
+      setBar('bar-perf', performance, performance >= 75 ? 'var(--positive)' : 'var(--secondary)');
+
+      // Maslow step level (1 to 5)
+      var maslowStep = 1;
+      if (salary >= 40) maslowStep = 2;
+      if (salary >= 45 && env >= 45) maslowStep = 3;
+      if (maslowStep === 3 && (feedback >= 4 || autonomy >= 4) && satisfaction >= 55) maslowStep = 4;
+      if (maslowStep === 4 && mps >= 120 && satisfaction >= 75) maslowStep = 5;
+
+      var stepNames = {
+        1: `المستوى 1: الحاجات الفسيولوجية`,
+        2: `المستوى 2: حاجات الأمن الوظيفي`,
+        3: `المستوى 3: حاجات الانتماء الاجتماعي`,
+        4: `المستوى 4: حاجات التقدير والاحترام`,
+        5: `المستوى 5: تأكيد الذات والإبداع`
+      };
+      setTxt('maslow-level-badge', stepNames[maslowStep]);
+
+      var herzbergText = `توازن متوسط`;
+      if (hygiene < 45) herzbergText = `حالة عدم رضا مرتفعة (عجز في الوقاية)`;
+      else if (hygiene >= 70 && motivatorRaw < 45) herzbergText = `لا يوجد عدم رضا، لكن غياب الدافعية الحقيقية`;
+      else if (hygiene >= 65 && motivatorRaw >= 70) herzbergText = `رضا وظيفي مرتفع ودافعية ذاتية نشطة`;
+      setTxt('herzberg-status-text', herzbergText);
+
+      // Highlight Maslow steps & move climber avatar
+      for (var st = 1; st <= 5; st++) {
+        var bg = document.getElementById('step-bg-' + st);
+        if (bg) {
+          bg.setAttribute('fill', st === maslowStep ? 'var(--primary-container)' : (st < maslowStep ? 'var(--badge-pine-bg)' : 'var(--surface-container-low)'));
+          bg.setAttribute('stroke', st === maslowStep ? 'var(--outline)' : 'var(--outline-variant)');
+        }
+      }
+
+      var climber = document.getElementById('maslow-climber');
+      var aura = document.getElementById('climber-aura');
+      var mouth = document.getElementById('climber-mouth');
+      var torso = document.getElementById('climber-torso');
+      var armL = document.getElementById('climber-arm-l');
+      var armR = document.getElementById('climber-arm-r');
+
+      // Coordinates translate per step (climbing up and rightward toward peak)
+      var coords = {
+        1: `translate(0px, 40px)`,
+        2: `translate(36px, -6px)`,
+        3: `translate(74px, -52px)`,
+        4: `translate(114px, -98px)`,
+        5: `translate(148px, -144px)`
+      };
+      if (climber) climber.setAttribute('transform', coords[maslowStep]);
+      if (aura) aura.setAttribute('opacity', maslowStep === 5 ? '0.45' : '0');
+      if (mouth) {
+        if (hygiene < 45) mouth.setAttribute('d', 'M 47 193 Q 52 188 57 193');
+        else if (maslowStep >= 4) mouth.setAttribute('d', 'M 46 189 Q 52 196 58 189');
+        else mouth.setAttribute('d', 'M 47 191 L 57 191');
+      }
+      if (torso) torso.setAttribute('fill', maslowStep >= 4 ? 'var(--positive)' : (hygiene < 45 ? 'var(--data-4)' : 'var(--secondary)'));
+      if (armL && armR) {
+        if (maslowStep === 5) {
+          armL.setAttribute('d', 'M 40 205 L 28 182');
+          armR.setAttribute('d', 'M 64 205 L 76 182');
+        } else {
+          armL.setAttribute('d', 'M 40 205 L 30 214');
+          armR.setAttribute('d', 'M 64 205 L 74 214');
+        }
+      }
+
+      persistState();
+    }
+
+    function renderScenarioTabs() {
+      var container = document.getElementById('scenario-selector-tabs');
+      if (!container) return;
+      var html = ``;
+      for (var i = 0; i < SCENARIOS.length; i++) {
+        var activeCls = i === appState.activeScenarioId ? ` active` : ``;
+        html += `<button type="button" class="level-tab${activeCls}" onclick="selectScenario(${i})">موقف 0${i + 1}</button>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function selectScenario(id) {
+      appState.activeScenarioId = id;
+      renderScenarioTabs();
+      var sc = SCENARIOS[id];
+      if (!sc) return;
+
+      var idxBadge = document.getElementById('sc-index-badge');
+      var titleEl = document.getElementById('sc-title');
+      var descEl = document.getElementById('sc-desc');
+      var optsEl = document.getElementById('sc-options-list');
+      if (idxBadge) idxBadge.textContent = `SCENARIO 0` + (id + 1);
+      if (titleEl) titleEl.textContent = sc.title;
+      if (descEl) descEl.textContent = sc.desc;
+
+      var savedChoice = appState.scenarioChoices[id];
+      if (optsEl) {
+        var optHtml = ``;
+        for (var j = 0; j < sc.options.length; j++) {
+          var selCls = savedChoice === j ? ` selected` : ``;
+          optHtml += `<button type="button" class="scenario-opt-btn${selCls}" onclick="chooseScenarioOption(${id}, ${j})">${sc.options[j].label}</button>`;
+        }
+        optsEl.innerHTML = optHtml;
+      }
+
+      if (typeof savedChoice === 'number') {
+        applyScenarioVisuals(sc.options[savedChoice]);
+      } else {
+        var fb = document.getElementById('sc-feedback-box');
+        if (fb) fb.className = 'feedback-banner';
+        var badge = document.getElementById('lead-style-badge');
+        if (badge) badge.textContent = `في انتظار اختيارك القيادي`;
+        var coh = document.getElementById('team-cohesion-metric');
+        if (coh) coh.textContent = `التوافق: --%`;
+      }
+      persistState();
+    }
+
+    function chooseScenarioOption(scId, optIdx) {
+      appState.scenarioChoices[scId] = optIdx;
+      var sc = SCENARIOS[scId];
+      if (!sc || !sc.options[optIdx]) return;
+      selectScenario(scId);
+      applyScenarioVisuals(sc.options[optIdx]);
+      persistState();
+    }
+
+    function applyScenarioVisuals(opt) {
+      var fb = document.getElementById('sc-feedback-box');
+      var fbT = document.getElementById('sc-feedback-title');
+      var fbB = document.getElementById('sc-feedback-body');
+      var isPositive = opt.cohesion >= 70;
+      if (fb) fb.className = `feedback-banner is-visible ` + (isPositive ? `is-success` : `is-error`);
+      if (fbT) fbT.textContent = opt.title;
+      if (fbB) fbB.textContent = opt.body;
+
+      var badge = document.getElementById('lead-style-badge');
+      var coh = document.getElementById('team-cohesion-metric');
+      if (badge) badge.textContent = opt.styleName;
+      if (coh) coh.textContent = `التوافق التنظيمي: ` + opt.cohesion + `%`;
+
+      var gearGroup = document.getElementById('lead-gear-group');
+      var linkLine = document.getElementById('lead-link-line');
+      var aura = document.getElementById('sim-leader-aura');
+      var prop = document.getElementById('sim-leader-prop');
+      var browL = document.getElementById('sim-leader-brow-l');
+      var browR = document.getElementById('sim-leader-brow-r');
+      var lMouth = document.getElementById('sim-leader-mouth');
+      var tAMouth = document.getElementById('team-a-mouth');
+      var tBMouth = document.getElementById('team-b-mouth');
+      var lSuit = document.getElementById('sim-leader-suit');
+      var cap = document.getElementById('sim-scene-caption');
+
+      if (opt.style === 'autocratic') {
+        if (gearGroup) gearGroup.classList.add('anim-paused');
+        if (linkLine) linkLine.setAttribute('stroke', 'var(--error)');
+        if (aura) aura.setAttribute('opacity', '0');
+        if (prop) prop.setAttribute('opacity', '0');
+        if (browL) browL.setAttribute('y2', '112');
+        if (browR) browR.setAttribute('y1', '112');
+        if (lMouth) lMouth.setAttribute('d', 'M 349 126 Q 355 122 361 126');
+        if (tAMouth) tAMouth.setAttribute('d', 'M 60 134 Q 65 130 70 134');
+        if (tBMouth) tBMouth.setAttribute('d', 'M 117 134 Q 122 130 127 134');
+        if (lSuit) lSuit.setAttribute('fill', 'var(--data-4)');
+        if (cap) cap.textContent = `النمط الأوتوقراطي يوقف التروس التعاونية ويولد توتراً في علاقة القائد والتابع.`;
+      } else if (opt.style === 'democratic') {
+        if (gearGroup) gearGroup.classList.remove('anim-paused');
+        if (linkLine) linkLine.setAttribute('stroke', 'var(--secondary)');
+        if (aura) aura.setAttribute('opacity', '0.2');
+        if (prop) prop.setAttribute('opacity', '0');
+        if (browL) browL.setAttribute('y2', '109');
+        if (browR) browR.setAttribute('y1', '109');
+        if (lMouth) lMouth.setAttribute('d', 'M 349 123 Q 355 128 361 123');
+        if (tAMouth) tAMouth.setAttribute('d', 'M 60 131 Q 65 136 70 131');
+        if (tBMouth) tBMouth.setAttribute('d', 'M 117 131 Q 122 136 127 131');
+        if (lSuit) lSuit.setAttribute('fill', 'var(--secondary)');
+        if (cap) cap.textContent = `النمط الديمقراطي التشاركي يعيد تشغيل تروس التنسيق ويرفع الرضا والالتزام.`;
+      } else {
+        if (gearGroup) gearGroup.classList.remove('anim-paused');
+        if (linkLine) linkLine.setAttribute('stroke', 'var(--positive)');
+        if (aura) aura.setAttribute('opacity', '0.5');
+        if (prop) prop.setAttribute('opacity', '1');
+        if (browL) browL.setAttribute('y2', '108');
+        if (browR) browR.setAttribute('y1', '108');
+        if (lMouth) lMouth.setAttribute('d', 'M 348 122 Q 355 129 362 122');
+        if (tAMouth) tAMouth.setAttribute('d', 'M 59 130 Q 65 137 71 130');
+        if (tBMouth) tBMouth.setAttribute('d', 'M 116 130 Q 122 137 128 130');
+        if (lSuit) lSuit.setAttribute('fill', 'var(--positive)');
+        if (cap) cap.textContent = `القيادة التحويلية والخادمة تطلقان الإبداع وسلوكيات المواطنة وتناغم الفريق.`;
+      }
+    }
+
+    // Chapters Rendering & Progressive Disclosure
+    function setChapterFilter(flt) {
+      appState.chapterFilter = flt;
+      var keys = ['all', 'individual', 'group', 'org'];
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById('flt-' + keys[i]);
+        if (btn) btn.classList.toggle('active', keys[i] === flt);
+      }
+      renderChapters();
+      persistState();
+    }
+
+    function filterChapters() {
+      var input = document.getElementById('chapter-search');
+      appState.searchQuery = input ? input.value.trim().toLowerCase() : '';
+      renderChapters();
+    }
+
+    function toggleChapterDetails(chId) {
+      var idx = appState.expandedChapters.indexOf(chId);
+      if (idx === -1) appState.expandedChapters.push(chId);
+      else appState.expandedChapters.splice(idx, 1);
+      renderChapters();
+      persistState();
+    }
+
+    function expandAllChapters(open) {
+      appState.expandedChapters = open ? CHAPTERS_DATA.map(function(c) { return c.id; }) : [];
+      renderChapters();
+      persistState();
+    }
+
+    function toggleChapterCompleted(chId) {
+      var idx = appState.completedChapters.indexOf(chId);
+      if (idx === -1) appState.completedChapters.push(chId);
+      else appState.completedChapters.splice(idx, 1);
+      renderChapters();
+      updateHeaderStats();
+      persistState();
+    }
+
+    function toggleCaseAnswer(chId) {
+      var el = document.getElementById('case-ans-' + chId);
+      var btn = document.getElementById('case-btn-' + chId);
+      if (!el || !btn) return;
+      var open = el.classList.toggle('is-open');
+      btn.textContent = open ? `إخفاء الإجابة النموذجية` : `عرض التحليل والإجابة النموذجية`;
+    }
+
+    function renderChapters() {
+      var container = document.getElementById('chapters-container');
+      if (!container) return;
+
+      var q = appState.searchQuery;
+      var flt = appState.chapterFilter;
+      var filtered = CHAPTERS_DATA.filter(function(ch) {
+        var matchLvl = flt === 'all' || ch.level === flt;
+        if (!matchLvl) return false;
+        if (!q) return true;
+        var haystack = (ch.title + ' ' + ch.enTitle + ' ' + ch.tags.join(' ') + ' ' + ch.detailsHtml + ' ' + ch.caseQuestion).toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="figure-card"><p style="margin: 0;">لا توجد فصول مطابقة لعبارة البحث الحالية. جرّب مسح حقل البحث أو اختيار «الكل».</p></div>`;
+        return;
+      }
+
+      var html = ``;
+      for (var i = 0; i < filtered.length; i++) {
+        var ch = filtered[i];
+        var isOpen = appState.expandedChapters.indexOf(ch.id) !== -1;
+        var isDone = appState.completedChapters.indexOf(ch.id) !== -1;
+
+        var cardsHtml = ``;
+        for (var s = 0; s < ch.summaryCards.length; s++) {
+          cardsHtml += `<div class="summary-pill-box"><strong>${ch.summaryCards[s].k}</strong>${ch.summaryCards[s].v}</div>`;
+        }
+
+        var tagsHtml = ``;
+        for (var t = 0; t < ch.tags.length; t++) {
+          tagsHtml += `<span class="tag-chip tag-amber">${ch.tags[t]}</span>`;
+        }
+
+        html += `
+          <article class="chapter-card${isDone ? ' is-completed' : ''}" id="card-${ch.id}">
+            <div class="chapter-head">
+              <div>
+                <div class="chapter-tags">
+                  <span class="index-num">CH ${ch.num}</span>
+                  <span class="tag-chip tag-slate">${ch.levelLabel}</span>
+                  <span class="dossier-meta mono-num">${ch.pages}</span>
+                  ${tagsHtml}
+                </div>
+                <h3 style="font-family: var(--font-headline); font-size: 1.55rem; margin: 0.25rem 0 0.15rem;">
+                  الفصل ${ch.num}: ${ch.title}
+                </h3>
+                <div class="dossier-meta"><bdi dir="ltr">${ch.enTitle}</bdi></div>
+              </div>
+              <div>
+                <button type="button" class="btn ${isDone ? 'btn-accent-pine' : 'btn-secondary'}" onclick="toggleChapterCompleted('${ch.id}')">
+                  ${isDone ? 'تمت المراجعة ✓' : 'تحديد كمراجع'}
+                </button>
+              </div>
+            </div>
+
+            <div class="chapter-summary-grid">
+              ${cardsHtml}
+            </div>
+
+            <div class="chapter-actions">
+              <button type="button" class="btn ${isOpen ? 'btn-secondary' : 'btn-gold'}" aria-expanded="${isOpen ? 'true' : 'false'}" onclick="toggleChapterDetails('${ch.id}')">
+                ${isOpen ? 'طي الشرح المفصل' : 'عرض الشرح المفصل الكامل'}
+              </button>
+              <span class="dossier-meta">${isOpen ? 'معروض بكامل النظريات والأبعاد والتطبيقات' : 'اضغط لعرض الشرح الشامل والمقارنات والحالة العملية'}</span>
+            </div>
+
+            <div class="chapter-details${isOpen ? ' is-open' : ''}" id="details-${ch.id}">
+              ${ch.detailsHtml}
+              <div class="case-box">
+                <strong style="color: var(--secondary); display: block; margin-bottom: 0.35rem;">تطبيق عملي وحالة دراسية للفصل ${ch.num}</strong>
+                <p style="margin: 0 0 var(--space-sm);">${ch.caseQuestion}</p>
+                <button type="button" class="btn btn-secondary" id="case-btn-${ch.id}" onclick="toggleCaseAnswer('${ch.id}')">عرض التحليل والإجابة النموذجية</button>
+                <div class="case-answer" id="case-ans-${ch.id}">
+                  <strong>التحليل العلمي المعتمد:</strong> ${ch.caseAnswer}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    // Quiz Engine
+    function renderQuiz() {
+      var idx = appState.quiz.currentIdx;
+      var qObj = QUIZ_DATA[idx];
+      if (!qObj) return;
+
+      var counter = document.getElementById('quiz-q-counter');
+      var chTag = document.getElementById('quiz-chapter-tag');
+      var progBar = document.getElementById('quiz-progress-bar');
+      var qText = document.getElementById('quiz-question-text');
+      var optsCont = document.getElementById('quiz-options-container');
+      var fbBanner = document.getElementById('quiz-feedback-banner');
+      var fbTitle = document.getElementById('quiz-feedback-title');
+      var fbText = document.getElementById('quiz-feedback-text');
+      var prevBtn = document.getElementById('quiz-prev-btn');
+      var nextBtn = document.getElementById('quiz-next-btn');
+
+      if (counter) counter.textContent = `Q ` + (idx < 9 ? '0' + (idx + 1) : (idx + 1)) + ` / ` + QUIZ_DATA.length;
+      if (chTag) chTag.textContent = qObj.ch;
+      if (progBar) progBar.style.width = Math.round(((idx + 1) / QUIZ_DATA.length) * 100) + '%';
+      if (qText) qText.innerHTML = qObj.q;
+
+      var userAns = appState.quiz.answers[idx];
+      var isAnswered = typeof userAns === 'number';
+
+      if (optsCont) {
+        var oHtml = ``;
+        for (var i = 0; i < qObj.opts.length; i++) {
+          var cls = `quiz-opt`;
+          if (isAnswered) {
+            if (i === qObj.ans) cls += ` is-correct`;
+            else if (i === userAns) cls += ` is-wrong`;
+          }
+          oHtml += `<button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQuizQuestion(${i})"><span>${qObj.opts[i]}</span><span class="mono-num">0${i + 1}</span></button>`;
+        }
+        optsCont.innerHTML = oHtml;
+      }
+
+      if (fbBanner && fbTitle && fbText) {
+        if (isAnswered) {
+          var right = userAns === qObj.ans;
+          fbBanner.className = `feedback-banner is-visible ` + (right ? `is-success` : `is-error`);
+          fbTitle.textContent = right ? `إجابة صحيحة وممتازة!` : `إجابة غير دقيقة — راجع التفسير العلمي:`;
+          fbText.innerHTML = qObj.exp;
+        } else {
+          fbBanner.className = `feedback-banner`;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === QUIZ_DATA.length - 1;
+
+      updateQuizStats();
+    }
+
+    function answerQuizQuestion(optIdx) {
+      var idx = appState.quiz.currentIdx;
+      if (typeof appState.quiz.answers[idx] === 'number') return;
+      appState.quiz.answers[idx] = optIdx;
+
+      var qObj = QUIZ_DATA[idx];
+      var isRight = qObj && optIdx === qObj.ans;
+      if (isRight) appState.quiz.streak += 1;
+      else appState.quiz.streak = 0;
+
+      renderQuiz();
+      animateQuizMascot(isRight ? 'happy' : 'oops');
+      persistState();
+    }
+
+    function animateQuizMascot(mood) {
+      var body = document.getElementById('quiz-mascot-body');
+      var stars = document.getElementById('quiz-stars');
+      var mouth = document.getElementById('quiz-mouth');
+      var armL = document.getElementById('quiz-arm-l');
+      var armR = document.getElementById('quiz-arm-r');
+      var lbl = document.getElementById('quiz-mascot-label');
+
+      if (!body) return;
+      body.classList.remove('anim-celebrate', 'anim-shake');
+      void body.offsetWidth; // trigger reflow for animation replay
+
+      if (mood === 'happy') {
+        body.classList.add('anim-celebrate');
+        if (stars) stars.setAttribute('opacity', '1');
+        if (mouth) mouth.setAttribute('d', 'M 151 98 Q 160 107 169 98');
+        if (armL) armL.setAttribute('d', 'M 138 122 L 118 96');
+        if (armR) armR.setAttribute('d', 'M 182 122 L 202 96');
+        if (lbl) lbl.textContent = `أداء متميز! استمر`;
+      } else if (mood === 'oops') {
+        body.classList.add('anim-shake');
+        if (stars) stars.setAttribute('opacity', '0');
+        if (mouth) mouth.setAttribute('d', 'M 153 104 Q 160 98 167 104');
+        if (armL) armL.setAttribute('d', 'M 138 122 L 122 140');
+        if (armR) armR.setAttribute('d', 'M 182 122 L 198 140');
+        if (lbl) lbl.textContent = `راجع التفسير النظري`;
+      } else {
+        if (stars) stars.setAttribute('opacity', '0');
+        if (mouth) mouth.setAttribute('d', 'M 153 100 Q 160 103 167 100');
+        if (armL) armL.setAttribute('d', 'M 138 122 L 122 138');
+        if (armR) armR.setAttribute('d', 'M 182 122 L 198 138');
+        if (lbl) lbl.textContent = `مستعد للتحدي`;
+      }
+    }
+
+    function prevQuestion() {
+      if (appState.quiz.currentIdx > 0) {
+        appState.quiz.currentIdx -= 1;
+        animateQuizMascot('neutral');
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.quiz.currentIdx < QUIZ_DATA.length - 1) {
+        appState.quiz.currentIdx += 1;
+        animateQuizMascot('neutral');
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `اضغط مرة أخرى لتأكيد إعادة الضبط`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `إعادة ضبط الاختبار`;
+      appState.quiz = { currentIdx: 0, answers: {}, streak: 0 };
+      animateQuizMascot('neutral');
+      renderQuiz();
+      persistState();
+    }
+
+    function updateQuizStats() {
+      var correct = 0;
+      var answered = 0;
+      for (var k in appState.quiz.answers) {
+        answered++;
+        var idx = Number(k);
+        if (QUIZ_DATA[idx] && appState.quiz.answers[k] === QUIZ_DATA[idx].ans) correct++;
+      }
+      var sDisp = document.getElementById('quiz-score-display');
+      var aDisp = document.getElementById('quiz-answered-display');
+      var stBadge = document.getElementById('quiz-streak-badge');
+      var kpiScore = document.getElementById('kpi-quiz-score');
+      if (sDisp) sDisp.textContent = correct + ` / ` + QUIZ_DATA.length;
+      if (aDisp) aDisp.textContent = answered + ` / ` + QUIZ_DATA.length;
+      if (stBadge) stBadge.textContent = `تتابع الإجابات: ` + appState.quiz.streak;
+      if (kpiScore) kpiScore.textContent = correct + ` / ` + QUIZ_DATA.length;
+    }
+
+    function updateHeaderStats() {
+      var done = appState.completedChapters.length;
+      var hProg = document.getElementById('header-progress-text');
+      var kpiComp = document.getElementById('kpi-completed-count');
+      if (hProg) hProg.textContent = `الإنجاز: ` + done + ` / 11 فصلاً`;
+      if (kpiComp) kpiComp.textContent = done + ` / 11`;
+    }
+
+    function exportProgressReport() {
+      var correct = 0;
+      var answered = 0;
+      for (var k in appState.quiz.answers) {
+        answered++;
+        if (QUIZ_DATA[Number(k)] && appState.quiz.answers[k] === QUIZ_DATA[Number(k)].ans) correct++;
+      }
+      var lines = [
+        `تقرير إنجاز مقرر السلوك التنظيمي — كتاب د. أمير شوشة`,
+        `==================================================`,
+        `الفصول المكتملة: ${appState.completedChapters.length} من 11`,
+        `أسئلة الاختبار المجابة: ${answered} من ${QUIZ_DATA.length}`,
+        `الدرجة النهائية: ${correct} من ${QUIZ_DATA.length}`,
+        `معاملات محاكي الدافعية الحالية -> الراتب: ${appState.motSim.salary}%، البيئة: ${appState.motSim.env}%، الاستقلالية: ${appState.motSim.autonomy}/7`
+      ];
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join('\n'),
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'organizational-behavior-progress.txt'
+        });
+      }
+    }
+
+    // =========================================================================
+    // 5. PERSISTENCE & INITIALIZATION (notebookAppApi)
+    // =========================================================================
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful fallback if offline/previewed outside host
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.activeLevel) appState.activeLevel = saved.activeLevel;
+            if (saved.chapterFilter) appState.chapterFilter = saved.chapterFilter;
+            if (Array.isArray(saved.expandedChapters)) appState.expandedChapters = saved.expandedChapters;
+            if (Array.isArray(saved.completedChapters)) appState.completedChapters = saved.completedChapters;
+            if (saved.motSim) appState.motSim = Object.assign({}, appState.motSim, saved.motSim);
+            if (typeof saved.activeScenarioId === 'number') appState.activeScenarioId = saved.activeScenarioId;
+            if (saved.scenarioChoices) appState.scenarioChoices = saved.scenarioChoices;
+            if (saved.quiz) appState.quiz = Object.assign({}, appState.quiz, saved.quiz);
+          }
+        } catch (e) {
+          // Proceed with defaults
+        }
+      }
+
+      // Sync motivation slider inputs to restored state
+      var simIds = {
+        'sim-salary': appState.motSim.salary,
+        'sim-env': appState.motSim.env,
+        'sim-ability': appState.motSim.ability,
+        'sim-variety': appState.motSim.variety,
+        'sim-identity': appState.motSim.identity,
+        'sim-significance': appState.motSim.significance,
+        'sim-autonomy': appState.motSim.autonomy,
+        'sim-feedback': appState.motSim.feedback
+      };
+      for (var id in simIds) {
+        var el = document.getElementById(id);
+        if (el) el.value = simIds[id];
+      }
+
+      selectAnalysisLevel(appState.activeLevel);
+      updateMotivationSim();
+      selectScenario(appState.activeScenarioId);
+      setChapterFilter(appState.chapterFilter);
+      updateHeaderStats();
+      renderQuiz();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
